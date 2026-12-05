@@ -1,6 +1,6 @@
 
   function showSection(section){
-    var titles = {welfare:'福利礼包码', strategy:'游戏攻略', recharge:'充值套餐'};
+    var titles = {welfare:'福利礼包', strategy:'新手攻略', recharge:'奖励领取'};
     document.getElementById('section-title').innerText = titles[section] || '游戏攻略';
     var ds = document.querySelectorAll('#manual details[data-section]');
     for(var i=0;i<ds.length;i++){

@@ -36,7 +36,7 @@ function flash(btn) {
 }
 function sharePage(){
   if(navigator.share){
-    navigator.share({title:'魔幻天龙正版0.01折',text:'上线领全套毕业福利，0氪也能玩！代理码MZSP',url:location.href}).then(function(){},function(){
+    navigator.share({title:'最强天龙17职业国语版',text:'17职业全指点新手攻略，照着做不踩坑！代理码MZSP',url:location.href}).then(function(){},function(){
       copyLink();
     });
   }else{
