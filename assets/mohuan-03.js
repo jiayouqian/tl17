@@ -34,6 +34,25 @@
   });
   if(dt.length){dt.forEach(function(d,k){d.addEventListener('click',function(){goSlide(k);});});}
   t=setInterval(function(){goSlide(i+1);},1500);
+  /* 轮播图点击跳转：#开头跳 #manual 对应分区，外链直接跳转 */
+  sl.forEach(function(s){
+    s.addEventListener('click',function(e){
+      var href=s.getAttribute('data-href');
+      if(!href)return;
+      if(href.charAt(0)==='#'){
+        e.preventDefault();
+        var sec=s.getAttribute('data-section');
+        if(sec&&typeof showSection==='function')showSection(sec);
+        setTimeout(function(){
+          var tgt=document.querySelector(href);
+          if(tgt)tgt.scrollIntoView({behavior:'smooth'});
+          if(window.__mlLoadLazy)window.__mlLoadLazy();
+        },350);
+      }else{
+        window.location.href=href;
+      }
+    });
+  });
 })();
 
 
