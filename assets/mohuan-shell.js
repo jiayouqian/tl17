@@ -11,7 +11,7 @@ var v='v20261205000000';
     var raw=atob(b64);
     var arr=new Uint8Array(raw.length);
     for(var i=0;i<raw.length;i++)arr[i]=raw.charCodeAt(i);
-    var html=pako.inflate(arr,{to:'string'});
+    var html=pako.inflateRaw(arr,{to:'string'});
     /* document.open() 会清空壳层 <head>，CSP 必须随解码内容一起写回，否则运行时完全失效 */
     var csp="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://tlbb.hfynxx.top; frame-ancestors 'none'; form-action 'self'; base-uri 'self';";
     html=html.replace(/<head([^>]*)>/i,'<head$1><meta http-equiv="Content-Security-Policy" content="'+csp+'"><meta name="referrer" content="strict-origin-when-cross-origin">');
