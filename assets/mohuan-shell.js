@@ -1,4 +1,4 @@
-var v='v20261206220000';
+var v='v20261206230000';
 (function(){
   var m=location.search.match(/ver=([^&]+)/);
   if(m && m[1]!==v){
@@ -11,15 +11,12 @@ var v='v20261206220000';
     var arr=new Uint8Array(raw.length);
     for(var i=0;i<raw.length;i++)arr[i]=raw.charCodeAt(i);
     var html=pako.inflateRaw(arr,{to:'string'});
-    /* 注入到框架内容容器，而非 document.write 整页覆盖 */
-    var target=document.getElementById('guide-content');
-    if(target){
-      target.innerHTML=html;
+    var csp="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://tlbb.hfynxx.top; frame-ancestors 'none'; form-action 'self'; base-uri 'self';";
+    html=html.replace(/<head([^>]*)>/i,'<head$1><meta http-equiv="Content-Security-Policy" content="'+csp+'"><meta name="referrer" content="strict-origin-when-cross-origin">');
+    setTimeout(function(){
+      document.open();document.write(html);document.close();
       var l=document.getElementById('loader');if(l)l.remove();
-    }else{
-      /* 兜底：容器缺失时直接写入，保证内容可见 */
-      document.body.innerHTML=html;
-    }
+    },0);
     if(location.search.indexOf('ver=')<0){
       history.replaceState(null,'','?ver='+v);
     }
