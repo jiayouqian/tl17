@@ -10,7 +10,7 @@
 import zlib, base64, re, os
 
 ROOT = r'F:\天龙传奇推广链接'
-NEW_VER = 'v20261207400009'
+NEW_VER = 'v20261207400010'
 import re as _re
 VER_PAT = _re.compile(r"v2026\d{10}")
 
@@ -607,6 +607,16 @@ _rc = recharge_card.findall(html)
 assert len(_rc) <= 1, f"首页奖励领取卡命中数异常: {len(_rc)}"
 if _rc:
     html = recharge_card.sub('', html, count=1)
+
+# ========== 外壳清洗：删除首页「开局即享·免费福利」四张鸡肋展示卡（卖点已并入开服豪礼四宫格，幂等） ==========
+adv_block = re.compile(r'<!-- 4大核心福利展示 -->[\s\S]*?(?=<!-- 开服豪礼卖点 -->)')
+_adv = adv_block.findall(html)
+assert len(_adv) <= 1, f"首页四卡块命中数异常: {len(_adv)}"
+if _adv:
+    html = adv_block.sub('', html, count=1)
+    print("[清洗] 已移除首页「开局即享·免费福利」四卡及标题条")
+else:
+    print("[清洗] 首页四卡块已不存在（幂等跳过）")
 
 # ========== 外壳注入：首页开服豪礼卖点文本卡（纯文本，不动轮播图） ==========
 PERKS_ANCHOR = '  <!-- 玩家服务说明 -->'
