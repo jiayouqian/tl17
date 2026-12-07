@@ -2,7 +2,7 @@
 """
 严格依据官方手册《最强天龙17职业国语版新手攻略》重建新手攻略区。
 - 内容严格对齐手册原文，保留全部精确数据，不概括丢失
-- 保持4分区结构（welfare/strategy/recharge/huanhua，与首页入口绑定）
+- 保持3分区结构（welfare/strategy/huanhua，奖励领取已并入福利礼包）
 - 保持暗金品牌风格，优化信息层次（新增 .guide-sec/.guide-tip/.guide-list）
 - 图片31张及各步骤分配完全不变，只重做文字与排版
 - 重建载荷分片 + 版本号升级 v20261207400000
@@ -10,7 +10,7 @@
 import zlib, base64, re, os
 
 ROOT = r'F:\天龙传奇推广链接'
-NEW_VER = 'v20261207400007'
+NEW_VER = 'v20261207400008'
 import re as _re
 VER_PAT = _re.compile(r"v2026\d{10}")
 
@@ -320,6 +320,14 @@ WELFARE = f'''  <details data-section="welfare"><summary style="padding:10px 14p
         {figs(("img1", "游戏场景界面"), ("img2", "首充赠礼界面"), ("img3", "新版本开服福利海报"))}
         {fig_full("img16", "首日登录·画戟开锋奖励")}
       </div>
+      <div class="premium-card">
+        {sec("累充奖励领取")}
+        {step(1, "领取路径", "<p>路径：<b>商城 — 充值 — 总累充和每日累充</b>，按档位领取对应奖励，不遗漏。</p>")}
+        {step(2, "总累充", "<p>按<b>累计充值总额</b>对应的档位，领取总累充奖励。</p>")}
+        {step(3, "每日累充", "<p>按<b>每日充值金额</b>对应的档位，领取每日累充奖励，当日有效。</p>")}
+        {tip("提示", "充值档位（初入江湖6元、三月卡、终身卡、6/38/68元、7日连充等）的详细权益见「新手攻略」相关打造步骤，此处按档位及时领取累充奖励即可。")}
+        {figs(("img30", "总累充/每日累充领取"))}
+      </div>
     </div>
   </details>
 '''
@@ -484,7 +492,7 @@ STRATEGY = f'''  <details data-section="strategy"><summary style="padding:10px 1
         {sec("三、开启神秘商店")}
         <p style="color:#c8b898;font-size:13px;line-height:1.85;margin:4px 0;">少侠可花费<b>绑定元宝</b>于神秘商城中购买心仪商品。通关英雄试炼<b>举世无双、超凡入圣、返璞归真</b>章节后，可购买神秘商店对应分页下的商品。神秘商城于<b>每周一0点</b>重置商品可购买次数。</p>
         {tip("目标", "以上打造完毕后，战力接近破百万。目标明确：<b>战力破百万 → 打试炼 → 开出神秘商店</b>。")}
-        {figs(("img28", "抗性·减抗·减抗下限关系表"), ("img29", "神秘商城·珍稀材料总览"), ("img30", "总累充/每日累充领取"))}
+        {figs(("img28", "抗性·减抗·减抗下限关系表"), ("img29", "神秘商城·珍稀材料总览"))}
       </div>
       <div class="premium-card">
         {sec("四、细节优化 &amp; 副本清理")}
@@ -506,21 +514,7 @@ STRATEGY = f'''  <details data-section="strategy"><summary style="padding:10px 1
   </details>
 '''
 
-# ========== 分区三：奖励领取（六、奖励领取） ==========
-RECHARGE = f'''  <details data-section="recharge"><summary style="padding:10px 14px;color:#e8d5a8;font-weight:bold;font-size:13px;cursor:pointer;list-style:none;">奖励领取</summary>
-    <div class="details-content" style="padding:10px 14px;color:#c8b898;font-size:13px;line-height:1.8;">
-      <div class="premium-card">
-        {sec("六、奖励领取")}
-        {step(1, "领取路径", "<p>路径：<b>商城 — 充值 — 总累充和每日累充</b>，按档位领取对应奖励，不遗漏。</p>")}
-        {step(2, "总累充", "<p>按<b>累计充值总额</b>对应的档位，领取总累充奖励。</p>")}
-        {step(3, "每日累充", "<p>按<b>每日充值金额</b>对应的档位，领取每日累充奖励，当日有效。</p>")}
-        {tip("提示", "充值档位（初入江湖6元、三月卡、终身卡、6/38/68元、7日连充等）的详细权益见「新手攻略」相关打造步骤，此处按档位及时领取累充奖励即可。")}
-      </div>
-    </div>
-  </details>
-'''
-
-# ========== 分区四：幻化战力榜（七、幻化战力榜） ==========
+# ========== 分区三：幻化战力榜（七、幻化战力榜） ==========
 HUANHUA = f'''  <details data-section="huanhua"><summary style="padding:10px 14px;color:#e8d5a8;font-weight:bold;font-size:13px;cursor:pointer;list-style:none;">幻化战力榜</summary>
     <div class="details-content" style="padding:10px 14px;color:#c8b898;font-size:13px;line-height:1.8;">
       <div class="premium-card">
@@ -540,7 +534,6 @@ MANUAL_BLOCK = f'''<div class="page" id="manual">
   <nav class="guide-nav">
     <button type="button" data-section="welfare" onclick="showSection('welfare')">福利礼包</button>
     <button type="button" data-section="strategy" onclick="showSection('strategy')">新手攻略</button>
-    <button type="button" data-section="recharge" onclick="showSection('recharge')">奖励领取</button>
     <button type="button" data-section="huanhua" onclick="showSection('huanhua')">幻化战力</button>
   </nav>
   <script src="assets/mohuan-01.js?v={NEW_VER}"></script>
@@ -548,7 +541,6 @@ MANUAL_BLOCK = f'''<div class="page" id="manual">
 {STYLE}  </style>
 {WELFARE}
 {STRATEGY}
-{RECHARGE}
 {HUANHUA}
 </div>
 
@@ -605,6 +597,12 @@ assert end != -1, "未找到 </body>"
 old_block = html[start:end]
 
 html = html[:start] + MANUAL_BLOCK + html[end:]
+
+# ========== 外壳清洗：删除首页「奖励领取」独立入口卡（已并入福利礼包） ==========
+recharge_card = re.compile(r'\n    <div data-go="manual" data-section="recharge".*?\n    </div>', re.S)
+_rc = recharge_card.findall(html)
+assert len(_rc) == 1, f"首页奖励领取卡命中数异常: {len(_rc)}"
+html = recharge_card.sub('', html, count=1)
 
 # ========== 整份 HTML 版本号统一（外壳头部预加载/横幅资源 + 内联脚本） ==========
 html = VER_PAT.sub(NEW_VER, html)
