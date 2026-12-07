@@ -10,7 +10,7 @@
 import zlib, base64, re, os
 
 ROOT = r'F:\天龙传奇推广链接'
-NEW_VER = 'v20261207400006'
+NEW_VER = 'v20261207400007'
 import re as _re
 VER_PAT = _re.compile(r"v2026\d{10}")
 
@@ -467,10 +467,10 @@ STRATEGY = f'''  <details data-section="strategy"><summary style="padding:10px 1
         {fig_full("img15", "68元·渐入佳境礼包")}
         {step(5, "武魂打造", wuhun_body)}
         {step(6, "绶印打造", shouyin_body)}
-        {figs(("img17", "商城段位分页·材料"), ("img18", "积分商城·暗器材料"))}
+        {figs(("img17", "商城·宗师段位材料页"), ("img18", "积分商城·暗器材料"))}
         {step(7, "名望头衔", mingwang_body)}
         {step(8, "经脉打造", jingmai_body)}
-        {figs(("img19", "神秘商城·珍稀材料"), ("img20", "神秘商城·造化分页"), ("img21", "神秘商城·入圣分页"), ("img22", "征战商店选购"))}
+        {figs(("img19", "积分商城·暗器与珍稀材料"), ("img20", "神秘商城·造化分页"), ("img21", "神秘商城·入圣分页"), ("img22", "征战商店选购"))}
         {fig_full("img24", "328元·独步武林礼包")}
         {step(9, "龙纹打造", longwen_body)}
         {step(10, "护心镜打造", huxin_body)}
@@ -484,7 +484,7 @@ STRATEGY = f'''  <details data-section="strategy"><summary style="padding:10px 1
         {sec("三、开启神秘商店")}
         <p style="color:#c8b898;font-size:13px;line-height:1.85;margin:4px 0;">少侠可花费<b>绑定元宝</b>于神秘商城中购买心仪商品。通关英雄试炼<b>举世无双、超凡入圣、返璞归真</b>章节后，可购买神秘商店对应分页下的商品。神秘商城于<b>每周一0点</b>重置商品可购买次数。</p>
         {tip("目标", "以上打造完毕后，战力接近破百万。目标明确：<b>战力破百万 → 打试炼 → 开出神秘商店</b>。")}
-        {figs(("img28", "抗性·减抗·减抗下限关系表"), ("img29", "神秘商城分页"), ("img30", "总累充/每日累充领取"))}
+        {figs(("img28", "抗性·减抗·减抗下限关系表"), ("img29", "神秘商城·珍稀材料总览"), ("img30", "总累充/每日累充领取"))}
       </div>
       <div class="premium-card">
         {sec("四、细节优化 &amp; 副本清理")}
