@@ -195,6 +195,13 @@ document.addEventListener('click', function (e) {
     if (typeof sharePage === 'function') sharePage();
     return;
   }
+  if ((el = t.closest('.guide-nav button[data-section]'))) {
+    e.preventDefault();
+    var secNav = el.getAttribute('data-section');
+    if (secNav && typeof showSection === 'function') showSection(secNav);
+    if (window.__mlLoadLazy) window.__mlLoadLazy();
+    return;
+  }
   if ((el = t.closest('[data-go]'))) {
     e.preventDefault();
     if (typeof go === 'function') go(el.getAttribute('data-go'));
@@ -210,3 +217,28 @@ document.addEventListener('click', function (e) {
     copyText(el.getAttribute('data-copy'), el);
   }
 });
+
+/* ===== 长图灯箱（外部脚本委托绑定，严格 CSP 下不使用内联 script；惰性取元素，兼容脚本先于灯箱 DOM 加载） ===== */
+(function () {
+  function getLb() { return document.getElementById('figLightbox'); }
+  function getClose() { return document.getElementById('figLightboxClose'); }
+  function open(src, alt) {
+    var lb = getLb(); if (!lb) return;
+    var img = lb.querySelector('img'); if (!img) return;
+    img.src = src; img.alt = alt || '';
+    lb.classList.add('on'); document.body.style.overflow = 'hidden';
+  }
+  function shut() {
+    var lb = getLb(); if (!lb) return;
+    var img = lb.querySelector('img');
+    lb.classList.remove('on'); if (img) img.src = '';
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('click', function (e) {
+    var img = e.target.closest('.fig-long img');
+    if (img) { open(img.src, img.alt); return; }
+    var lb = getLb(), close = getClose();
+    if (e.target === lb || e.target === close) shut();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
+})();

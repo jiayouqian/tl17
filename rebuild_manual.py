@@ -10,7 +10,7 @@
 import zlib, base64, re, os
 
 ROOT = r'F:\天龙传奇推广链接'
-NEW_VER = 'v20261207400010'
+NEW_VER = 'v20261207400011'
 import re as _re
 VER_PAT = _re.compile(r"v2026\d{10}")
 
@@ -535,9 +535,9 @@ MANUAL_BLOCK = f'''<div class="page" id="manual">
     <div id="section-title" style="color:#d4b87a;font-size:15px;font-weight:bold;letter-spacing:2px;">新手攻略</div>
   </div>
   <nav class="guide-nav">
-    <button type="button" data-section="welfare" onclick="showSection('welfare')">福利礼包</button>
-    <button type="button" data-section="strategy" onclick="showSection('strategy')">新手攻略</button>
-    <button type="button" data-section="huanhua" onclick="showSection('huanhua')">幻化战力</button>
+    <button type="button" data-section="welfare">福利礼包</button>
+    <button type="button" data-section="strategy">新手攻略</button>
+    <button type="button" data-section="huanhua">幻化战力</button>
   </nav>
   <script src="assets/mohuan-01.js?v={NEW_VER}"></script>
   <style>
@@ -562,24 +562,11 @@ MANUAL_BLOCK = f'''<div class="page" id="manual">
 
 # 长图灯箱脚本（独立普通字符串，避免 f-string 单引号冲突）
 LIGHTBOX_SCRIPT = """
-<!-- 长图灯箱：点击 .fig-long 内图片放大查看，点遮罩/关闭按钮退出 -->
+<!-- 长图灯箱：点击 .fig-long 内图片放大查看，点遮罩/关闭按钮退出（脚本由 mohuan-03.js 外部委托绑定，过严格 CSP） -->
 <div class="fig-lightbox" id="figLightbox" aria-hidden="true">
   <button type="button" class="lb-close" id="figLightboxClose" aria-label="关闭">×</button>
   <img alt="放大查看">
 </div>
-<script>
-(function(){
-  var lb=document.getElementById('figLightbox'), lbImg=lb.querySelector('img'), close=document.getElementById('figLightboxClose');
-  function open(src,alt){ lbImg.src=src; lbImg.alt=alt||''; lb.classList.add('on'); document.body.style.overflow='hidden'; }
-  function shut(){ lb.classList.remove('on'); lbImg.src=''; document.body.style.overflow=''; }
-  document.addEventListener('click',function(e){
-    var t=e.target.closest('.fig-long img');
-    if(t){ open(t.src, t.alt); return; }
-    if(e.target===lb||e.target===close){ shut(); }
-  });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') shut(); });
-})();
-</script>
 """
 
 MANUAL_BLOCK = MANUAL_BLOCK + LIGHTBOX_SCRIPT
