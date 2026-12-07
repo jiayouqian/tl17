@@ -12,6 +12,11 @@
         ds[i].open = false;
       }
     }
+    /* 分区导航按钮高亮联动 */
+    var navBtns = document.querySelectorAll('.guide-nav button[data-section]');
+    for(var n=0;n<navBtns.length;n++){
+      navBtns[n].classList.toggle('on', navBtns[n].getAttribute('data-section')===section);
+    }
     var subDs = document.querySelectorAll('#manual .sub-details');
     for(var j=0;j<subDs.length;j++){ subDs[j].open = false; }
     var first = document.querySelector('#manual details[data-section="'+section+'"]');

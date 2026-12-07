@@ -10,7 +10,9 @@
 import zlib, base64, re, os
 
 ROOT = r'F:\天龙传奇推广链接'
-NEW_VER = 'v20261207400004'
+NEW_VER = 'v20261207400005'
+import re as _re
+VER_PAT = _re.compile(r"v2026\d{10}")
 
 # ========== 样式 ==========
 STYLE = """
@@ -162,6 +164,24 @@ STYLE = """
     }
     /* 全宽单图（长截图/战力榜用，保持完整不缩放变形） */
     .guide-fig-full { margin: 10px 0; }
+    /* 分区快捷锚点导航（吸顶） */
+    .guide-nav {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; gap: 6px; padding: 8px 12px;
+      background: rgba(10,20,15,.96);
+      border-bottom: 1px solid rgba(196,168,118,.2);
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+    }
+    .guide-nav button {
+      flex: 1 0 auto; border: 1px solid rgba(196,168,118,.3);
+      background: rgba(196,168,118,.08); color: #d8c8a8;
+      border-radius: 999px; padding: 6px 12px; font-size: 12px;
+      cursor: pointer; white-space: nowrap; transition: all .2s;
+    }
+    .guide-nav button.on {
+      background: linear-gradient(180deg,rgba(212,184,122,.18),rgba(212,184,122,.06));
+      border-color: rgba(212,184,122,.5); color: #e8d5a8; font-weight: 700;
+    }
     .guide-fig-full img {
       width: 100%;
       max-width: 100%;
@@ -225,7 +245,8 @@ WELFARE = f'''  <details data-section="welfare"><summary style="padding:10px 14p
           {li("⑦", "<b>首充礼包</b>：血精石（7级）×1、松鼠珍兽蛋×2、豪侠·护腕×1、豪侠·战靴×1、18880绑定元宝×5、书生犇犇（永久）×1")}
         </div>
         {step(4, "版本简介", "<p><b>最强天龙17职业国语版</b>，开局即送全套7级宝石与海量神兽元神，起点领先，战力飙升快人一步。</p>")}
-        {figs(("img1", "游戏场景界面"), ("img2", "角色属性面板"), ("img3", "开服福利海报"))}
+        {figs(("img1", "游戏场景界面"), ("img2", "首充赠礼界面"), ("img3", "新版本开服福利海报"))}
+        {fig_full("img16", "首日登录·画戟开锋奖励")}
       </div>
     </div>
   </details>
@@ -328,7 +349,7 @@ shen_body = (
     + "<p><b>宝宝经验：</b>银两商店买宝宝洗到完美后直接放生；积分商城（每周限购50个）、银两商店买灵兽精元（不限购）。</p>"
     + "<p><b>宠物技能：</b>交易商会每隔几分钟自动刷新宠物技能书。<b>附体的宠物不需要打技能</b>，三个阵法前期用前两个，85级后麒麟/鲲鹏出来再一次性附体。</p>"
     + "<p><b>血脉龙技能（麒麟、鹏一样）：</b></p>"
-    + li("嗜血龙", "痛击—连击—法魂—狡猾—吸气—蛮瘦—虚弱—摔绊")
+    + li("嗜血龙", "痛击—连击—法魂—狡猾—吸气—蛮兽—虚弱—摔绊")
     + li("咆哮龙", "痛击—连击—反噬咒—溅射—护援—吸气—进化决—散气")
     + li("凤凰主技能", "神佑/驱散或血迹（鲲一样）；迟钝—强身—蛮兽—反震—吸气—忠心—虚弱—破绽")
     + tip("提示", "16职业技能书每<b>1分多钟</b>刷新一次。")
@@ -363,35 +384,35 @@ STRATEGY = f'''  <details data-section="strategy"><summary style="padding:10px 1
       <div class="premium-card">
         {sec("二、正式打造流程")}
         {step(1, "等级提升", lvl_body)}
-        {figs(("img4", "礼包奖励物品清单"), ("img5", "月卡签到奖励"), ("img6", "永久卡返利"))}
+        <div class="guide-tip"><span class="tip-label">充值档位一览</span>6元初入江湖、养成月卡（连领30天）、终身卡（一次买断终身领取），按需选择。</div>
+        {figs(("img4", "6元·初入江湖礼包"), ("img5", "养成月卡·连领30天"), ("img6", "终身卡·一次买断"))}
         {step(2, "宝石打造", gem_body)}
         {fig_full("img7", "原石道具详情")}
         {step(3, "神器打造", shenqi_body)}
-        {figs(("img8", "商店分类标签"), ("img9", "神秘商店兑换"), ("img10", "神秘商店材料"), ("img11", "吉星高照·神器材料"), ("img12", "吉星高照·材料选购"))}
-        {figs(("img13", "吉星高照·材料选购"), ("img14", "点石成金兑换"))}
+        {figs(("img8", "积分·宝珠代币入口"), ("img9", "积分商城·神器材料"), ("img10", "藏宝阁材料兑换"), ("img11", "神秘商城·无双分页"), ("img12", "神秘商城·入圣分页"))}
+        {figs(("img13", "神秘商城·造化分页"), ("img14", "38元·点石成金礼包"))}
         {step(4, "暗器打造", anqi_body)}
-        {fig_full("img15", "渐入佳境充值福利")}
+        {fig_full("img15", "68元·渐入佳境礼包")}
         {step(5, "武魂打造", wuhun_body)}
-        {fig_full("img16", "首日登录奖励")}
         {step(6, "绶印打造", shouyin_body)}
-        {figs(("img17", "段位分级商城"), ("img18", "神秘商店分类"))}
+        {figs(("img17", "商城段位分页·材料"), ("img18", "积分商城·暗器材料"))}
         {step(7, "名望头衔", mingwang_body)}
         {step(8, "经脉打造", jingmai_body)}
-        {figs(("img19", "道具材料商店"), ("img20", "吉星高照大图"), ("img21", "回天珠材料商店"), ("img22", "征战商店选购"))}
+        {figs(("img19", "神秘商城·珍稀材料"), ("img20", "神秘商城·造化分页"), ("img21", "神秘商城·入圣分页"), ("img22", "征战商店选购"))}
+        {fig_full("img24", "328元·独步武林礼包")}
         {step(9, "龙纹打造", longwen_body)}
         {step(10, "护心镜打造", huxin_body)}
         {figs(("img23", "刻纹商店选购"), ("img25", "护心镜合成公式"))}
         {step(11, "神兽打造", shen_body)}
-        {fig_full("img24", "神兽附体促销")}
         {step(12, "家园打造", jiayuan_body)}
         {step(13, "装备打造", zhuangbei_body)}
-        {figs(("img26", "积分商城选购"), ("img27", "多档商城选购"))}
+        {figs(("img26", "积分商城·珍兽培养"), ("img27", "商城·基础材料页"))}
       </div>
       <div class="premium-card">
         {sec("三、开启神秘商店")}
         <p style="color:#c8b898;font-size:13px;line-height:1.85;margin:4px 0;">少侠可花费<b>绑定元宝</b>于神秘商城中购买心仪商品。通关英雄试炼<b>举世无双、超凡入圣、返璞归真</b>章节后，可购买神秘商店对应分页下的商品。神秘商城于<b>每周一0点</b>重置商品可购买次数。</p>
         {tip("目标", "以上打造完毕后，战力接近破百万。目标明确：<b>战力破百万 → 打试炼 → 开出神秘商店</b>。")}
-        {figs(("img28", "抗减抗关系表"), ("img29", "神秘商店分页"), ("img30", "累充奖励领取"))}
+        {figs(("img28", "抗性·减抗·减抗下限关系表"), ("img29", "神秘商城分页"), ("img30", "总累充/每日累充领取"))}
       </div>
       <div class="premium-card">
         {sec("四、细节优化 &amp; 副本清理")}
@@ -444,6 +465,12 @@ MANUAL_BLOCK = f'''<div class="page" id="manual">
   <div style="display:flex;align-items:center;justify-content:center;padding:14px 12px 8px;border-bottom:1px solid rgba(212,184,122,.1);">
     <div id="section-title" style="color:#d4b87a;font-size:15px;font-weight:bold;letter-spacing:2px;">新手攻略</div>
   </div>
+  <nav class="guide-nav">
+    <button type="button" data-section="welfare" onclick="showSection('welfare')">福利礼包</button>
+    <button type="button" data-section="strategy" onclick="showSection('strategy')">新手攻略</button>
+    <button type="button" data-section="recharge" onclick="showSection('recharge')">奖励领取</button>
+    <button type="button" data-section="huanhua" onclick="showSection('huanhua')">幻化战力</button>
+  </nav>
   <script src="assets/mohuan-01.js?v={NEW_VER}"></script>
   <style>
 {STYLE}  </style>
@@ -489,12 +516,30 @@ old_block = html[start:end]
 
 html = html[:start] + MANUAL_BLOCK + html[end:]
 
+# ========== 整份 HTML 版本号统一（外壳头部预加载/横幅资源 + 内联脚本） ==========
+html = VER_PAT.sub(NEW_VER, html)
+
 # ========== 校验图片 ==========
 imgs_all = re.findall(r'assets/guide/(img\d+)\.jpg', MANUAL_BLOCK)
 nums = sorted(int(x[3:]) for x in imgs_all)
 assert len(imgs_all) == 31, f"图片数不为31: {len(imgs_all)}"
 assert nums == list(range(1, 32)), f"编号不连续: {nums}"
 print(f"[校验] 图片31张，编号img1→img31连续")
+
+# ========== 护栏：与 guide-image-map.csv 对账 ==========
+import csv as _csv
+map_path = os.path.join(ROOT, "assets", "guide", "guide-image-map.csv")
+if os.path.exists(map_path):
+    with open(map_path, encoding="utf-8") as f:
+        rows = list(_csv.DictReader(f))
+    map_nums = sorted(int(r["img编号"][3:]) for r in rows)
+    assert map_nums == list(range(1, 32)), "对账表编号不连续，缺图或重复"
+    # 每张图在手册块内必须带非空图注
+    for r in rows:
+        tag = f'assets/guide/{r["img编号"]}.jpg'
+        assert tag in MANUAL_BLOCK, f"对账表 {r['img编号']} 未出现在手册块"
+        assert r["建议图注"].strip(), f"{r['img编号']} 图注为空"
+    print(f"[护栏] 对账表 {len(rows)} 张图全部命中，图注非空")
 
 # ========== 重建载荷分片 ==========
 co = zlib.compressobj(9, zlib.DEFLATED, -15)
@@ -511,12 +556,15 @@ for lab, fn, ch in zip(["B64A", "B64B", "B64C"], ["index_d1.js", "index_d2.js", 
     open(os.path.join(ROOT, fn), "w", encoding="utf-8").write(f'var {lab}="{ch}";\n')
 print(f"[载荷] 分片已重建：3片，b64总长{total}")
 
-# ========== 版本号同步4处 ==========
-for fn in ["version.json", "assets/mohuan-shell.js", "tl-mohuan.html", "tianlong.html"]:
+# ========== 版本号同步（外壳 + 内联脚本缓存号） ==========
+for fn in ["version.json", "assets/mohuan-shell.js", "tl-mohuan.html", "tianlong.html",
+           "assets/mohuan-01.js", "assets/mohuan-02.js", "assets/mohuan-03.js", "assets/kefu.js"]:
     p = os.path.join(ROOT, fn)
+    if not os.path.exists(p):
+        continue
     t = open(p, encoding="utf-8").read()
-    c_old = t.count("v20261207400003")
-    t = t.replace("v20261207400003", NEW_VER)
+    c_old = len(VER_PAT.findall(t))
+    t = VER_PAT.sub(NEW_VER, t)
     open(p, "w", encoding="utf-8").write(t)
     print(f"[版本] {fn}：{c_old}处 → {NEW_VER}")
 
