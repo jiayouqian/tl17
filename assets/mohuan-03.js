@@ -205,16 +205,6 @@ document.addEventListener('click', function (e) {
     }, 300);
     return;
   }
-  if ((el = t.closest('[data-tab]'))) {
-    e.preventDefault();
-    var v = el.getAttribute('data-tab').split(':');
-    var grp = v[0], key = v[1];
-    if (grp === 'dazao') switchDazaoTab(key);
-    else if (grp === 'menpai') switchMenpaiTab(key);
-    else if (grp === 'huanhua') switchHuanhuaTab(key);
-    if (window.__mlLoadLazy) setTimeout(function () { window.__mlLoadLazy(); }, 60);
-    return;
-  }
   if ((el = t.closest('[data-copy]'))) {
     e.preventDefault();
     copyText(el.getAttribute('data-copy'), el);

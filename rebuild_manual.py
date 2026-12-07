@@ -10,7 +10,7 @@
 import zlib, base64, re, os
 
 ROOT = r'F:\天龙传奇推广链接'
-NEW_VER = 'v20261207400008'
+NEW_VER = 'v20261207400009'
 import re as _re
 VER_PAT = _re.compile(r"v2026\d{10}")
 
@@ -222,6 +222,8 @@ STYLE = """
     /* 低分辨率竖卡：限宽居中，不拉伸到全宽/双列，避免放大发糊 */
     .guide-fig-full.fig-narrow { max-width: 280px; margin: 10px auto; }
     .guide-fig-full.fig-narrow img { width: 100%; }
+    /* 原像素竖窄图：按原始宽度居中，不拉满限宽卡，避免横向拉伸 */
+    .guide-fig-full.fig-nat img { width: auto; max-width: 100%; height: auto; }
     /* 超宽横幅 / 竖版海报：单列全宽居中，不进双列网格 */
     .guide-fig-full.fig-wide img { width: 100%; }
     .guide-fig-full.fig-tall { max-width: 300px; margin: 10px auto; }
@@ -293,6 +295,8 @@ def fig_full(name, cap, extra_cls=""):
         cls = (cls + " fig-wide").strip()
     if name == "img31":
         cls = (cls + " fig-long").strip()
+    if name == "img14":
+        cls = (cls + " fig-nat").strip()
     parts = [p for p in cls.split() if p]
     parts = list(dict.fromkeys(parts))  # 去重保序
     cls_attr = f' class="guide-fig-full {" ".join(parts)}"' if parts else ' class="guide-fig-full"'
@@ -339,7 +343,7 @@ lvl_body = (
     + tip("提示", "69级之后，<b>69 / 74 / 79 / 84 / 89 / 94 / 99级</b>均需点满修炼才能继续升级；<b>69 / 79 / 89</b>需要找帮派城市NPC<b>吴维</b>突破后才可以升级！")
     + "<p><b>【帮贡获取方式】</b>帮贡在进游戏兑换完礼包后共计可以领取<b>10万</b>。</p>"
     + "<p>快速：充值元宝，去帮会城市找<b>乐善宴请</b>，或用元宝去商城购买；慢速就去吃席！</p>"
-    + tip("帮贡与充值建议", "首次体验：<b>初入江湖·6元</b>，送的帮贡基本够用；长期玩家：推荐<b>三月卡</b>，每天可领大量物资；预算1000+：推荐<b>终身卡</b>，更省钱、长期耐玩。")
+    + tip("帮贡与充值建议", "首次体验：<b>初入江湖·6元</b>，送的帮贡基本够用；长期玩家：<b>养成月卡（三月卡，连领30天）</b>，每天可领大量物资；预算1000+：<b>终身卡（一次买断终身领取）</b>，更省钱、长期耐玩。")
 )
 # 宝石
 gem_body = (
@@ -464,7 +468,6 @@ STRATEGY = f'''  <details data-section="strategy"><summary style="padding:10px 1
       <div class="premium-card">
         {sec("二、正式打造流程")}
         {step(1, "等级提升", lvl_body)}
-        <div class="guide-tip"><span class="tip-label">充值档位一览</span>6元初入江湖、养成月卡（连领30天）、终身卡（一次买断终身领取），按需选择。</div>
         {figs(("img4", "6元·初入江湖礼包"), ("img5", "养成月卡·连领30天"), ("img6", "终身卡·一次买断"))}
         {step(2, "宝石打造", gem_body)}
         {fig_full("img7", "原石道具详情")}
@@ -514,11 +517,11 @@ STRATEGY = f'''  <details data-section="strategy"><summary style="padding:10px 1
   </details>
 '''
 
-# ========== 分区三：幻化战力榜（七、幻化战力榜） ==========
+# ========== 分区三：幻化战力榜（六、幻化战力榜） ==========
 HUANHUA = f'''  <details data-section="huanhua"><summary style="padding:10px 14px;color:#e8d5a8;font-weight:bold;font-size:13px;cursor:pointer;list-style:none;">幻化战力榜</summary>
     <div class="details-content" style="padding:10px 14px;color:#c8b898;font-size:13px;line-height:1.8;">
       <div class="premium-card">
-        {sec("七、幻化战力榜")}
+        {sec("六、幻化战力榜")}
         <p style="color:#c8b898;font-size:13px;line-height:1.85;margin:4px 0;">幻化系统为角色提供<b>永久战力加成</b>，通过特色Boss掉落与活动获取幻化，收集越多战力越高。参考战力榜搭配，向全服强者迈进。后续将更新更详细的介绍。</p>
         {fig_full("img31", "幻化战力榜")}
       </div>
@@ -598,11 +601,40 @@ old_block = html[start:end]
 
 html = html[:start] + MANUAL_BLOCK + html[end:]
 
-# ========== 外壳清洗：删除首页「奖励领取」独立入口卡（已并入福利礼包） ==========
+# ========== 外壳清洗：删除首页「奖励领取」独立入口卡（已并入福利礼包，幂等） ==========
 recharge_card = re.compile(r'\n    <div data-go="manual" data-section="recharge".*?\n    </div>', re.S)
 _rc = recharge_card.findall(html)
-assert len(_rc) == 1, f"首页奖励领取卡命中数异常: {len(_rc)}"
-html = recharge_card.sub('', html, count=1)
+assert len(_rc) <= 1, f"首页奖励领取卡命中数异常: {len(_rc)}"
+if _rc:
+    html = recharge_card.sub('', html, count=1)
+
+# ========== 外壳注入：首页开服豪礼卖点文本卡（纯文本，不动轮播图） ==========
+PERKS_ANCHOR = '  <!-- 玩家服务说明 -->'
+assert html.count(PERKS_ANCHOR) == 1, "玩家服务说明锚点异常"
+PERKS_HTML = '''  <!-- 开服豪礼卖点 -->
+  <div style="width:94%;margin:0 auto 6px;text-align:center;">
+    <div style="display:inline-block;font-size:12px;color:#b8a888;letter-spacing:3px;padding:4px 16px;border-top:1px solid rgba(212,184,122,.15);border-bottom:1px solid rgba(212,184,122,.15);">开服豪礼 · 上线即领</div>
+  </div>
+  <div style="width:94%;margin:6px auto 10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+    <div style="background:linear-gradient(145deg,rgba(20,38,30,.95),rgba(10,20,15,.98));border:1px solid rgba(212,184,122,.18);border-radius:10px;padding:10px 12px;">
+      <div style="font-size:13px;color:#d4b87a;font-weight:bold;margin-bottom:4px;">💰 充值比例 1:6480</div>
+      <div style="font-size:11px;color:#b8a888;line-height:1.6;">首充双倍，起步领先</div>
+    </div>
+    <div style="background:linear-gradient(145deg,rgba(20,38,30,.95),rgba(10,20,15,.98));border:1px solid rgba(212,184,122,.18);border-radius:10px;padding:10px 12px;">
+      <div style="font-size:13px;color:#d4b87a;font-weight:bold;margin-bottom:4px;">🎁 开服送礼</div>
+      <div style="font-size:11px;color:#b8a888;line-height:1.6;">3000w 绑定元宝 · 110w 储备元宝 · 7级宝石套 · 绝世重楼套 · 满血脉六大神兽</div>
+    </div>
+    <div style="background:linear-gradient(145deg,rgba(20,38,30,.95),rgba(10,20,15,.98));border:1px solid rgba(212,184,122,.18);border-radius:10px;padding:10px 12px;">
+      <div style="font-size:13px;color:#d4b87a;font-weight:bold;margin-bottom:4px;">✨ 同步官服</div>
+      <div style="font-size:11px;color:#b8a888;line-height:1.6;">顶级幻化 · 绝美时装 · 炫酷坐骑</div>
+    </div>
+    <div style="background:linear-gradient(145deg,rgba(20,38,30,.95),rgba(10,20,15,.98));border:1px solid rgba(212,184,122,.18);border-radius:10px;padding:10px 12px;">
+      <div style="font-size:13px;color:#d4b87a;font-weight:bold;margin-bottom:4px;">🎫 升级豪礼</div>
+      <div style="font-size:11px;color:#b8a888;line-height:1.6;">丰富道具 · 大量充值卡</div>
+    </div>
+  </div>
+'''
+html = html.replace(PERKS_ANCHOR, PERKS_HTML + PERKS_ANCHOR, 1)
 
 # ========== 整份 HTML 版本号统一（外壳头部预加载/横幅资源 + 内联脚本） ==========
 html = VER_PAT.sub(NEW_VER, html)
