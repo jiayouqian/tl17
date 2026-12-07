@@ -10,9 +10,31 @@
 import zlib, base64, re, os
 
 ROOT = r'F:\天龙传奇推广链接'
-NEW_VER = 'v20261207400005'
+NEW_VER = 'v20261207400006'
 import re as _re
 VER_PAT = _re.compile(r"v2026\d{10}")
+
+# 31 张攻略图原始分辨率（width, height），用于写宽高护栏、按比例分流布局
+IMG_DIM = {
+    "img1": (970, 546), "img2": (972, 543), "img3": (1080, 1920),
+    "img4": (1038, 88), "img5": (892, 417), "img6": (887, 626),
+    "img7": (283, 378), "img8": (393, 143), "img9": (888, 254),
+    "img10": (885, 260), "img11": (1088, 222), "img12": (1095, 242),
+    "img13": (1097, 196), "img14": (245, 550), "img15": (1279, 106),
+    "img16": (189, 388), "img17": (904, 297), "img18": (914, 341),
+    "img19": (590, 333), "img20": (1087, 564), "img21": (1085, 282),
+    "img22": (1098, 637), "img23": (1098, 224), "img24": (1275, 106),
+    "img25": (1027, 1023), "img26": (906, 370), "img27": (918, 442),
+    "img28": (803, 617), "img29": (1050, 549), "img30": (970, 539),
+    "img31": (1080, 6590),
+}
+# 低分辨率竖卡：限宽居中，避免全宽/双列拉伸发糊
+NARROW = {"img7", "img14", "img16"}
+# 超宽横幅：单列全宽展示，避免双列挤压导致文字过小
+WIDE_BANNER = {"img4", "img9", "img10", "img11", "img12", "img13",
+               "img15", "img17", "img21", "img23", "img24"}
+# 竖版海报：单列居中，不与方图并排导致高度不齐
+TALL_POSTER = {"img3"}
 
 # ========== 样式 ==========
 STYLE = """
@@ -197,6 +219,27 @@ STYLE = """
       text-align: center;
       padding: 6px 2px 2px;
     }
+    /* 低分辨率竖卡：限宽居中，不拉伸到全宽/双列，避免放大发糊 */
+    .guide-fig-full.fig-narrow { max-width: 280px; margin: 10px auto; }
+    .guide-fig-full.fig-narrow img { width: 100%; }
+    /* 超宽横幅 / 竖版海报：单列全宽居中，不进双列网格 */
+    .guide-fig-full.fig-wide img { width: 100%; }
+    .guide-fig-full.fig-tall { max-width: 300px; margin: 10px auto; }
+    /* 超长战力榜：点击放大灯箱 */
+    .guide-fig-full.fig-long img { cursor: zoom-in; }
+    .fig-lightbox {
+      position: fixed; inset: 0; z-index: 9998; background: rgba(0,0,0,.92);
+      display: none; align-items: flex-start; justify-content: center;
+      overflow-y: auto; padding: 16px 10px;
+    }
+    .fig-lightbox.on { display: flex; }
+    .fig-lightbox img { max-width: 100%; width: auto; height: auto; border-radius: 8px; }
+    .fig-lightbox .lb-close {
+      position: fixed; top: 12px; right: 14px; z-index: 9999;
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(212,184,122,.5);
+      background: rgba(10,20,15,.9); color: #e8d5a8; font-size: 20px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
 """
 
 # ========== HTML 构建辅助 ==========
@@ -213,18 +256,47 @@ def tip(label, text):
 def li(tag, text):
     return f'<div class="guide-list-item"><span class="li-tag">{tag}</span><span>{text}</span></div>'
 
+def _img_tag(name, cap, extra_cls=""):
+    w, h = IMG_DIM[name]
+    cls = f' class="{extra_cls}"' if extra_cls else ""
+    return (f'<img src="assets/guide/{name}.jpg" width="{w}" height="{h}" '
+            f'loading="lazy" alt="{cap}">')
+
 def fig_card(name, cap):
-    return (f'<div class="guide-fig-card"><img src="assets/guide/{name}.jpg" loading="lazy" alt="{cap}">'
+    return (f'<div class="guide-fig-card">{_img_tag(name, cap)}'
             f'<div class="guide-fig-cap">{cap}</div></div>')
 
 def figs(*pairs):
-    """多图并排网格，每张带图注。pairs: [(imgname, cap), ...]"""
-    cards = ''.join(fig_card(n, c) for n, c in pairs)
-    return f'<div class="guide-fig-grid">{cards}</div>'
+    """多图并排网格，每张带图注。横幅/竖海报/窄卡自动分流到全宽单列。"""
+    cards, wide, narrow, tall = [], [], [], []
+    for n, c in pairs:
+        if n in WIDE_BANNER:
+            wide.append(fig_full(n, c, "fig-wide"))
+        elif n in NARROW:
+            narrow.append(fig_full(n, c, "fig-narrow"))
+        elif n in TALL_POSTER:
+            tall.append(fig_full(n, c, "fig-tall"))
+        else:
+            cards.append(fig_card(n, c))
+    out = ""
+    if cards:
+        out += f'<div class="guide-fig-grid">{"".join(cards)}</div>'
+    out += "".join(wide) + "".join(narrow) + "".join(tall)
+    return out
 
-def fig_full(name, cap):
-    """全宽单图（长截图用），带图注"""
-    return (f'<div class="guide-fig-full"><img src="assets/guide/{name}.jpg" loading="lazy" alt="{cap}">'
+def fig_full(name, cap, extra_cls=""):
+    """全宽单图（长截图/战力榜用），带图注；超长图挂灯箱。"""
+    cls = extra_cls
+    if name in NARROW:
+        cls = (cls + " fig-narrow").strip()
+    elif name in WIDE_BANNER:
+        cls = (cls + " fig-wide").strip()
+    if name == "img31":
+        cls = (cls + " fig-long").strip()
+    parts = [p for p in cls.split() if p]
+    parts = list(dict.fromkeys(parts))  # 去重保序
+    cls_attr = f' class="guide-fig-full {" ".join(parts)}"' if parts else ' class="guide-fig-full"'
+    return (f'<div{cls_attr}>{_img_tag(name, cap)}'
             f'<div class="guide-fig-full-cap">{cap}</div></div>')
 
 # ========== 分区一：福利礼包（一、基础领取礼包） ==========
@@ -489,15 +561,33 @@ MANUAL_BLOCK = f'''<div class="page" id="manual">
   </div>
 </div>
 <script src="assets/mohuan-02.js?v={NEW_VER}"></script>
-
-
-
 <script src="assets/kefu.js?v={NEW_VER}"></script>
 <script src="assets/mohuan-03.js?v={NEW_VER}"></script>
-
-
-
 '''
+
+# 长图灯箱脚本（独立普通字符串，避免 f-string 单引号冲突）
+LIGHTBOX_SCRIPT = """
+<!-- 长图灯箱：点击 .fig-long 内图片放大查看，点遮罩/关闭按钮退出 -->
+<div class="fig-lightbox" id="figLightbox" aria-hidden="true">
+  <button type="button" class="lb-close" id="figLightboxClose" aria-label="关闭">×</button>
+  <img alt="放大查看">
+</div>
+<script>
+(function(){
+  var lb=document.getElementById('figLightbox'), lbImg=lb.querySelector('img'), close=document.getElementById('figLightboxClose');
+  function open(src,alt){ lbImg.src=src; lbImg.alt=alt||''; lb.classList.add('on'); document.body.style.overflow='hidden'; }
+  function shut(){ lb.classList.remove('on'); lbImg.src=''; document.body.style.overflow=''; }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('.fig-long img');
+    if(t){ open(t.src, t.alt); return; }
+    if(e.target===lb||e.target===close){ shut(); }
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') shut(); });
+})();
+</script>
+"""
+
+MANUAL_BLOCK = MANUAL_BLOCK + LIGHTBOX_SCRIPT
 
 # ========== 解码当前载荷 ==========
 b64 = ""
