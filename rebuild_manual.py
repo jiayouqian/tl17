@@ -10,7 +10,7 @@
 import zlib, base64, re, os
 
 ROOT = r'F:\天龙传奇推广链接'
-NEW_VER = 'v20261207400016'
+NEW_VER = 'v20261207400017'
 import re as _re
 VER_PAT = _re.compile(r"v2026\d{10}")
 
@@ -588,6 +588,34 @@ old_block = html[start:end]
 
 html = html[:start] + MANUAL_BLOCK + html[end:]
 
+# ========== 外壳骨架规整：平衡 #home 内部 div 配对，并将游离首页模块归回 #home 容器 ==========
+HOME_OPEN = '<div class="page on" id="home">'
+MANUAL_OPEN = '<div class="page" id="manual">'
+_hi = html.find(HOME_OPEN); _mi = html.find(MANUAL_OPEN)
+if _hi != -1 and _mi != -1 and _hi < _mi:
+    _head = html[:_hi]
+    _home_body = html[_hi+len(HOME_OPEN):_mi]
+    _rest = html[_mi:]
+    # 栈平衡：剔除 body 内出栈为空时遇到的孤立 </div>（历史多余闭合）
+    _toks = list(re.finditer(r'<div\b[^>]*>|</div>', _home_body))
+    _st = []
+    _orphan = []
+    for _m in _toks:
+        if _m.group().startswith('</'):
+            if _st:
+                _st.pop()
+            else:
+                _orphan.append(_m.start())
+        else:
+            _st.append(_m.start())
+    for _p in reversed(_orphan):
+        _e = _home_body.find('</div>', _p) + len('</div>')
+        _home_body = _home_body[:_p] + _home_body[_e:]
+    html = _head + HOME_OPEN + _home_body + '</div>\n' + _rest
+    print(f"[规整] 剔除孤立闭合标签 {len(_orphan)} 个，首页游离模块已归回 #home 容器")
+else:
+    print("[规整] home/manual 锚点缺失，跳过骨架规整")
+
 # ========== 外壳清洗：删除首页「奖励领取」独立入口卡（已并入福利礼包，幂等） ==========
 recharge_card = re.compile(r'\n    <div data-go="manual" data-section="recharge".*?\n    </div>', re.S)
 _rc = recharge_card.findall(html)
@@ -656,6 +684,33 @@ if _ci != -1 and _pi != -1 and _ci < _pi:
     print(f"[清洗] 核心数据区后历史残留福利裸卡 {_res_n} 张已删除")
 else:
     print("[清洗] 核心数据区/豪礼锚点缺失，跳过残留裸卡清洗")
+
+# ========== 最终兜底：清洗/注入完成后，对 #home 段做栈平衡，剔除残留孤立闭合 ==========
+_h2 = html.find(HOME_OPEN); _m2 = html.find(MANUAL_OPEN)
+if _h2 != -1 and _m2 != -1 and _h2 < _m2:
+    _seg = html[_h2:_m2]
+    _inner = _seg[len(HOME_OPEN):]
+    # 闭合去留由栈判定：栈非空则保留并弹栈，栈空则作为孤立闭合计数跳过
+    _toks = list(re.finditer(r'<div\b[^>]*>|</div>', _inner))
+    _st = []; _orph = []
+    for _m in _toks:
+        if _m.group().startswith('</'):
+            if _st:
+                _st.pop()
+            else:
+                _orph.append(_m.start())
+        else:
+            _st.append(_m.start())
+    for _p in reversed(_orph):
+        _e = _inner.find('</div>', _p) + len('</div>')
+        _inner = _inner[:_p] + _inner[_e:]
+    _missing = len(_st)
+    if _missing:
+        _inner = _inner.rstrip() + '\n' + ('  </div>\n' * _missing)
+    html = html[:_h2] + HOME_OPEN + _inner + '</div>\n' + html[_m2:]
+    print(f"[兜底] home 段最终平衡：剔除孤立闭合 {len(_orph)} 个，补齐缺失闭合 {_missing} 个")
+else:
+    print("[兜底] home/manual 锚点缺失，跳过最终平衡")
 
 # ========== 整份 HTML 版本号统一（外壳头部预加载/横幅资源 + 内联脚本） ==========
 html = VER_PAT.sub(NEW_VER, html)
