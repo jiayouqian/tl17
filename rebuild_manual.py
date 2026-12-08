@@ -10,7 +10,7 @@
 import zlib, base64, re, os
 
 ROOT = r'F:\天龙传奇推广链接'
-NEW_VER = 'v20261207400015'
+NEW_VER = 'v20261207400016'
 import re as _re
 VER_PAT = _re.compile(r"v2026\d{10}")
 
@@ -638,6 +638,24 @@ html = _perks_dup.sub('', html)
 print(f"[去重] 清除历史残留豪礼块 {_dup_n} 份，注入后仅保留 1 份")
 
 html = html.replace(PERKS_ANCHOR, PERKS_HTML + PERKS_ANCHOR, 1)
+
+# ========== 外壳清洗：删除核心数据区与开服豪礼四宫格之间的历史残留福利裸卡组（幂等） ==========
+CORE_A = '<!-- 核心数据冲击区 -->'
+PERKS_A = '<!-- 开服豪礼卖点 -->'
+_ci = html.find(CORE_A)
+_pi = html.find(PERKS_A)
+if _ci != -1 and _pi != -1 and _ci < _pi:
+    _head, _middle, _tail = html[:_ci], html[_ci:_pi], html[_pi:]
+    _card = re.compile(
+        r'<div style="background:linear-gradient\(145deg,rgba\(20,38,30,.95\),rgba\(10,20,15,.98\)\);border:1px solid rgba\(212,184,122,.18\);border-radius:10px;padding:10px 12px;">\s*'
+        r'<div[^>]*>[^<]*</div>\s*<div[^>]*>[^<]*</div>\s*</div>'
+    )
+    _res_n = len(_card.findall(_middle))
+    _middle = _card.sub('', _middle)
+    html = _head + _middle + _tail
+    print(f"[清洗] 核心数据区后历史残留福利裸卡 {_res_n} 张已删除")
+else:
+    print("[清洗] 核心数据区/豪礼锚点缺失，跳过残留裸卡清洗")
 
 # ========== 整份 HTML 版本号统一（外壳头部预加载/横幅资源 + 内联脚本） ==========
 html = VER_PAT.sub(NEW_VER, html)
