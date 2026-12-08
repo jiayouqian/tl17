@@ -2,15 +2,15 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://miaoda.feishu.cn; img-src 'self' data: blob: https://*.byteimg.com; font-src https://miaoda.feishu.cn; connect-src 'self' https://tlbb.hfynxx.top; frame-ancestors 'none'; form-action 'self'; base-uri 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://miaoda.feishu.cn; img-src 'self' data: blob: https://*.byteimg.com; font-src https://miaoda.feishu.cn; connect-src 'self' https://tlbb.hfynxx.top https://tlbbb.hfynxx.top https://wrtl.ququ.im; frame-ancestors 'none'; form-action 'self'; base-uri 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script src="assets/frame-guard.js?v=v20261208400024"></script>
+<script src="assets/frame-guard.js?v=v20261208400025"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>天龙手游专区 · 畅玩版 & 国语版</title>
-<meta name="description" content="天龙手游专区，畅玩版与国语版双版本攻略、职业门派指引、福利领取与下载入口。">
+<title>天龙手游专区 · 国语版 & 畅玩版 & 魔幻版</title>
+<meta name="description" content="天龙手游专区，国语版、畅玩版、魔幻版三版本攻略、职业门派指引、福利领取与下载入口。">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:radial-gradient(120% 80% at 50% 0%,#1a130b 0%,#0d0a06 58%,#080603 100%) fixed;color:#f2e7cf;font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
@@ -22,7 +22,8 @@ header{display:flex;align-items:center;justify-content:space-between;padding:8px
 .back{font-size:12px;color:#b6a584;text-decoration:none;border:1px solid #33271a;border-radius:999px;padding:2px 10px;flex:none}
 .back:hover{color:#c9a45c;border-color:#c9a45c}
 /* 双滚动区：框体 3:2，图源为 16:9 原图，contain 完整显示不裁切，上下各约 5% 深色边 */
-.dual{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;min-height:0;align-content:space-evenly}
+.dual{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1;min-height:0;align-content:space-evenly}
+@media(max-width:1200px){.dual{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){.dual{grid-template-columns:1fr;gap:8px}}
 .zc{position:relative;background:#171209;border-radius:12px;overflow:hidden;min-width:0;min-height:0;display:flex;flex-direction:column}
 .zc-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px 0}
@@ -46,36 +47,48 @@ header{display:flex;align-items:center;justify-content:space-between;padding:8px
 <body>
 <div class="wrap">
   <header>
-    <div class="logo"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 5.2L19.5 9l-5.3 1.8L12 16l-2.2-5.2L4.5 9l5.3-1.8z" fill="#c9a45c"/></svg><div>天龙手游专区<small>畅玩版 · 国语版</small></div></div>
+    <div class="logo"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 5.2L19.5 9l-5.3 1.8L12 16l-2.2-5.2L4.5 9l5.3-1.8z" fill="#c9a45c"/></svg><div>天龙手游专区<small>国语版 · 畅玩版 · 魔幻版</small></div></div>
     <a class="back" href="index.html">‹ 返回门户</a>
   </header>
 
   <div class="dual">
-    <!-- 畅玩版滚动区(全图帧) -->
-    <div class="zc cw-zc">
-      <div class="zc-hd"><b>畅玩版</b><em>经典天龙八部</em><a class="enter" href="tl-changwan.html?v=v20261208400024">进入畅玩版 ›</a></div>
-      <div class="carousel cw-car" data-href="tl-changwan.html">
-        <div class="slide on"><img src="assets/home-carousel/cw_17profession_uni.webp?v=v20261208400024" alt="畅玩天龙17职业"></div><div class="slide"><img src="assets/home-carousel/cw_gonglue_uni.webp?v=v20261208400024" alt="畅玩天龙游戏攻略" decoding="async"></div><div class="slide"><img src="assets/home-carousel/cw_xinwanfa_uni.webp?v=v20261208400024" alt="畅玩天龙更新全新玩法" decoding="async"></div><div class="slide"><img src="assets/home-carousel/cw_emei_uni.webp?v=v20261208400024" alt="畅玩天龙峨眉门派" decoding="async"></div><div class="slide"><img src="assets/home-carousel/cw_shuangjie_uni.webp?v=v20261208400024" alt="畅玩天龙双节同庆" decoding="async"></div><div class="dots"><button class="dot on" data-i="0" type="button" aria-label="第1张"></button><button class="dot" data-i="1" type="button" aria-label="第2张"></button><button class="dot" data-i="2" type="button" aria-label="第3张"></button><button class="dot" data-i="3" type="button" aria-label="第4张"></button><button class="dot" data-i="4" type="button" aria-label="第5张"></button></div>
+    <!-- ①国语版滚动区 -->
+    <div class="zc ml">
+      <div class="zc-hd"><b>国语版</b><em>17职业国语版</em><a class="enter" href="tl-mohuan.html?ver=v20261208400025">进入国语版 ›</a></div>
+      <div class="carousel ml-car" data-href="tl-mohuan.html?ver=v20261208400025">
+        <div class="slide on"><img src="assets/home-carousel/ml_guoyu1.webp?v=v20261208400025" alt="天龙国语版宣传图1"></div>
+        <div class="slide"><img src="assets/home-carousel/ml_guoyu2.webp?v=v20261208400025" alt="天龙国语版宣传图2" decoding="async"></div>
+        <div class="slide"><img src="assets/home-carousel/ml_guoyu3.webp?v=v20261208400025" alt="天龙国语版宣传图3" decoding="async"></div>
+        <div class="slide"><img src="assets/home-carousel/ml_guoyu4.webp?v=v20261208400025" alt="天龙国语版宣传图4" decoding="async"></div>
+        <div class="slide"><img src="assets/home-carousel/ml_guoyu5.webp?v=v20261208400025" alt="天龙国语版宣传图5" decoding="async"></div>
+        <div class="dots"><button class="dot on" data-i="0" type="button" aria-label="第1张"></button><button class="dot" data-i="1" type="button" aria-label="第2张"></button><button class="dot" data-i="2" type="button" aria-label="第3张"></button><button class="dot" data-i="3" type="button" aria-label="第4张"></button><button class="dot" data-i="4" type="button" aria-label="第5张"></button></div>
       </div>
     </div>
-    <!-- 国语版滚动区 -->
-    <div class="zc ml">
-      <div class="zc-hd"><b>国语版</b><em>17职业国语版</em><a class="enter" href="tl-mohuan.html?ver=v20261208400024">进入国语版 ›</a></div>
-      <div class="carousel ml-car" data-href="tl-mohuan.html?ver=v20261208400024">
-        <div class="slide on"><img src="assets/home-carousel/ml_guoyu1.webp?v=v20261208400024" alt="天龙国语版宣传图1"></div>
-        <div class="slide"><img src="assets/home-carousel/ml_guoyu2.webp?v=v20261208400024" alt="天龙国语版宣传图2" decoding="async"></div>
-        <div class="slide"><img src="assets/home-carousel/ml_guoyu3.webp?v=v20261208400024" alt="天龙国语版宣传图3" decoding="async"></div>
-        <div class="slide"><img src="assets/home-carousel/ml_guoyu4.webp?v=v20261208400024" alt="天龙国语版宣传图4" decoding="async"></div>
-        <div class="slide"><img src="assets/home-carousel/ml_guoyu5.webp?v=v20261208400024" alt="天龙国语版宣传图5" decoding="async"></div>
+    <!-- ②畅玩版滚动区(全图帧) -->
+    <div class="zc cw-zc">
+      <div class="zc-hd"><b>畅玩版</b><em>经典天龙八部</em><a class="enter" href="tl-changwan.html?v=v20261208400025">进入畅玩版 ›</a></div>
+      <div class="carousel cw-car" data-href="tl-changwan.html">
+        <div class="slide on"><img src="assets/home-carousel/cw_17profession_uni.webp?v=v20261208400025" alt="畅玩天龙17职业"></div><div class="slide"><img src="assets/home-carousel/cw_gonglue_uni.webp?v=v20261208400025" alt="畅玩天龙游戏攻略" decoding="async"></div><div class="slide"><img src="assets/home-carousel/cw_xinwanfa_uni.webp?v=v20261208400025" alt="畅玩天龙更新全新玩法" decoding="async"></div><div class="slide"><img src="assets/home-carousel/cw_emei_uni.webp?v=v20261208400025" alt="畅玩天龙峨眉门派" decoding="async"></div><div class="slide"><img src="assets/home-carousel/cw_shuangjie_uni.webp?v=v20261208400025" alt="畅玩天龙双节同庆" decoding="async"></div><div class="dots"><button class="dot on" data-i="0" type="button" aria-label="第1张"></button><button class="dot" data-i="1" type="button" aria-label="第2张"></button><button class="dot" data-i="2" type="button" aria-label="第3张"></button><button class="dot" data-i="3" type="button" aria-label="第4张"></button><button class="dot" data-i="4" type="button" aria-label="第5张"></button></div>
+      </div>
+    </div>
+    <!-- ③魔幻版滚动区 -->
+    <div class="zc mg-zc">
+      <div class="zc-hd"><b>魔幻版</b><em>正版0.01折</em><a class="enter" href="tl-magic.html?v=v20261208400025">进入魔幻版 ›</a></div>
+      <div class="carousel mg-car" data-href="tl-magic.html?v=v20261208400025">
+        <div class="slide on"><img src="assets/images/magic/banner/banner_01_001zhe.webp?v=v20261208400025" alt="天龙魔幻版宣传图1"></div>
+        <div class="slide"><img src="assets/images/magic/banner/banner_02_lifetime.webp?v=v20261208400025" alt="天龙魔幻版宣传图2" decoding="async"></div>
+        <div class="slide"><img src="assets/images/magic/banner/banner_03_leichong.webp?v=v20261208400025" alt="天龙魔幻版宣传图3" decoding="async"></div>
+        <div class="slide"><img src="assets/images/magic/banner/banner_04_level.webp?v=v20261208400025" alt="天龙魔幻版宣传图4" decoding="async"></div>
+        <div class="slide"><img src="assets/images/magic/banner/banner_05_danbitie.webp?v=v20261208400025" alt="天龙魔幻版宣传图5" decoding="async"></div>
         <div class="dots"><button class="dot on" data-i="0" type="button" aria-label="第1张"></button><button class="dot" data-i="1" type="button" aria-label="第2张"></button><button class="dot" data-i="2" type="button" aria-label="第3张"></button><button class="dot" data-i="3" type="button" aria-label="第4张"></button><button class="dot" data-i="4" type="button" aria-label="第5张"></button></div>
-      </div></div>
+      </div>
     </div>
 
-  <p class="foot">天龙手游专区 · 畅玩版(经典天龙八部) + 国语版(17职业国语版)</p>
+  <p class="foot">天龙手游专区 · 国语版(17职业) + 畅玩版(经典天龙八部) + 魔幻版(正版0.01折)</p>
 </div>
-<script src="assets/carousel.js?v=v20261208400024"></script>
-<script src="assets/rv-check.js?v=v20261208400024"></script>
-<script src="assets/kefu.js?v=v20261208400024"></script>
+<script src="assets/carousel.js?v=v20261208400025"></script>
+<script src="assets/rv-check.js?v=v20261208400025"></script>
+<script src="assets/kefu.js?v=v20261208400025"></script>
 
 </body>
 </html>
