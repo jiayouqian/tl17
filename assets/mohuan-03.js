@@ -42,6 +42,8 @@
       if(href.charAt(0)==='#'){
         e.preventDefault();
         var sec=s.getAttribute('data-section');
+        var target=href.slice(1);
+        if(typeof go==='function' && document.getElementById(target)) go(target);
         if(sec&&typeof showSection==='function')showSection(sec);
         setTimeout(function(){
           var tgt=document.querySelector(href);
@@ -61,7 +63,28 @@
 (function(){
   var ds = Array.prototype.slice.call(document.querySelectorAll('details'));
   var curVer = (location.search.match(/[?&]ver=([^&]+)/) || [])[1] || (typeof v !== 'undefined' ? v : '');
-  var mlFoldOpen = [];
+  window.__mlFoldOpen = window.__mlFoldOpen || [];
+  var mlFoldOpen = window.__mlFoldOpen;
+  function foldIndex(d){ return mlFoldOpen.indexOf(d); }
+  function foldPush(d){ if(d && d.open && foldIndex(d)<0) mlFoldOpen.push(d); }
+  function foldRemove(d){ var i=foldIndex(d); if(i>=0) mlFoldOpen.splice(i,1); }
+  /* 折叠是否仍在 DOM 且属于当前可见页签 */
+  function foldVisible(d){
+    if(!d || !document.body.contains(d)) return false;
+    var pg=d.closest('.page');
+    if(pg && !pg.classList.contains('on')) return false;
+    return true;
+  }
+  /* 栈内当前有效（用户交互展开 + 仍可见 + 仍打开）的折叠，按入栈顺序 */
+  function activeFolds(){
+    return mlFoldOpen.filter(function(d){ return d && d.open && foldVisible(d); });
+  }
+  /* 切分区：非目标分区折叠一律出栈（程序化展开不入交互栈） */
+  window.__mlFoldPrune = function(section){
+    Array.prototype.slice.call(document.querySelectorAll('#manual details[data-section]')).forEach(function(d){
+      if(d.getAttribute('data-section')!==section) foldRemove(d);
+    });
+  };
 
   /* 占位记录：只维护一条，popstate弹后立即重推，历史栈长度稳定不膨胀 */
   function pushPlaceholder(){
@@ -72,28 +95,29 @@
   }
   pushPlaceholder();
 
-  /* details事件委托：1个监听器代替73个，自动支持动态新增的details */
+  /* 仅用户点击 summary 触发的折叠翻转才入返回栈；程序化 open 赋值不入栈（对齐畅玩版：默认/程序展开不占返回层） */
+  document.addEventListener('click', function(e){
+    var sum = e.target && e.target.closest ? e.target.closest('summary') : null;
+    if(!sum) return;
+    var d = sum.parentElement;
+    if(d && d.tagName==='DETAILS') d.__mlUser = true;
+  }, true);
   document.addEventListener('toggle', function(e){
     var d = e.target;
-    if (d.tagName !== 'DETAILS') return;
-    if (d.open) {
-      if (mlFoldOpen.indexOf(d) < 0) mlFoldOpen.push(d);
-    } else {
-      var i = mlFoldOpen.indexOf(d); if (i >= 0) mlFoldOpen.splice(i, 1);
-    }
+    if(d.tagName!=='DETAILS') return;
+    if(d.__mlUser){ d.__mlUser = false; d.open ? foldPush(d) : foldRemove(d); }
   }, true);
 
   /* popstate：收折叠(逐层)→回页签(JS栈)→退出；处理后重推占位保持栈稳定 */
   window.addEventListener('popstate', function(e){
     if (e.state && e.state.fk) return;
-    while (mlFoldOpen.length) {
-      var last = mlFoldOpen[mlFoldOpen.length - 1];
-      if (last && last.open) {
-        last.removeAttribute('open'); mlFoldOpen.pop();
-        pushPlaceholder();
-        return;
-      }
-      mlFoldOpen.pop();
+    var opens = activeFolds();
+    if(opens.length){
+      var last = opens[opens.length - 1];
+      last.removeAttribute('open');
+      foldRemove(last);
+      pushPlaceholder();
+      return;
     }
     var pages = window.__mlPages || [];
     if (pages.length) {
@@ -114,8 +138,8 @@
   function restoreState(sv){
     if(!sv) return;
     ds.forEach(function(d){ d.removeAttribute('open'); });
-    mlFoldOpen = [];
-    (sv.open||[]).forEach(function(i){ if(ds[i]) { ds[i].open = true; mlFoldOpen.push(ds[i]); } });
+    mlFoldOpen.length = 0;
+    (sv.open||[]).forEach(function(i){ if(ds[i]) { ds[i].open = true; } });
     var pg = sv.page && document.getElementById(sv.page) ? sv.page : 'home';
     showMlPage(pg);
     window.scrollTo(0, sv.y || 0);

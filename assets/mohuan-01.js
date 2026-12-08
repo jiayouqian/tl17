@@ -27,5 +27,7 @@
       var subDs2 = document.querySelectorAll('#manual .sub-details');
       for(var k=0;k<subDs2.length;k++){ subDs2[k].open=false; }
     }, 100);
+    /* 切分区：非目标分区折叠退出返回栈（程序化展开不占返回层） */
+    if(typeof window.__mlFoldPrune==='function') window.__mlFoldPrune(section);
     window.scrollTo(0,0);
   }

@@ -10,7 +10,7 @@
 import zlib, base64, re, os
 
 ROOT = r'F:\天龙传奇推广链接'
-NEW_VER = 'v20261207400020'
+NEW_VER = 'v20261208400021'
 import re as _re
 VER_PAT = _re.compile(r"v2026\d{10}")
 
