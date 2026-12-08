@@ -95,6 +95,15 @@
   }
   pushPlaceholder();
 
+  /* 初始分区兜底：导航无高亮时默认对齐 welfare 分区，避免首屏 curSec=null 入栈 */
+  (function(){
+    var curOn = document.querySelector('.guide-nav button.on');
+    if(!curOn){
+      var def = document.querySelector('.guide-nav button[data-section="welfare"]');
+      if(def) def.classList.add('on');
+    }
+  })();
+
   /* 仅用户点击 summary 触发的折叠翻转才入返回栈；程序化 open 赋值不入栈（对齐畅玩版：默认/程序展开不占返回层） */
   document.addEventListener('click', function(e){
     var sum = e.target && e.target.closest ? e.target.closest('summary') : null;
@@ -123,9 +132,12 @@
     var secs = window.__mlSections || [];
     if(secs.length){
       var prevSec = secs.pop();
-      if(prevSec && typeof showSection === 'function') showSection(prevSec);
-      pushPlaceholder();
-      return;
+      if(prevSec){
+        if(typeof showSection === 'function') showSection(prevSec);
+        pushPlaceholder();
+        return;
+      }
+      /* 空值层：不落 showSection(null)，继续向下一层栈回退 */
     }
     var pages = window.__mlPages || [];
     if (pages.length) {
@@ -141,7 +153,10 @@
   function snapState(){
     var openIds = [];
     ds.forEach(function(d,i){ if(d.open) openIds.push(i); });
-    return { y: window.scrollY, page: curMlPage(), open: openIds, hash: location.hash, pages: window.__mlPages || [] };
+    var curSecBtn = document.querySelector('.guide-nav button.on');
+    var curSec = curSecBtn ? curSecBtn.getAttribute('data-section') : null;
+    return { y: window.scrollY, page: curMlPage(), open: openIds, hash: location.hash,
+             pages: window.__mlPages || [], sections: window.__mlSections || [], sec: curSec };
   }
   function restoreState(sv){
     if(!sv) return;
@@ -152,6 +167,8 @@
     showMlPage(pg);
     window.scrollTo(0, sv.y || 0);
     window.__mlPages = sv.pages || [];
+    window.__mlSections = sv.sections || [];
+    if(sv.sec && typeof showSection === 'function') showSection(sv.sec);
   }
 
   /* 秒更新：URL ver 比较法 */
@@ -232,7 +249,7 @@ document.addEventListener('click', function (e) {
     var secNav = el.getAttribute('data-section');
     var curOn = document.querySelector('.guide-nav button.on');
     var curSec = curOn ? curOn.getAttribute('data-section') : null;
-    if(secNav && secNav!==curSec){ (window.__mlSections = window.__mlSections || []).push(curSec); }
+    if(secNav && secNav!==curSec && curSec){ (window.__mlSections = window.__mlSections || []).push(curSec); }
     if (secNav && typeof showSection === 'function') showSection(secNav);
     if (window.__mlLoadLazy) window.__mlLoadLazy();
     return;
