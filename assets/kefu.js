@@ -63,7 +63,11 @@
     if(open && !was){
       if(!__fkPushed){ __fkPushed = true; try{ history.pushState({fk:1},''); }catch(e){} }
     } else if(!open && was){
-      if(__fkPushed){ __fkPushed = false; try{ history.back(); }catch(e){} }
+      if(__fkPushed){
+        __fkPushed = false;
+        /* 不 history.back()：用 replaceState 移除客服占位，不触发 popstate，避免连带退手册一层 */
+        try{ history.replaceState({ml:1},''); }catch(e){}
+      }
     }
   }
   window.fkToggle = function (e) {
@@ -74,10 +78,13 @@
   window.fkClose = function () {
     fkSetOpen(document.getElementById('fkPanel'), false);
   };
-  /* 手机返回键：收起客服面板（浏览器已后退一格，这里只负责关面板） */
+  /* 手机返回键收起客服面板：本次返回归客服消费，置标记让手册返回栈跳过，防一次返回退两层 */
   window.addEventListener('popstate', function(){
     var p = document.getElementById('fkPanel');
-    if (p && p.classList.contains('open')) { p.classList.remove('open'); }
+    if (p && p.classList.contains('open')) {
+      p.classList.remove('open');
+      window.__fkBackConsumed = true;
+    }
     __fkPushed = false;
   });
   var fkToastTimer = 0;
