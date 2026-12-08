@@ -212,10 +212,6 @@ document.addEventListener('click', function (e) {
     }, 300);
     return;
   }
-  if ((el = t.closest('[data-copy]'))) {
-    e.preventDefault();
-    copyText(el.getAttribute('data-copy'), el);
-  }
 });
 
 /* ===== 长图灯箱（外部脚本委托绑定，严格 CSP 下不使用内联 script；惰性取元素，兼容脚本先于灯箱 DOM 加载） ===== */

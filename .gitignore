@@ -5,3 +5,5 @@ _backup/
 _backup_*.html
 audit_*
 _agent_output/pick_*.json
+*.bak_v*
+*.orig

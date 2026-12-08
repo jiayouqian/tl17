@@ -13,11 +13,6 @@ function go(n){
   /* 页签层级入 JS 栈（不 pushState，历史栈只放占位记录） */
   (window.__mlPages = window.__mlPages || []).push(cur);
 }
-function scrollToSec(i,e){
-  e.preventDefault();
-  var secs=document.querySelectorAll('#manual>details');
-  if(secs[i]){secs[i].scrollIntoView({behavior:'smooth',block:'start'});secs[i].open=true;}
-}
 function copyText(txt, btn) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(txt).then(function () { flash(btn); }).catch(function () { legacyCopy(txt, btn); });
