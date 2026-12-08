@@ -10,7 +10,7 @@
 import zlib, base64, re, os
 
 ROOT = r'F:\天龙传奇推广链接'
-NEW_VER = 'v20261207400018'
+NEW_VER = 'v20261207400019'
 import re as _re
 VER_PAT = _re.compile(r"v2026\d{10}")
 
@@ -304,7 +304,7 @@ def fig_full(name, cap, extra_cls=""):
             f'<div class="guide-fig-full-cap">{cap}</div></div>')
 
 # ========== 分区一：福利礼包（一、基础领取礼包） ==========
-WELFARE = f'''  <details data-section="welfare"><summary style="padding:10px 14px;color:#e8d5a8;font-weight:bold;font-size:13px;cursor:pointer;list-style:none;">福利礼包</summary>
+WELFARE = f'''  <details open data-section="welfare"><summary style="padding:10px 14px;color:#e8d5a8;font-weight:bold;font-size:13px;cursor:pointer;list-style:none;">福利礼包</summary>
     <div class="details-content" style="padding:10px 14px;color:#c8b898;font-size:13px;line-height:1.8;">
       <div class="premium-card">
         {sec("一、基础领取礼包")}
@@ -463,7 +463,7 @@ zhuangbei_body = (
     + tip("提示", "以上属玄学，做装备终究看运气。")
 )
 
-STRATEGY = f'''  <details data-section="strategy"><summary style="padding:10px 14px;color:#e8d5a8;font-weight:bold;font-size:13px;cursor:pointer;list-style:none;">新手攻略</summary>
+STRATEGY = f'''  <details open data-section="strategy"><summary style="padding:10px 14px;color:#e8d5a8;font-weight:bold;font-size:13px;cursor:pointer;list-style:none;">新手攻略</summary>
     <div class="details-content" style="padding:10px 14px;color:#c8b898;font-size:13px;line-height:1.8;">
       <div class="premium-card">
         {sec("二、正式打造流程")}
@@ -518,7 +518,7 @@ STRATEGY = f'''  <details data-section="strategy"><summary style="padding:10px 1
 '''
 
 # ========== 分区三：幻化战力榜（六、幻化战力榜） ==========
-HUANHUA = f'''  <details data-section="huanhua"><summary style="padding:10px 14px;color:#e8d5a8;font-weight:bold;font-size:13px;cursor:pointer;list-style:none;">幻化战力榜</summary>
+HUANHUA = f'''  <details open data-section="huanhua"><summary style="padding:10px 14px;color:#e8d5a8;font-weight:bold;font-size:13px;cursor:pointer;list-style:none;">幻化战力榜</summary>
     <div class="details-content" style="padding:10px 14px;color:#c8b898;font-size:13px;line-height:1.8;">
       <div class="premium-card">
         {sec("六、幻化战力榜")}
@@ -671,25 +671,29 @@ _h2 = html.find(HOME_OPEN); _m2 = html.find(MANUAL_OPEN)
 if _h2 != -1 and _m2 != -1 and _h2 < _m2:
     _seg = html[_h2:_m2]
     _inner = _seg[len(HOME_OPEN):]
-    # 闭合去留由栈判定：栈非空则保留并弹栈，栈空则作为孤立闭合计数跳过
+    # 重建式栈平衡：遍历 div 标签，栈空孤立闭直接不进入输出；缺失闭在段尾补齐
     _toks = list(re.finditer(r'<div\b[^>]*>|</div>', _inner))
-    _st = []; _orph = []
+    _st = []; _orph = 0; _parts = []; _cur = 0
     for _m in _toks:
-        if _m.group().startswith('</'):
+        _tk = _m.group()
+        if _tk.startswith('</'):
             if _st:
                 _st.pop()
             else:
-                _orph.append(_m.start())
+                # 孤立闭合：跳过该标签，不进入输出
+                _parts.append(_inner[_cur:_m.start()])
+                _cur = _m.end(); _orph += 1; continue
         else:
             _st.append(_m.start())
-    for _p in reversed(_orph):
-        _e = _inner.find('</div>', _p) + len('</div>')
-        _inner = _inner[:_p] + _inner[_e:]
+        _parts.append(_inner[_cur:_m.end()])
+        _cur = _m.end()
+    _parts.append(_inner[_cur:])
+    _inner = ''.join(_parts).rstrip()
     _missing = len(_st)
     if _missing:
-        _inner = _inner.rstrip() + '\n' + ('  </div>\n' * _missing)
-    html = html[:_h2] + HOME_OPEN + _inner + '</div>\n' + html[_m2:]
-    print(f"[兜底] home 段最终平衡：剔除孤立闭合 {len(_orph)} 个，补齐缺失闭合 {_missing} 个")
+        _inner += '\n' + ('  </div>\n' * _missing)
+    html = html[:_h2] + HOME_OPEN + _inner + '\n</div>\n' + html[_m2:]
+    print(f"[兜底] home 段最终平衡：剔除孤立闭合 {_orph} 个，补齐缺失闭合 {_missing} 个")
 else:
     print("[兜底] home/manual 锚点缺失，跳过最终平衡")
 
