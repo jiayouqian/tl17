@@ -7,3 +7,5 @@ audit_*
 _agent_output/pick_*.json
 *.bak_v*
 *.orig
+.trae/
+.trae-html-share-packages/
