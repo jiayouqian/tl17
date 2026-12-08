@@ -10,7 +10,7 @@
 import zlib, base64, re, os
 
 ROOT = r'F:\天龙传奇推广链接'
-NEW_VER = 'v20261207400019'
+NEW_VER = 'v20261207400020'
 import re as _re
 VER_PAT = _re.compile(r"v2026\d{10}")
 
@@ -472,8 +472,8 @@ STRATEGY = f'''  <details open data-section="strategy"><summary style="padding:1
         {step(2, "宝石打造", gem_body)}
         {fig_full("img7", "原石道具详情")}
         {step(3, "神器打造", shenqi_body)}
-        {figs(("img8", "积分·宝珠代币入口"), ("img9", "积分商城·神器材料"), ("img10", "藏宝阁材料兑换"), ("img11", "神秘商城·无双分页"), ("img12", "神秘商城·入圣分页"))}
-        {figs(("img13", "神秘商城·造化分页"), ("img14", "38元·点石成金礼包"))}
+        {figs(("img8", "积分·宝珠代币入口"), ("img9", "积分商城·神器材料"), ("img10", "藏宝阁材料兑换"), ("img11", "神秘商城·无双分页"), ("img12", "神器·神秘商城入圣分页"))}
+        {figs(("img13", "神器·神秘商城造化分页"), ("img14", "38元·点石成金礼包"))}
         {step(4, "暗器打造", anqi_body)}
         {fig_full("img15", "68元·渐入佳境礼包")}
         {step(5, "武魂打造", wuhun_body)}
@@ -481,7 +481,7 @@ STRATEGY = f'''  <details open data-section="strategy"><summary style="padding:1
         {figs(("img17", "商城·宗师段位材料页"), ("img18", "积分商城·暗器材料"))}
         {step(7, "名望头衔", mingwang_body)}
         {step(8, "经脉打造", jingmai_body)}
-        {figs(("img19", "积分商城·暗器与珍稀材料"), ("img20", "神秘商城·造化分页"), ("img21", "神秘商城·入圣分页"), ("img22", "征战商店选购"))}
+        {figs(("img19", "积分商城·暗器与珍稀材料"), ("img20", "经脉·神秘商城造化分页"), ("img21", "经脉·神秘商城入圣分页"), ("img22", "征战商店选购"))}
         {fig_full("img24", "328元·独步武林礼包")}
         {step(9, "龙纹打造", longwen_body)}
         {step(10, "护心镜打造", huxin_body)}
