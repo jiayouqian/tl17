@@ -10,7 +10,7 @@
 import zlib, base64, re, os
 
 ROOT = r'F:\天龙传奇推广链接'
-NEW_VER = 'v20261207400017'
+NEW_VER = 'v20261207400018'
 import re as _re
 VER_PAT = _re.compile(r"v2026\d{10}")
 
@@ -633,57 +633,38 @@ if _adv:
 else:
     print("[清洗] 首页四卡块已不存在（幂等跳过）")
 
-# ========== 外壳注入：首页开服豪礼卖点文本卡（纯文本，不动轮播图） ==========
+# ========== 首页豪礼整块：合并鸡肋三列与四宫格为一块纯展示（两列纯文字，无卡片按钮质感） ==========
 PERKS_ANCHOR = '  <!-- 玩家服务说明 -->'
 assert html.count(PERKS_ANCHOR) == 1, "玩家服务说明锚点异常"
-PERKS_HTML = '''  <!-- 开服豪礼卖点 -->
-  <div style="width:94%;margin:0 auto 6px;text-align:center;">
-    <div style="display:inline-block;font-size:12px;color:#b8a888;letter-spacing:3px;padding:4px 16px;border-top:1px solid rgba(212,184,122,.15);border-bottom:1px solid rgba(212,184,122,.15);">开服豪礼 · 上线即领</div>
-  </div>
-  <div style="width:94%;margin:6px auto 10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-    <div style="background:linear-gradient(145deg,rgba(20,38,30,.95),rgba(10,20,15,.98));border:1px solid rgba(212,184,122,.18);border-radius:10px;padding:10px 12px;">
-      <div style="font-size:13px;color:#d4b87a;font-weight:bold;margin-bottom:4px;">💰 充值比例 1:6480</div>
-      <div style="font-size:11px;color:#b8a888;line-height:1.6;">首充双倍，起步领先</div>
-    </div>
-    <div style="background:linear-gradient(145deg,rgba(20,38,30,.95),rgba(10,20,15,.98));border:1px solid rgba(212,184,122,.18);border-radius:10px;padding:10px 12px;">
-      <div style="font-size:13px;color:#d4b87a;font-weight:bold;margin-bottom:4px;">🎁 开服送礼</div>
-      <div style="font-size:11px;color:#b8a888;line-height:1.6;">3000w 绑定元宝 · 110w 储备元宝 · 7级宝石套 · 绝世重楼套 · 满血脉六大神兽</div>
-    </div>
-    <div style="background:linear-gradient(145deg,rgba(20,38,30,.95),rgba(10,20,15,.98));border:1px solid rgba(212,184,122,.18);border-radius:10px;padding:10px 12px;">
-      <div style="font-size:13px;color:#d4b87a;font-weight:bold;margin-bottom:4px;">✨ 同步官服</div>
-      <div style="font-size:11px;color:#b8a888;line-height:1.6;">顶级幻化 · 绝美时装 · 炫酷坐骑</div>
-    </div>
-    <div style="background:linear-gradient(145deg,rgba(20,38,30,.95),rgba(10,20,15,.98));border:1px solid rgba(212,184,122,.18);border-radius:10px;padding:10px 12px;">
-      <div style="font-size:13px;color:#d4b87a;font-weight:bold;margin-bottom:4px;">🎫 升级豪礼</div>
-      <div style="font-size:11px;color:#b8a888;line-height:1.6;">丰富道具 · 大量充值卡</div>
+NEW_PERKS_HTML = '''  <!-- 开服豪礼卖点 -->
+  <div style="width:94%;margin:12px auto 8px;background:linear-gradient(145deg,rgba(20,38,30,.95),rgba(10,20,15,.98));border:1px solid rgba(212,184,122,.08);border-radius:10px;padding:14px 12px;">
+    <div style="text-align:center;font-size:12px;color:#b8a888;letter-spacing:3px;margin-bottom:10px;">开服豪礼 · 上线即领</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;">
+      <div>
+        <div style="font-size:13px;color:#d4b87a;font-weight:bold;margin-bottom:3px;">💰 充值比例 1:6480</div>
+        <div style="font-size:11px;color:#b8a888;line-height:1.6;">首充双倍，起步领先</div>
+      </div>
+      <div>
+        <div style="font-size:13px;color:#d4b87a;font-weight:bold;margin-bottom:3px;">🎁 开服送礼</div>
+        <div style="font-size:11px;color:#b8a888;line-height:1.6;">3000w 绑定元宝 · 110w 储备元宝 · 7级宝石套 · 绝世重楼套 · 满血脉六大神兽</div>
+      </div>
+      <div>
+        <div style="font-size:13px;color:#d4b87a;font-weight:bold;margin-bottom:3px;">✨ 同步官服</div>
+        <div style="font-size:11px;color:#b8a888;line-height:1.6;">顶级幻化 · 绝美时装 · 炫酷坐骑</div>
+      </div>
+      <div>
+        <div style="font-size:13px;color:#d4b87a;font-weight:bold;margin-bottom:3px;">🎫 升级豪礼</div>
+        <div style="font-size:11px;color:#b8a888;line-height:1.6;">丰富道具 · 大量充值卡</div>
+      </div>
     </div>
   </div>
 '''
-# ========== 幂等去重：清除外壳历史残留的重复「开服豪礼」整块，仅保留下方注入的一份 ==========
-_perks_dup = re.compile(r'<!-- 开服豪礼卖点 -->[\s\S]*?grid-template-columns:1fr 1fr;gap:8px;[\s\S]*?</div>\s*</div>')
-_dup_n = len(_perks_dup.findall(html))
-html = _perks_dup.sub('', html)
-print(f"[去重] 清除历史残留豪礼块 {_dup_n} 份，注入后仅保留 1 份")
-
-html = html.replace(PERKS_ANCHOR, PERKS_HTML + PERKS_ANCHOR, 1)
-
-# ========== 外壳清洗：删除核心数据区与开服豪礼四宫格之间的历史残留福利裸卡组（幂等） ==========
-CORE_A = '<!-- 核心数据冲击区 -->'
-PERKS_A = '<!-- 开服豪礼卖点 -->'
-_ci = html.find(CORE_A)
-_pi = html.find(PERKS_A)
-if _ci != -1 and _pi != -1 and _ci < _pi:
-    _head, _middle, _tail = html[:_ci], html[_ci:_pi], html[_pi:]
-    _card = re.compile(
-        r'<div style="background:linear-gradient\(145deg,rgba\(20,38,30,.95\),rgba\(10,20,15,.98\)\);border:1px solid rgba\(212,184,122,.18\);border-radius:10px;padding:10px 12px;">\s*'
-        r'<div[^>]*>[^<]*</div>\s*<div[^>]*>[^<]*</div>\s*</div>'
-    )
-    _res_n = len(_card.findall(_middle))
-    _middle = _card.sub('', _middle)
-    html = _head + _middle + _tail
-    print(f"[清洗] 核心数据区后历史残留福利裸卡 {_res_n} 张已删除")
-else:
-    print("[清洗] 核心数据区/豪礼锚点缺失，跳过残留裸卡清洗")
+# 清空旧「核心数据冲击区」三列鸡肋与历史残留豪礼四宫格区间，替换为新整块
+_core_perks = re.compile(r'<!-- 核心数据冲击区 -->[\s\S]*?(?=<!-- 玩家服务说明 -->)')
+_cp = _core_perks.findall(html)
+assert len(_cp) <= 1, "核心数据/豪礼区间命中异常"
+html = _core_perks.sub(NEW_PERKS_HTML + '\n  ', html, count=1)
+print(f"[合并] 旧三列鸡肋与四宫格卡片已合并为整块纯文字豪礼（命中区间 {len(_cp)}）")
 
 # ========== 最终兜底：清洗/注入完成后，对 #home 段做栈平衡，剔除残留孤立闭合 ==========
 _h2 = html.find(HOME_OPEN); _m2 = html.find(MANUAL_OPEN)
