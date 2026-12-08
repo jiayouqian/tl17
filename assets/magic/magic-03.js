@@ -66,6 +66,7 @@
 
   /* popstate：收折叠(逐层)→回页签(JS栈)→退出；处理后重推占位保持栈稳定 */
   window.addEventListener('popstate', function(e){
+    if (window.__fkBackConsumed){ window.__fkBackConsumed = false; return; }
     if (e.state && e.state.fk) return;
     while (mlFoldOpen.length) {
       var last = mlFoldOpen[mlFoldOpen.length - 1];
