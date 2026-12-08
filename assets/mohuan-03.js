@@ -120,6 +120,13 @@
       pushPlaceholder();
       return;
     }
+    var secs = window.__mlSections || [];
+    if(secs.length){
+      var prevSec = secs.pop();
+      if(prevSec && typeof showSection === 'function') showSection(prevSec);
+      pushPlaceholder();
+      return;
+    }
     var pages = window.__mlPages || [];
     if (pages.length) {
       var prev = pages.pop();
@@ -223,6 +230,9 @@ document.addEventListener('click', function (e) {
   if ((el = t.closest('.guide-nav button[data-section]'))) {
     e.preventDefault();
     var secNav = el.getAttribute('data-section');
+    var curOn = document.querySelector('.guide-nav button.on');
+    var curSec = curOn ? curOn.getAttribute('data-section') : null;
+    if(secNav && secNav!==curSec){ (window.__mlSections = window.__mlSections || []).push(curSec); }
     if (secNav && typeof showSection === 'function') showSection(secNav);
     if (window.__mlLoadLazy) window.__mlLoadLazy();
     return;

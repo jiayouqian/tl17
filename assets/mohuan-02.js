@@ -12,6 +12,8 @@ function go(n){
   showMlPage(n);
   /* 页签层级入 JS 栈（不 pushState，历史栈只放占位记录） */
   (window.__mlPages = window.__mlPages || []).push(cur);
+  /* 新进入页签，重置分区级返回栈 */
+  window.__mlSections = [];
 }
 function copyText(txt, btn) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
