@@ -10,7 +10,7 @@
 import zlib, base64, re, os
 
 ROOT = r'F:\天龙传奇推广链接'
-NEW_VER = 'v20261207400011'
+NEW_VER = 'v20261207400012'
 import re as _re
 VER_PAT = _re.compile(r"v2026\d{10}")
 
@@ -235,7 +235,7 @@ STYLE = """
       overflow-y: auto; padding: 16px 10px;
     }
     .fig-lightbox.on { display: flex; }
-    .fig-lightbox img { max-width: 100%; width: auto; height: auto; border-radius: 8px; }
+    .fig-lightbox img { max-width: 88%; width: auto; height: auto; border-radius: 8px; }
     .fig-lightbox .lb-close {
       position: fixed; top: 12px; right: 14px; z-index: 9999;
       width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(212,184,122,.5);
