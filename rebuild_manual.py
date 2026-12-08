@@ -10,7 +10,7 @@
 import zlib, base64, re, os
 
 ROOT = r'F:\天龙传奇推广链接'
-NEW_VER = 'v20261207400012'
+NEW_VER = 'v20261207400013'
 import re as _re
 VER_PAT = _re.compile(r"v2026\d{10}")
 
@@ -631,6 +631,12 @@ PERKS_HTML = '''  <!-- 开服豪礼卖点 -->
     </div>
   </div>
 '''
+# ========== 幂等去重：清除外壳历史残留的重复「开服豪礼」整块，仅保留下方注入的一份 ==========
+_perks_dup = re.compile(r'<!-- 开服豪礼卖点 -->[\s\S]*?grid-template-columns:1fr 1fr;gap:8px;[\s\S]*?</div>\s*</div>')
+_dup_n = len(_perks_dup.findall(html))
+html = _perks_dup.sub('', html)
+print(f"[去重] 清除历史残留豪礼块 {_dup_n} 份，注入后仅保留 1 份")
+
 html = html.replace(PERKS_ANCHOR, PERKS_HTML + PERKS_ANCHOR, 1)
 
 # ========== 整份 HTML 版本号统一（外壳头部预加载/横幅资源 + 内联脚本） ==========
