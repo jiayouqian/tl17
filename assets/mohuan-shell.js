@@ -1,4 +1,4 @@
-var v='v20261208400024';
+var v='v20261213000027';
 (function(){
   var m=location.search.match(/ver=([^&]+)/);
   if(m && m[1]!==v){
@@ -11,7 +11,7 @@ var v='v20261208400024';
     var arr=new Uint8Array(raw.length);
     for(var i=0;i<raw.length;i++)arr[i]=raw.charCodeAt(i);
     var html=pako.inflateRaw(arr,{to:'string'});
-    var csp="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://tlbb.hfynxx.top; frame-ancestors 'none'; form-action 'self'; base-uri 'self';";
+    var csp="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://guilai.ainsvd.com; frame-ancestors 'none'; form-action 'self'; base-uri 'self';";
     html=html.replace(/<head([^>]*)>/i,'<head$1><meta http-equiv="Content-Security-Policy" content="'+csp+'"><meta name="referrer" content="strict-origin-when-cross-origin">');
     setTimeout(function(){
       document.open();document.write(html);document.close();
