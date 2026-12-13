@@ -25,7 +25,7 @@
     return new Response(stream).text();
   }).then(function(txt){
     /* document.open() 会清空壳层 <head>，CSP 必须随解码内容一起写回，否则运行时完全失效 */
-    var csp="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://yqcdn.fuhua95.com https://oss.cyjxcfkjgame.com https://cyjxcfkjgame2.oss-cn-hangzhou.aliyuncs.com https://file.648wl.com https://dysdk.72yx.com https://media.doubao.com; connect-src 'self' https://tlbb.hfynxx.top; frame-ancestors 'none'; form-action 'self'; base-uri 'self';";
+    var csp="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://yqcdn.fuhua95.com https://oss.cyjxcfkjgame.com https://cyjxcfkjgame2.oss-cn-hangzhou.aliyuncs.com https://file.648wl.com https://dysdk.72yx.com https://media.doubao.com; connect-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'self';";
     txt=txt.replace(/<head([^>]*)>/i,'<head$1><meta http-equiv="Content-Security-Policy" content="'+csp+'"><meta name="referrer" content="strict-origin-when-cross-origin">');
     document.open();
     document.write(txt);

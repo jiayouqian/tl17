@@ -33,7 +33,7 @@ function flash(btn) {
 }
 function sharePage(){
   if(navigator.share){
-    navigator.share({title:'最强天龙17职业国语版',text:'17职业全指点新手攻略，照着做不踩坑！代理码MZSP',url:location.href}).then(function(){},function(){
+    navigator.share({title:'天龙归来17新手攻略',text:'天龙归来17门派技能、战力成长、活动福利与下载注册指引，照着做不踩坑！',url:location.href}).then(function(){},function(){
       copyLink();
     });
   }else{
