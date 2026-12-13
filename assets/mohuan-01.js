@@ -1,6 +1,6 @@
 
   function showSection(section){
-    var titles = {welfare:'福利礼包', strategy:'新手攻略', huanhua:'幻化战力'};
+    var titles = {welfare:'福利礼包', strategy:'新手攻略', huanhua:'幻化系统'};
     document.getElementById('section-title').innerText = titles[section] || '游戏攻略';
     var ds = document.querySelectorAll('#manual details[data-section]');
     for(var i=0;i<ds.length;i++){

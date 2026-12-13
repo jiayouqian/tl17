@@ -104,7 +104,7 @@
     }
   })();
 
-  /* 仅用户点击 summary 触发的折叠翻转才入返回栈；程序化 open 赋值不入栈（对齐畅玩版：默认/程序展开不占返回层） */
+  /* 仅用户点击 summary 触发的折叠翻转才入返回栈；程序化 open 赋值不入栈（对齐既有返回栈规则：默认/程序展开不占返回层） */
   document.addEventListener('click', function(e){
     var sum = e.target && e.target.closest ? e.target.closest('summary') : null;
     if(!sum) return;
