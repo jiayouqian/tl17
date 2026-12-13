@@ -239,11 +239,6 @@ document.addEventListener('click', function (e) {
   var t = e.target;
   if (!t || !t.closest) return;
   var el;
-  if ((el = t.closest('[data-share]'))) {
-    e.preventDefault();
-    if (typeof sharePage === 'function') sharePage();
-    return;
-  }
   if ((el = t.closest('.guide-nav button[data-section]'))) {
     e.preventDefault();
     var secNav = el.getAttribute('data-section');
