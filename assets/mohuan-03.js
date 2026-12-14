@@ -19,7 +19,7 @@
   function cur(){var w=c.clientWidth||1;return Math.round(c.scrollLeft/w);}
   function syncDots(k){for(var j=0;j<dt.length;j++)dt[j].classList.toggle('on',j===k);}
   function ensure(k){var s=sl[((k%N)+N)%N];if(!s)return;var im=s.querySelector('img[data-src]');if(im&&im.getAttribute('data-src')){im.src=im.getAttribute('data-src');im.removeAttribute('data-src');}}
-  function goSlide(n){if(!sl.length)return;i=n%TOTAL;ensure(i);c.scrollLeft=i*c.clientWidth;syncDots(i>=N?0:i);}
+  function goSlide(n){if(!sl.length)return;i=n%TOTAL;ensure(i);ensure(i+1);c.scrollLeft=i*c.clientWidth;syncDots(i>=N?0:i);}
   c.addEventListener('scroll',function(){
     var w=c.clientWidth||1;
     var k=cur();
@@ -42,6 +42,7 @@
   var homeEl=document.getElementById('home');
   if(homeEl&&window.MutationObserver){ new MutationObserver(syncAuto).observe(homeEl,{attributes:true,attributeFilter:['class']}); }
   ensure(0);
+  ensure(1);
   startAuto();
   /* 轮播图点击跳转：#开头跳 #manual 对应分区，外链直接跳转 */
   sl.forEach(function(s){
