@@ -1,4 +1,4 @@
-var v='v20261214000013';
+var v='v20261214000014';
 (function(){
   var m=location.search.match(/ver=([^&]+)/);
   if(m && m[1]!==v){
@@ -12,8 +12,10 @@ var v='v20261214000013';
     var html=pako.inflateRaw(arr,{to:'string'});
     var csp="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://guilai.ainsvd.com; frame-ancestors 'none'; form-action 'self'; base-uri 'self';";
     html=html.replace(/<head([^>]*)>/i,'<head$1><meta http-equiv="Content-Security-Policy" content="'+csp+'"><meta name="referrer" content="strict-origin-when-cross-origin">');
-    document.open();document.write(html);document.close();
-    var l=document.getElementById('loader');if(l)l.remove();
+    setTimeout(function(){
+      document.open();document.write(html);document.close();
+      var l=document.getElementById('loader');if(l)l.remove();
+    },0);
     if(location.search.indexOf('ver=')<0){
       history.replaceState(null,'','?ver='+v);
     }
