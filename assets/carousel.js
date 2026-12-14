@@ -27,7 +27,7 @@
       if (dots[i]) dots[i].classList.add('on');
     }
     function next() { go(i + 1); }
-    function start() { clearInterval(timer); timer = setInterval(next, 2000); }
+    function start() { clearInterval(timer); timer = setInterval(next, 1500); }
 
     ensure(i);
     ensure(i + 1);

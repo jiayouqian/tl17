@@ -33,7 +33,7 @@
     if(endX-startX>50 && i===0){goSlide(N-1);}
   });
   if(dt.length){dt.forEach(function(d,k){d.addEventListener('click',function(){goSlide(k);});});}
-  function startAuto(){ if(t||!sl.length)return; t=setInterval(function(){goSlide(i+1);},3000); }
+  function startAuto(){ if(t||!sl.length)return; t=setInterval(function(){goSlide(i+1);},1500); }
   function stopAuto(){ if(t){clearInterval(t);t=null;} }
   function homeActive(){ var h=document.getElementById('home'); return !!h && h.classList.contains('on'); }
   function syncAuto(){ if(document.hidden||!homeActive()){ stopAuto(); } else { startAuto(); } }
