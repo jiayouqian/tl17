@@ -1,19 +1,17 @@
-/* 版本校验：工具浏览器缓存旧门户时，打开后比对 version.json 最新版本，
-   不一致则带新版本号强制导航重载一次；sessionStorage 兜底防循环；拉取失败保持现状不白屏。 */
+/* 版本校验：打开后比对 version.json 最新版本与本脚本内置 PAGE 版本号，
+   仅当远程版本更新时才带新版本号强制导航重载一次；同版本首访不再无谓重载。
+   sessionStorage 兜底防循环；拉取失败保持现状不白屏。 */
 (function () {
   var KEY = 'rv_reloaded_v';
-
-  function currentRv() {
-    var m = location.search.match(/rv=([^&]+)/);
-    return m ? decodeURIComponent(m[1]) : '';
-  }
+  /* 页面当前版本（与 version.json 保持一致；外部脚本常量，避免内联脚本被 CSP 拦截） */
+  var PAGE = 'v20261214000014';
 
   fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.json(); })
     .then(function (d) {
       if (!d || !d.v) return;
-      // 当前页已是最新版本，不刷新
-      if (currentRv() === d.v) return;
+      // 本地版本已是最新，不刷新
+      if (d.v === PAGE) return;
       // 本会话已为该新版本重载过一次，兜底防循环
       var reloaded = false;
       try { reloaded = sessionStorage.getItem(KEY) === d.v; } catch (e) {}
