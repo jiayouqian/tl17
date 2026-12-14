@@ -6,7 +6,7 @@ var v='v20261214000013';
     return;
   }
   try{
-    var b64=B64A+B64B+B64C;
+    var b64=B64;
     var raw=atob(b64);
     var arr=Uint8Array.from(raw,function(c){return c.charCodeAt(0)});
     var html=pako.inflateRaw(arr,{to:'string'});
