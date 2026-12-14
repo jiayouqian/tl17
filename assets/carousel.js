@@ -31,22 +31,8 @@
 
     ensure(i);
     ensure(i + 1);
-
-    /* 等全部轮播图就绪后再开始自动切换，避免切换瞬间出现黑屏空帧 */
-    var imgs = Array.prototype.slice.call(root.querySelectorAll('.slide img'));
-    var pending = imgs.length, started = false;
-    function boot() {
-      if (started) return;
-      started = true;
-      start();
-    }
-    function one() { if (--pending <= 0) boot(); }
-    imgs.forEach(function (im) {
-      if (im.complete && im.naturalWidth) { one(); return; }
-      im.addEventListener('load', one);
-      im.addEventListener('error', one);
-    });
-    setTimeout(boot, 2500);
+    /* 首帧已挂 src、下一帧已预取，直接启动；不再空等非首帧图（data-src 不触发 load） */
+    start();
 
     dots.forEach(function (dot) {
       dot.addEventListener('click', function (e) {
