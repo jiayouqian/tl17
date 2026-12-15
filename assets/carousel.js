@@ -73,6 +73,9 @@
 
     root.addEventListener('mouseenter', function () { clearInterval(timer); });
     root.addEventListener('mouseleave', start);
+    /* 后台标签页暂停轮播，回到前台再续播，减少空转 */
+    function syncAuto() { if (document.hidden) { clearInterval(timer); } else { start(); } }
+    document.addEventListener('visibilitychange', syncAuto);
   }
   Array.prototype.forEach.call(document.querySelectorAll('.carousel'), initCarousel);
 })();
