@@ -11,6 +11,18 @@
     document.getElementById('ld').textContent = '加载失败，请刷新重试';
     console.error(e);
   }
+  /* 解压兜底：优先原生 DecompressionStream；旧 WebView/国内浏览器不支持时回退 pako.ungzip，避免白屏 */
+  function decompress(u8){
+    if (typeof DecompressionStream !== 'undefined') {
+      var ds = new DecompressionStream('gzip');
+      var stream = new Blob([u8]).stream().pipeThrough(ds);
+      return new Response(stream).text();
+    }
+    if (window.pako && pako.ungzip) {
+      return Promise.resolve(pako.ungzip(u8, {to:'string'}));
+    }
+    return Promise.reject(new Error('当前浏览器不支持解压，请更换或升级浏览器'));
+  }
   var ts = Date.now();
   Promise.all([
     fetchText('chuangqi_d1.js?ts='+ts),
@@ -20,9 +32,7 @@
     var bin = atob(B64);
     var u8 = new Uint8Array(bin.length);
     for(var i=0;i<bin.length;i++){ u8[i]=bin.charCodeAt(i); }
-    var ds = new DecompressionStream('gzip');
-    var stream = new Blob([u8]).stream().pipeThrough(ds);
-    return new Response(stream).text();
+    return decompress(u8);
   }).then(function(txt){
     /* document.open() 会清空壳层 <head>，CSP 必须随解码内容一起写回，否则运行时完全失效 */
     var csp="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://yqcdn.fuhua95.com https://oss.cyjxcfkjgame.com https://cyjxcfkjgame2.oss-cn-hangzhou.aliyuncs.com https://file.648wl.com https://dysdk.72yx.com https://media.doubao.com; connect-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'self';";

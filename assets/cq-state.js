@@ -36,6 +36,7 @@
     return { y: window.scrollY, hash: location.hash||'#/list', cat: (typeof filterCat!=='undefined'?filterCat:'全部') };
   }
   function check(){
+    if(document.hidden) return; // 后台标签页不轮询，避免空转请求
     fetch('cq_version.json?_=' + Date.now(), {cache:'no-store'})
       .then(function(r){ return r.json(); })
       .then(function(d){
