@@ -49,7 +49,7 @@
      真实页据此得到 curVer，首访不触发自刷白屏；后续秒更新一律由真实页 URL ver 比较法负责，
      壳层不再做轮询，避免与真实页双重检测、也避免发版忘改 __ver 时每 3 秒死循环 reload。
      注意：__ver 必须与 cq_version.json 的 v 保持一致，否则首访会被真实页判旧、多刷一次。 */
-  var __ver='v20261216000001';
+  var __ver='v20261217000001';
   if(!location.search.match(/[?&]ver=/)){
     /* 保留 location.hash：#/game/xxx 深链直达详情页，否则 replaceState 会丢 hash */
     try{ history.replaceState(null,'', location.pathname + '?ver=' + __ver + location.hash); }catch(e){}
