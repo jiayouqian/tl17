@@ -178,7 +178,7 @@ document.addEventListener('click', function(e){
 });
 
 function renderList(){
-  if(!searchEl){ searchEl = document.getElementById('search'); searchEl.addEventListener('input', renderList); }
+  if(!searchEl){ searchEl = document.getElementById('search'); var st = null; searchEl.addEventListener('input', function(){ clearTimeout(st); st = setTimeout(renderList, 180); }); }
   var kw = (searchEl.value || '').trim().toLowerCase();
   var grid = document.getElementById('gameGrid');
   document.getElementById('zoneCount').textContent = '共 ' + GAMES.length + ' 款';
@@ -242,7 +242,7 @@ function renderDetail(id){
   document.getElementById('dAgent').innerHTML = '进服注册：' + safeAgent(g.agentCode);
   detailUrl = g.regLink || '#';
   document.getElementById('dPoster').innerHTML = g.hero
-    ? '<img class="poster-img" src="' + g.hero + '" alt="' + esc(g.name) + '">'
+    ? '<img class="poster-img" src="' + g.hero + '" alt="' + esc(g.name) + '" decoding="async">'
     : '【宣传海报位】';
 
   var html = '';

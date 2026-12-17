@@ -146,7 +146,7 @@
         w.style.right = 'auto';
         w.style.bottom = 'auto';
       }
-    });
+    }, {passive:true});
     window.addEventListener('pointerup', function () {
       if (!drag) { return; }
       drag = false;

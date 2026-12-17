@@ -1,7 +1,13 @@
 
 (function(){
   // 每次打开强制回源加载最新数据（cache:'no-store' 绕过浏览器缓存，时间戳参数绕过 CDN 缓存）→ 秒更新
-  function fetchText(u){ return fetch(u, {cache:'no-store'}).then(function(r){ return r.text(); }); }
+  function fetchText(u){
+    var ctrl = new AbortController();
+    var timer = setTimeout(function(){ ctrl.abort(); }, 9000);
+    return fetch(u, {cache:'no-store', signal: ctrl.signal})
+      .then(function(r){ clearTimeout(timer); return r.text(); })
+      .catch(function(e){ clearTimeout(timer); throw e; });
+  }
   function extractVar(txt, name){
     var m = txt.match(new RegExp('var\\s+' + name + '\\s*=\\s*"([^"]+)"'));
     if(!m){ throw new Error('数据段缺失: '+name); }
@@ -49,7 +55,7 @@
      真实页据此得到 curVer，首访不触发自刷白屏；后续秒更新一律由真实页 URL ver 比较法负责，
      壳层不再做轮询，避免与真实页双重检测、也避免发版忘改 __ver 时每 3 秒死循环 reload。
      注意：__ver 必须与 cq_version.json 的 v 保持一致，否则首访会被真实页判旧、多刷一次。 */
-  var __ver='v20261217000003';
+  var __ver='v20261217000006';
   if(!location.search.match(/[?&]ver=/)){
     /* 保留 location.hash：#/game/xxx 深链直达详情页，否则 replaceState 会丢 hash */
     try{ history.replaceState(null,'', location.pathname + '?ver=' + __ver + location.hash); }catch(e){}
