@@ -104,7 +104,7 @@ var searchEl = null;
 
 function cardHTML(g){
   var ph = g.thumb
-    ? '<img class="row-thumb" src="' + g.thumb + '" alt="' + esc(g.name) + '" width="46" height="46" loading="lazy" decoding="async">'
+    ? '<img class="row-thumb" src="' + g.thumb + '" alt="' + esc(g.name) + '" width="46" height="46" decoding="async">'
     : '<div class="row-ph">游戏图</div>';
   return '<a class="row-card" href="#/game/' + encodeURIComponent(g.id) + '">' +
       ph +
@@ -292,7 +292,7 @@ function renderDetail(id){
           }
           if(typeof u === 'object' && u.url){ url = u.url; cap = u.cap || ''; }
           shots += '<figure class="gal-item">' +
-            '<div class="gal-frame"><img src="' + url + '" alt="' + esc(s.title) + '" loading="lazy"></div>' +
+            '<div class="gal-frame"><img src="' + url + '" alt="' + esc(s.title) + '" decoding="async"></div>' +
             '<figcaption class="gal-cap"><i>' + esc(s.title) + '</i><span>' + (cap || ('图 ' + (idx+1) + ' / ' + total)) + '</span></figcaption>' +
             '</figure>';
         });
