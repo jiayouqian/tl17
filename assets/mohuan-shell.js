@@ -12,14 +12,11 @@ var v='v20261218000004';
     var html=pako.inflateRaw(arr,{to:'string'});
     var csp="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://guilai.ainsvd.com; frame-ancestors 'none'; form-action 'self'; base-uri 'self';";
     html=html.replace(/<head([^>]*)>/i,'<head$1><meta http-equiv="Content-Security-Policy" content="'+csp+'"><meta name="referrer" content="strict-origin-when-cross-origin">');
+    var backHtml='<a href="tianlong.html" style="position:fixed;top:10px;top:max(10px,env(safe-area-inset-top));left:12px;z-index:120;display:inline-flex;align-items:center;gap:4px;padding:6px 12px;font-size:12px;color:#b6a584;text-decoration:none;border:1px solid #33271a;border-radius:999px;background:rgba(13,31,21,.72);backdrop-filter:blur(6px);letter-spacing:1px;">‹ 返回天龙专区</a>';
+    if(/<\/body>/i.test(html)){html=html.replace(/<\/body>/i,backHtml+'</body>');}else{html=html+backHtml;}
     setTimeout(function(){
       document.open();document.write(html);document.close();
       var l=document.getElementById('loader');if(l)l.remove();
-      var back=document.createElement('a');
-      back.href='tianlong.html';
-      back.textContent='‹ 返回天龙专区';
-      back.style.cssText='position:fixed;top:10px;top:max(10px,env(safe-area-inset-top));left:12px;z-index:120;display:inline-flex;align-items:center;gap:4px;padding:6px 12px;font-size:12px;color:#b6a584;text-decoration:none;border:1px solid #33271a;border-radius:999px;background:rgba(13,31,21,.72);backdrop-filter:blur(6px);letter-spacing:1px;';
-      document.body.appendChild(back);
     },0);
     if(location.search.indexOf('ver=')<0){
       history.replaceState(null,'','?ver='+v);
