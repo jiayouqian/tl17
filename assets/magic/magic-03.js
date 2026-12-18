@@ -18,7 +18,16 @@
   var TOTAL=N+1;
   function cur(){var w=c.clientWidth||1;return Math.round(c.scrollLeft/w);}
   function syncDots(k){for(var j=0;j<dt.length;j++)dt[j].classList.toggle('on',j===k);}
-  function goSlide(n){if(!sl.length)return;i=n%TOTAL;c.scrollLeft=i*c.clientWidth;syncDots(i>=N?0:i);}
+  /* 按需补载：把指定帧的 data-src 赋给 src（首帧外的 banner 不首屏并发） */
+  function ensure(k){
+    var s=sl[((k%N)+N)%N]; if(!s)return;
+    var im=s.querySelector('img[data-src]');
+    if(im){ im.src=im.getAttribute('data-src'); im.removeAttribute('data-src'); }
+  }
+  function goSlide(n){if(!sl.length)return;ensure(n);i=n%TOTAL;c.scrollLeft=i*c.clientWidth;syncDots(i>=N?0:i);}
+  ensure(0);
+  /* 空闲预取下一帧，避免切帧等图 */
+  setTimeout(function(){ ensure(1); },1200);
   c.addEventListener('scroll',function(){
     var w=c.clientWidth||1;
     var k=cur();
@@ -33,7 +42,7 @@
     if(endX-startX>50 && i===0){goSlide(N-1);}
   });
   if(dt.length){dt.forEach(function(d,k){d.addEventListener('click',function(){goSlide(k);});});}
-  t=setInterval(function(){goSlide(i+1);},1500);
+  t=setInterval(function(){goSlide(i+1);},2000);
 })();
 
 

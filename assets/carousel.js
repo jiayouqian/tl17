@@ -44,7 +44,6 @@
       var target = idx(n);
       ensure(target);
       ensure(target + 1);
-      ensure(target + 2);
       if (ready(target)) { swap(target); return; }
       var im = mainImg(slides[target]);
       if (!im) { swap(target); return; }
@@ -64,8 +63,8 @@
 
     ensure(i);
     ensure(i + 1);
-    /* 首屏只拉当前帧；下一/二帧延迟预取，降低首屏并发（切换前仍提前备好，不空白） */
-    setTimeout(function () { ensure(i + 1); ensure(i + 2); }, 1200);
+    /* 首屏只拉当前帧；下一帧延迟预取，降低首屏并发（切换前仍提前备好，不空白） */
+    setTimeout(function () { ensure(i + 1); }, 1200);
     start();
 
     dots.forEach(function (dot) {
