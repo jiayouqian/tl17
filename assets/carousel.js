@@ -30,8 +30,9 @@
     function start() { clearInterval(timer); timer = setInterval(next, 2800); }
 
     ensure(i);
-    ensure(i + 1);
-    /* 首帧已挂 src、下一帧已预取，直接启动；不再空等非首帧图（data-src 不触发 load） */
+    /* 首屏只拉当前帧；下一帧延迟预取，降低首屏并发（2.8s 切换前仍提前备好，不空白） */
+    setTimeout(function () { ensure(i + 1); }, 1200);
+    /* 首帧已挂 src，直接启动；不再空等非首帧图（data-src 不触发 load） */
     start();
 
     dots.forEach(function (dot) {

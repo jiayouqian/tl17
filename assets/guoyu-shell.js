@@ -1,4 +1,4 @@
-var v='v20261217000007';
+var v='v20261218000002';
 (function(){
   var m=location.search.match(/ver=([^&]+)/);
   if(m && m[1]!==v){
@@ -16,6 +16,11 @@ var v='v20261217000007';
     setTimeout(function(){
       document.open();document.write(html);document.close();
       var l=document.getElementById('loader');if(l)l.remove();
+      var back=document.createElement('a');
+      back.href='tianlong.html';
+      back.textContent='‹ 返回天龙专区';
+      back.style.cssText='position:fixed;top:10px;top:max(10px,env(safe-area-inset-top));left:12px;z-index:120;display:inline-flex;align-items:center;gap:4px;padding:6px 12px;font-size:12px;color:#b6a584;text-decoration:none;border:1px solid #33271a;border-radius:999px;background:rgba(13,31,21,.72);backdrop-filter:blur(6px);letter-spacing:1px;';
+      document.body.appendChild(back);
     },0);
     if(location.search.indexOf('ver=')<0){
       history.replaceState(null,'','?ver='+v);

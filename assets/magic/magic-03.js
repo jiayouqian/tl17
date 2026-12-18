@@ -41,7 +41,7 @@
 /* ===== 返回键深联动（折叠+页签统一 undo 栈） + 秒更新 + 位置/折叠态恢复 ===== */
 (function(){
   var ds = Array.prototype.slice.call(document.querySelectorAll('details'));
-  var curVer = (location.search.match(/[?&]ver=([^&]+)/) || [])[1] || (typeof v !== 'undefined' ? v : '');
+  var curVer = (location.search.match(/[?&]ver=([^&]+)/) || [])[1] || '';
   var mlFoldOpen = [];
 
   /* 占位记录：只维护一条，popstate弹后立即重推，历史栈长度稳定不膨胀 */
