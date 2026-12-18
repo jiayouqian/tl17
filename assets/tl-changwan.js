@@ -294,6 +294,7 @@ function cwFoldIsOpen(f){
 (function () {
   var v = __ver;
   function check() {
+    if (document.visibilityState !== 'visible') return;
     fetch('version.json?_=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (d) {

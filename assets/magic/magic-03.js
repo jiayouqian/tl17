@@ -115,6 +115,7 @@
 
   /* 秒更新：URL ver 比较法 */
   function check(){
+    if (document.visibilityState !== 'visible') return;
     fetch('version.json?_=' + Date.now(), {cache:'no-store'})
       .then(function(r){ return r.json(); })
       .then(function(d){
