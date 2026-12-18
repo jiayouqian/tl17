@@ -9,3 +9,6 @@ _agent_output/pick_*.json
 *.orig
 .trae/
 .trae-html-share-packages/
+node_modules/
+package-lock.json
+package.json
