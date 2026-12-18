@@ -58,13 +58,16 @@
       im.addEventListener('error', settle);
     }
 
-    function next() { go(i + 1); }
+    /* 自动推进前先校验当前帧已解码就绪；弱网下当前帧未好则跳过本次 tick，
+       既不切到未解码黑帧，也不激活后续帧抢占带宽。 */
+    function next() { if (!ready(i)) return; go(i + 1); }
     function start() { clearInterval(timer); timer = setInterval(next, 2800); }
 
     ensure(i);
-    ensure(i + 1);
-    /* 首屏只拉当前帧；下一帧延迟预取，降低首屏并发（切换前仍提前备好，不空白） */
-    setTimeout(function () { ensure(i + 1); }, 1200);
+    /* 首屏只拉当前帧；首帧就绪后再预取第二帧，收窄首屏并发（切换前仍提前备好，不空白） */
+    (function prefetchNext() {
+      if (ready(i)) { ensure(i + 1); } else { setTimeout(prefetchNext, 400); }
+    })();
     start();
 
     dots.forEach(function (dot) {
