@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://web-guixu.ojbkl.com; frame-ancestors 'none'; form-action 'self'; base-uri 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script src="assets/frame-guard.js?v=v20261218000002"></script>
+<script src="assets/frame-guard.js?v=v20261218000003"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -35,7 +35,7 @@
 
   .hero { position:relative; overflow:hidden; background:linear-gradient(160deg,#1a1a1a 0%,#0d0d0d 100%); }
   .hero-img { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:contain; object-position:center; background:#0d0d0d; }
-  .gx-img { display:block; width:100%; height:auto; margin:10px 0 0; border-radius:10px; }
+  .gx-img { display:block; width:100%; height:auto; margin:12px 0 0; border-radius:10px; }
 
   .back-btn { display:flex; align-items:center; gap:7px; padding:16px 18px 10px; color:var(--ink-dim); font-size:12.5px; font-weight:400; text-decoration:none; background:none; border:none; letter-spacing:1px; }
   .back-btn svg { width:15px; height:15px; stroke:var(--gold); }
@@ -60,13 +60,20 @@
   .card ul li::before { content:"·"; position:absolute; left:0; color:var(--gold); font-weight:700; }
   .card b { color:var(--gold-hi); font-weight:600; }
 
+  /* 双列条目网格：替代全角空格挤行，窄屏对齐整齐 */
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .gi { background:rgba(201,164,92,.05); border:1px solid var(--line); border-radius:9px; padding:9px 10px; }
+  .gi b { display:block; color:var(--gold-hi); font-family:"Noto Serif SC",serif; font-size:12.5px; margin-bottom:2px; }
+  .gi span { font-size:11.5px; color:#cfc5a8; line-height:1.7; }
+
   table { width:100%; border-collapse:collapse; font-size:11.5px; }
-  th, td { padding:8px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; line-height:1.7; }
+  th, td { padding:7px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; line-height:1.7; }
   th { color:var(--gold-hi); font-family:"Noto Serif SC",serif; white-space:nowrap; }
   td { color:#cfc5a8; }
   td.tier { color:var(--gold-hi); font-weight:700; white-space:nowrap; }
 
   .note { margin:2px 18px 26px; padding:12px 14px; background:rgba(201,164,92,.05); border-left:2px solid var(--gold-dk); border-radius:0 8px 8px 0; font-size:11px; color:var(--ink-dim); line-height:1.8; }
+  .card .note { margin:10px 0 0; }
 
   .guide-link { display:block; margin:0 18px 22px; padding:13px 16px; text-align:center; text-decoration:none; border:1px solid var(--line-strong); border-radius:12px; color:var(--gold-hi); font-size:13px; letter-spacing:2px; background:rgba(201,164,92,.06); }
 
@@ -90,7 +97,7 @@
 
   <!-- 入户门宣传主视觉 -->
   <div class="hero">
-    <img class="hero-img" src="assets/guixu/banner_1.webp?v=v20261218000002" width="2048" height="1152" alt="归墟龙 高爆江湖 1比1000元宝 女将持剑门头" fetchpriority="high" decoding="async">
+    <img class="hero-img" src="assets/guixu/banner_1.webp?v=v20261218000003" width="2048" height="1152" alt="归墟龙 高爆江湖 1比1000元宝 女将持剑门头" fetchpriority="high" decoding="async">
   </div>
 
   <a class="back-btn" href="tianlong.html">
@@ -115,9 +122,9 @@
         <li><b>1:1 官服还原</b>　08 复古服去繁从简</li>
         <li><b>1:1000 元宝比例</b>　纯散人起步，无名动、无抽奖、不带暗坑</li>
       </ul>
-      <div class="note" style="margin:10px 0 0">安装与下载：把全部文件单独解压到一个文件夹，运行带「盾」的文件即可进入游戏，不需要解压到天龙官方目录。打不开下载链接时，把链接单独复制粘贴到浏览器打开。</div>
-      <img class="gx-img" src="assets/guixu/gx_intro.jpg?v=v20261218000002" width="1280" height="1706" alt="上线送18.8万绑定元宝 3000饺子 08复古版本特色" decoding="async">
-      <img class="gx-img" src="assets/guixu/guixu_hero.jpg?v=v20261218000002" width="1280" height="1624" alt="归墟天龙 三端定制 二区半城烟沙 开服时间与卖点九宫格" decoding="async">
+      <div class="note">安装与下载：把全部文件单独解压到一个文件夹，运行带「盾」的文件即可进入游戏，不需要解压到天龙官方目录。打不开下载链接时，把链接单独复制粘贴到浏览器打开。</div>
+      <img class="gx-img" src="assets/guixu/gx_intro.jpg?v=v20261218000003" width="1280" height="1706" alt="上线送18.8万绑定元宝 3000饺子 08复古版本特色" loading="lazy" decoding="async">
+      <img class="gx-img" src="assets/guixu/guixu_hero.jpg?v=v20261218000003" width="1280" height="1624" alt="归墟天龙 三端定制 二区半城烟沙 开服时间与卖点九宫格" loading="lazy" decoding="async">
     </div>
     <div class="card">
       <h3>公平与红线</h3>
@@ -147,7 +154,7 @@
         <li>周四：天灵丹×5　　周五：重楼之泪×1　　周六：5级宝石兑换卷</li>
         <li>周日：5级宝石兑换卷（周末两天是每周最容易补宝石的窗口）</li>
       </ul>
-      <img class="gx-img" src="assets/guixu/gx_welfare.jpg?v=v20261218000002" width="1280" height="1707" alt="公测奖励 冲级争霸102级榜 1000/600/300点数" decoding="async">
+      <img class="gx-img" src="assets/guixu/gx_welfare.jpg?v=v20261218000003" width="1280" height="1707" alt="公测奖励 冲级争霸102级榜 1000/600/300点数" loading="lazy" decoding="async">
     </div>
   </div>
 
@@ -169,7 +176,7 @@
         <tr><td class="tier">15000</td><td>属性称号（4）、7级卷（绑）、重楼之泪×100</td><td>4级礼盒×80</td></tr>
         <tr><td class="tier">20000</td><td>属性称号（5）、7级卷（绑）、重楼之泪×150、重楼链子</td><td>—</td></tr>
       </table>
-      <div class="note" style="margin:10px 0 0">100 / 200 / 300 档为 6 级宝石卷，2000 元起统一换 7 级宝石兑换卷（绑）；1500 元起附赠 4 级礼盒数量随档位递增。每周兑换超 300 元可额外领取扶持物资，按天发放。</div>
+      <div class="note">100 / 200 / 300 档为 6 级宝石卷，2000 元起统一换 7 级宝石兑换卷（绑）；1500 元起附赠 4 级礼盒数量随档位递增。每周兑换超 300 元可额外领取扶持物资，按天发放。</div>
     </div>
     <div class="card">
       <h3>称号加成</h3>
@@ -181,7 +188,7 @@
         <tr><td class="tier">15000</td><td>武略绝尘·惊天雄狮</td><td>血上限 15000 · 四属性 150</td></tr>
         <tr><td class="tier">20000</td><td>天下霸主·九霄神君</td><td>血上限 20000 · 四属性 200</td></tr>
       </table>
-      <img class="gx-img" src="assets/guixu/gx_pay.jpg?v=v20261218000002" width="864" height="1536" alt="首充礼包 一掷千金豪情礼 称号加成介绍" decoding="async">
+      <img class="gx-img" src="assets/guixu/gx_pay.jpg?v=v20261218000003" width="864" height="1536" alt="首充礼包 一掷千金豪情礼 称号加成介绍" loading="lazy" decoding="async">
     </div>
   </div>
 
@@ -222,13 +229,17 @@
   <div class="sec">
     <div class="sec-head"><h2>兽魂系统</h2><span class="more">按门派属性选</span></div>
     <div class="card">
-      <ul>
-        <li><b>青龙</b>　冰属性攻击 + 冰减抗　　<b>玄武</b>　毒属性攻击 + 毒减抗</li>
-        <li><b>白虎</b>　玄属性攻击 + 玄减抗　　<b>朱雀</b>　火属性攻击 + 火减抗</li>
-        <li><b>锦鲤</b>　冰属性攻击 + 命中　　　<b>霜鹤</b>　毒属性攻击 + 命中</li>
-        <li><b>幻蝶</b>　玄属性攻击 + 命中　　　<b>金乌</b>　火属性攻击 + 命中</li>
-      </ul>
-      <div class="note" style="margin:10px 0 0">四神兽走「属性攻击 + 减抗」，四灵兽走「属性攻击 + 命中」。合成消耗：神兽魂 40 个魂玉、荒兽魂 30 个魂玉。远古神兽魂「穷奇」一阶段暂不开放。育魂魂境 6 级解锁全部扩展属性条，用「高级淬魂髓」洗词条：200 次锁 1 条、500 次锁 2 条、1000 次锁 3 条、2000 次锁 4 条、5000 次锁 5 条、10000 次锁 6 条。</div>
+      <div class="grid2">
+        <div class="gi"><b>青龙</b><span>冰属性攻击 + 冰减抗</span></div>
+        <div class="gi"><b>玄武</b><span>毒属性攻击 + 毒减抗</span></div>
+        <div class="gi"><b>白虎</b><span>玄属性攻击 + 玄减抗</span></div>
+        <div class="gi"><b>朱雀</b><span>火属性攻击 + 火减抗</span></div>
+        <div class="gi"><b>锦鲤</b><span>冰属性攻击 + 命中</span></div>
+        <div class="gi"><b>霜鹤</b><span>毒属性攻击 + 命中</span></div>
+        <div class="gi"><b>幻蝶</b><span>玄属性攻击 + 命中</span></div>
+        <div class="gi"><b>金乌</b><span>火属性攻击 + 命中</span></div>
+      </div>
+      <div class="note">四神兽走「属性攻击 + 减抗」，四灵兽走「属性攻击 + 命中」。合成消耗：神兽魂 40 个魂玉、荒兽魂 30 个魂玉。远古神兽魂「穷奇」一阶段暂不开放。育魂魂境 6 级解锁全部扩展属性条，用「高级淬魂髓」洗词条：200 次锁 1 条、500 次锁 2 条、1000 次锁 3 条、2000 次锁 4 条、5000 次锁 5 条、10000 次锁 6 条。</div>
     </div>
   </div>
 
@@ -245,7 +256,7 @@
         <li><b>新三</b>　玄昊玉、火焰妖魔蛋、新莽神符、绑元、重楼之泪</li>
         <li><b>杀星</b>　圣兽鳞专线：圣兽鳞、魂冰珠、绑元</li>
       </ul>
-      <img class="gx-img" src="assets/guixu/gx_dungeon.jpg?v=v20261218000002" width="1280" height="2278" alt="副本必掉绑定元宝 扫荡打金 散人轻松开荒" decoding="async">
+      <img class="gx-img" src="assets/guixu/gx_dungeon.jpg?v=v20261218000003" width="1280" height="2278" alt="副本必掉绑定元宝 扫荡打金 散人轻松开荒" loading="lazy" decoding="async">
     </div>
   </div>
 
@@ -254,18 +265,20 @@
     <div class="sec-head"><h2>野外爆率 · 争夺点</h2><span class="more">挂机点出货稳定</span></div>
     <div class="card">
       <h3>野外常驻收益</h3>
-      <ul>
-        <li><b>企鹅王</b>　新莽神符、绑元　　<b>霜影</b>　重楼之泪、高级宝石合成符、15 朵玫瑰、100 绑元</li>
-        <li><b>混江小龙</b>　绑元、属性雕纹图样残篇、高级宝石熔炼符</li>
-        <li><b>圣兽宝箱</b>　5000 绑元　　<b>四大场景</b>　绑元、雕纹图样、武魂残篇、高级宝石合成符、下线书</li>
-      </ul>
+      <div class="grid2">
+        <div class="gi"><b>企鹅王</b><span>新莽神符、绑元</span></div>
+        <div class="gi"><b>霜影</b><span>重楼之泪、高级宝石合成符、15 朵玫瑰、100 绑元</span></div>
+        <div class="gi"><b>混江小龙</b><span>绑元、属性雕纹图样残篇、高级宝石熔炼符</span></div>
+        <div class="gi"><b>圣兽宝箱</b><span>5000 绑元</span></div>
+      </div>
+      <div class="note">四大场景：绑元、雕纹图样、武魂残篇、高级宝石合成符、下线书。</div>
     </div>
     <div class="card">
       <h3>必争之地 · 挂机点</h3>
-      <ul>
-        <li><b>龙龟</b>　龙龟宝宝、下线书、2000 绑元、15 朵玫瑰、重楼之泪</li>
-        <li><b>挂机点</b>　昆仑福地（饺子）、汗血领（绘金晨）、圣火宫（金蚕丝）</li>
-      </ul>
+      <div class="grid2">
+        <div class="gi"><b>龙龟</b><span>龙龟宝宝、下线书、2000 绑元、15 朵玫瑰、重楼之泪</span></div>
+        <div class="gi"><b>挂机点</b><span>昆仑福地（饺子）、汗血领（绘金晨）、圣火宫（金蚕丝）</span></div>
+      </div>
     </div>
   </div>
 
@@ -274,7 +287,7 @@
     <div class="sec-head"><h2>终极 BOSS</h2><span class="more">每晚 21:00 镜湖帮战</span></div>
     <div class="card">
       <p>每晚 <b>21:00</b> 开启镜湖帮战，<b>最后一击</b>决定奖励归属，打出最后一刀即可拿下兔耳朵。帮战结束后的宝箱一定要抢：箱内为重楼之泪 + 5 级宝石兑换卷，性价比很高。</p>
-      <img class="gx-img" src="assets/guixu/gx_pvp.jpg?v=v20261218000002" width="864" height="1536" alt="08复古服 1比1000纯散人 独家6V6争霸赛" decoding="async">
+      <img class="gx-img" src="assets/guixu/gx_pvp.jpg?v=v20261218000003" width="864" height="1536" alt="08复古服 1比1000纯散人 独家6V6争霸赛" loading="lazy" decoding="async">
     </div>
   </div>
 
@@ -292,6 +305,6 @@
   </div>
 </div>
 
-<script src="assets/kefu.js?v=v20261218000002"></script>
+<script src="assets/kefu.js?v=v20261218000003"></script>
 </body>
 </html>

@@ -1,5 +1,6 @@
-/* 门户轮播：按需加载（只请求当前帧与下一帧）+ 指示点 + 点击进入 + 可选触摸滑动
-   非首帧图片在 HTML 中以 data-src 声明，由本脚本在需要时赋给 src，首屏不再拉全部轮播图 */
+/* 门户轮播：按需加载（当前帧 + 下一/二帧离屏预取）+ 图就绪才切换（防切帧黑块）
+   + 指示点 + 点击进入 + 可选触摸滑动。
+   非首帧图片在 HTML 中以 data-src 声明，由本脚本在需要时赋给 src，首屏不拉全部轮播图。 */
 (function () {
   function initCarousel(root) {
     var slides = Array.prototype.slice.call(root.querySelectorAll('.slide'));
@@ -7,8 +8,11 @@
     if (!slides.length) return;
     var i = 0, timer = null, justMoved = false;
 
+    function idx(k) { return ((k % slides.length) + slides.length) % slides.length; }
+    function mainImg(s) { return s.querySelector('img') || null; }
+
     function ensure(k) {
-      var s = slides[((k % slides.length) + slides.length) % slides.length];
+      var s = slides[idx(k)];
       if (!s) return;
       var ims = s.querySelectorAll('img[data-src]');
       for (var n = 0; n < ims.length; n++) {
@@ -17,22 +21,51 @@
       }
     }
 
-    function go(n) {
+    /* 帧主图是否已解码就绪（complete 且拿到真实像素，避免透明/黑帧） */
+    function ready(k) {
+      var im = mainImg(slides[idx(k)]);
+      if (!im) return true;
+      if (!im.complete) return false;
+      if (im.naturalWidth === 0) return false;
+      return true;
+    }
+
+    function swap(n) {
       slides[i].classList.remove('on');
       if (dots[i]) dots[i].classList.remove('on');
-      i = (n + slides.length) % slides.length;
-      ensure(i);          /* 当前帧 */
-      ensure(i + 1);      /* 下一帧：提前 2 秒预取，切换时不空白 */
+      i = idx(n);
       slides[i].classList.add('on');
       if (dots[i]) dots[i].classList.add('on');
     }
+
+    /* 切换到目标帧：已就绪直接切；未就绪先触发加载，挂一次性 load/error，
+       就绪后补切，期间保持当前帧，避免新帧未解码就淡入造成黑块；error 兜底补切防卡死。 */
+    function go(n) {
+      var target = idx(n);
+      ensure(target);
+      ensure(target + 1);
+      ensure(target + 2);
+      if (ready(target)) { swap(target); return; }
+      var im = mainImg(slides[target]);
+      if (!im) { swap(target); return; }
+      var settled = false;
+      function settle() {
+        if (settled) return; settled = true;
+        im.removeEventListener('load', settle);
+        im.removeEventListener('error', settle);
+        if (idx(i) !== target) swap(target);
+      }
+      im.addEventListener('load', settle);
+      im.addEventListener('error', settle);
+    }
+
     function next() { go(i + 1); }
     function start() { clearInterval(timer); timer = setInterval(next, 2800); }
 
     ensure(i);
-    /* 首屏只拉当前帧；下一帧延迟预取，降低首屏并发（2.8s 切换前仍提前备好，不空白） */
-    setTimeout(function () { ensure(i + 1); }, 1200);
-    /* 首帧已挂 src，直接启动；不再空等非首帧图（data-src 不触发 load） */
+    ensure(i + 1);
+    /* 首屏只拉当前帧；下一/二帧延迟预取，降低首屏并发（切换前仍提前备好，不空白） */
+    setTimeout(function () { ensure(i + 1); ensure(i + 2); }, 1200);
     start();
 
     dots.forEach(function (dot) {
