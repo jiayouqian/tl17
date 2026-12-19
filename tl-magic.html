@@ -485,7 +485,6 @@ details img{width:100%;margin:10px 0;display:block;border-radius:8px}
 .topbar{
   position:sticky;top:0;z-index:50;
   background:rgba(6,14,10,.95);
-  backdrop-filter:blur(10px);
   border-bottom:1px solid rgba(196,168,118,.2);
   padding:10px 15px;
   display:flex;align-items:center;gap:10px;
@@ -510,7 +509,6 @@ details img{width:100%;margin:10px 0;display:block;border-radius:8px}
   -webkit-overflow-scrolling:touch;
   position:sticky;top:0;z-index:49;
   background:rgba(6,14,10,.95);
-  backdrop-filter:blur(10px);
   border-bottom:1px solid rgba(196,168,118,.15);
 }
 .toc::-webkit-scrollbar{display:none}
@@ -606,7 +604,6 @@ details img{width:100%;margin:10px 0;display:block;border-radius:8px}
     max-width:480px;margin:0 auto;
     background:
       linear-gradient(145deg,rgba(20,38,30,.95),rgba(10,20,15,.98));
-    backdrop-filter:blur(12px);
     border-top:1px solid rgba(196,168,118,.25);
     padding:9px 12px calc(3px + env(safe-area-inset-bottom,0px));
     padding-bottom:max(6px,env(safe-area-inset-bottom));
@@ -679,16 +676,6 @@ details img{width:100%;margin:10px 0;display:block;border-radius:8px}
   .cta-ghost:active{background:rgba(30,50,40,.5)}
 
   /* 动画 */
-  @keyframes fadeInUp {
-    from { opacity:0; transform:translateY(20px); }
-    to { opacity:1; transform:translateY(0); }
-  }
-  .page.on > * {
-    animation:fadeInUp .5s ease forwards;
-  }
-  .page.on > *:nth-child(2) { animation-delay:.1s; }
-  .page.on > *:nth-child(3) { animation-delay:.2s; }
-  .page.on > *:nth-child(4) { animation-delay:.3s; }
   @keyframes pulse {
     0%, 100% { opacity:1; transform:scale(1); }
     50% { opacity:.85; transform:scale(1.05); }
