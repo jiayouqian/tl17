@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://web-guixu.ojbkl.com; form-action 'self'; base-uri 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script src="assets/frame-guard.js?v=v20261219000001"></script>
+<script src="assets/frame-guard.js?v=v20261219000002"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -28,6 +28,10 @@
   }
   body { background:var(--bg); color:var(--ink); font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; line-height:1.7; min-height:100vh; overscroll-behavior-y:none; }
   .wrap { max-width:480px; margin:0 auto; padding-bottom:150px; position:relative; }
+
+  /* ===== 双视图切换 ===== */
+  .page { display:none; }
+  .page.on { display:block; }
 
   .topbar { position:absolute; top:0; left:12px; right:12px; z-index:100; background:linear-gradient(rgba(8,10,13,.55),rgba(8,10,13,.08) 58%,transparent); padding:18px 0 30px; text-align:center; border-radius:16px 16px 0 0; pointer-events:none; }
   .topbar .brand { font-family:"Noto Serif SC",serif; font-size:13px; font-weight:900; color:var(--ink); letter-spacing:3px; text-shadow:0 1px 24px rgba(201,164,92,.22); }
@@ -58,6 +62,22 @@
   .pitch .p + .p::before { content:""; position:absolute; left:0; top:20%; bottom:20%; width:1px; background:linear-gradient(180deg,transparent,var(--line-strong),transparent); }
   .pitch .p b { display:block; font-family:"Noto Serif SC",serif; font-size:15px; font-weight:900; color:var(--gold-hi); }
   .pitch .p span { font-size:10px; color:var(--ink-faint); letter-spacing:1px; display:block; margin-top:2px; }
+
+  /* ===== 首页主入口卡片 ===== */
+  .entry-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:4px 18px 22px; }
+  .entry-card { background:linear-gradient(150deg,var(--surface2),var(--surface)); border:1px solid var(--line); border-radius:14px; padding:16px 12px; text-align:center; cursor:pointer; box-shadow:0 10px 24px rgba(0,0,0,.35); transition:transform .14s ease; }
+  .entry-card:active { transform:scale(.96); }
+  .entry-ico { font-size:24px; margin-bottom:6px; }
+  .entry-name { font-family:"Noto Serif SC",serif; font-size:14px; font-weight:700; color:var(--gold-hi); letter-spacing:1px; }
+  .entry-sub { font-size:10.5px; color:var(--ink-faint); margin-top:3px; line-height:1.6; }
+
+  /* ===== 手册页 ===== */
+  .manual-head { padding:14px 18px 0; }
+  .manual-head h2 { font-family:"Noto Serif SC",serif; font-size:16px; font-weight:700; color:var(--ink); letter-spacing:2px; }
+  .guide-nav { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding:12px 18px 14px; position:sticky; top:0; z-index:30; background:var(--bg); }
+  .guide-nav::-webkit-scrollbar { display:none; }
+  .guide-nav button { flex:none; border:1px solid var(--line-strong); background:rgba(201,164,92,.06); color:var(--ink-dim); border-radius:999px; padding:8px 14px; font-size:12.5px; letter-spacing:1px; cursor:pointer; white-space:nowrap; }
+  .guide-nav button.on { background:linear-gradient(135deg,var(--gold),var(--gold-dk)); color:#14100a; border-color:var(--gold); font-weight:700; }
 
   .sec { padding:0 18px; margin-bottom:26px; }
   .sec-head { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
@@ -103,9 +123,6 @@
   .fold-body b { color:var(--gold-hi); font-weight:600; }
   .fold-body .sub { margin-top:9px; background:rgba(201,164,92,.05); border-left:2px solid var(--gold-dk); border-radius:0 8px 8px 0; padding:9px 12px; font-size:12px; color:var(--ink-dim); }
 
-  .guide-link { display:block; margin:0 18px 22px; padding:13px 16px; text-align:center; text-decoration:none; border:1px solid var(--line-strong); border-radius:12px; color:var(--gold-hi); font-size:13px; letter-spacing:2px; background:rgba(201,164,92,.06); }
-  .guide-sub { margin:0 18px 6px; font-size:11px; color:var(--ink-faint); line-height:1.7; }
-
   .cta-bar { position:fixed; bottom:0; left:0; right:0; z-index:100; max-width:480px; margin:0 auto; background:#0a0d10; border-top:1px solid var(--line); padding:9px 12px calc(6px + env(safe-area-inset-bottom,0px)); display:flex; flex-direction:column; }
   .cta-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
   .cta-btn { display:block; text-align:center; text-decoration:none; border-radius:9px; padding:11px 4px; font-size:13.5px; font-weight:600; letter-spacing:2px; line-height:1.2; font-family:"PingFang SC",system-ui,sans-serif; touch-action:manipulation; transition:transform .14s ease; }
@@ -119,203 +136,262 @@
 <body>
 <div class="wrap">
 
-  <div class="topbar">
-    <span class="brand"><i>归墟天龙</i></span>
-    <span class="sub">08 复古 · 三端互通 · 武道二独立端</span>
-  </div>
-
-  <!-- 入户竖版长图轮播 -->
-  <div class="hero" id="hero-guixu">
-    <div class="hero-slides">
-      <div class="hero-slide"><img class="hero-img" src="assets/guixu/gx_intro.jpg?v=v20261219000001" width="1280" height="1706" alt="上线送18.8万绑定元宝 3000饺子 08复古版本特色" fetchpriority="high" decoding="async"></div>
-      <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/guixu_hero.jpg?v=v20261219000001" width="1280" height="1624" alt="归墟天龙 三端定制 二区半城烟沙 开服时间与卖点九宫格" decoding="async"></div>
-      <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_welfare.jpg?v=v20261219000001" width="1280" height="1707" alt="公测奖励 冲级争霸102级榜 1000/600/300点数" decoding="async"></div>
-      <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_pay.jpg?v=v20261219000001" width="864" height="1536" alt="首充礼包 一掷千金豪情礼 称号加成介绍" decoding="async"></div>
-      <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_dungeon.jpg?v=v20261219000001" width="1280" height="2278" alt="副本必掉绑定元宝 扫荡打金 散人轻松开荒" decoding="async"></div>
-      <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_pvp.jpg?v=v20261219000001" width="864" height="1536" alt="08复古服 1比1000纯散人 独家6V6争霸赛" decoding="async"></div>
+  <!-- ============ 首页 #home ============ -->
+  <div class="page on" id="home">
+    <div class="topbar">
+      <span class="brand"><i>归墟天龙</i></span>
+      <span class="sub">08 复古 · 三端互通 · 武道二独立端</span>
     </div>
-    <div class="hero-dots"><button class="hd on" data-i="0" type="button" aria-label="第1张"></button><button class="hd" data-i="1" type="button" aria-label="第2张"></button><button class="hd" data-i="2" type="button" aria-label="第3张"></button><button class="hd" data-i="3" type="button" aria-label="第4张"></button><button class="hd" data-i="4" type="button" aria-label="第5张"></button><button class="hd" data-i="5" type="button" aria-label="第6张"></button></div>
-  </div>
 
-  <a class="back-btn" href="tianlong.html">
-    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-    返回天龙专区
-  </a>
-
-  <div class="pitch">
-    <div class="p"><b>1:1000</b><span>元宝纯散人</span></div>
-    <div class="p"><b>三端</b><span>PC/安卓/iOS</span></div>
-    <div class="p"><b>08复古</b><span>去繁从简</span></div>
-  </div>
-
-  <!-- 01 开服简介 -->
-  <div class="sec">
-    <div class="sec-head"><h2>开服简介</h2><span class="more">独家定制 · 官服一比一</span></div>
-    <div class="card">
-      <p>本服为三端互通的「武道二」独家定制版本，九大门派完整还原，官服一比一复刻。独立客户端运行，无需把文件解压进官方天龙目录，不覆盖原有官服；整体节奏专为上班族设计，碎片时间也能跟上进度。</p>
-      <ul style="margin-top:8px">
-        <li><b>九大门派 · 武道二</b>　独立端玩法，不混市面穷奇端改良</li>
-        <li><b>三端互通体验</b>　PC / 安卓 / iOS 数据互通</li>
-        <li><b>1:1 官服还原</b>　08 复古服去繁从简</li>
-        <li><b>1:1000 元宝比例</b>　纯散人起步，无名动、无抽奖、不带暗坑</li>
-      </ul>
-      <div class="note">安装与下载：把全部文件单独解压到一个文件夹，运行带「盾」的文件即可进入游戏，不需要解压到天龙官方目录。打不开下载链接时，把链接单独复制粘贴到浏览器打开。</div>
+    <!-- 入户竖版长图轮播 -->
+    <div class="hero" id="hero-guixu">
+      <div class="hero-slides">
+        <div class="hero-slide"><img class="hero-img" src="assets/guixu/gx_intro.jpg?v=v20261219000002" width="1280" height="1706" alt="上线送18.8万绑定元宝 3000饺子 08复古版本特色" fetchpriority="high" decoding="async"></div>
+        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/guixu_hero.jpg?v=v20261219000002" width="1280" height="1624" alt="归墟天龙 三端定制 二区半城烟沙 开服时间与卖点九宫格" decoding="async"></div>
+        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_welfare.jpg?v=v20261219000002" width="1280" height="1707" alt="公测奖励 冲级争霸102级榜 1000/600/300点数" decoding="async"></div>
+        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_pay.jpg?v=v20261219000002" width="864" height="1536" alt="首充礼包 一掷千金豪情礼 称号加成介绍" decoding="async"></div>
+        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_dungeon.jpg?v=v20261219000002" width="1280" height="2278" alt="副本必掉绑定元宝 扫荡打金 散人轻松开荒" decoding="async"></div>
+        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_pvp.jpg?v=v20261219000002" width="864" height="1536" alt="08复古服 1比1000纯散人 独家6V6争霸赛" decoding="async"></div>
+      </div>
+      <div class="hero-dots"><button class="hd on" data-i="0" type="button" aria-label="第1张"></button><button class="hd" data-i="1" type="button" aria-label="第2张"></button><button class="hd" data-i="2" type="button" aria-label="第3张"></button><button class="hd" data-i="3" type="button" aria-label="第4张"></button><button class="hd" data-i="4" type="button" aria-label="第5张"></button><button class="hd" data-i="5" type="button" aria-label="第6张"></button></div>
     </div>
-    <div class="card">
-      <h3>公平与红线</h3>
-      <p>从源头禁止打架机、加血机；卡代码、捣乱等行为一经发现一律封号处理，绝不姑息。时间紧张可在商店购买扫荡丹，几分钟清完副本，副本产出稳定，不靠熬时长。</p>
-    </div>
-  </div>
 
-  <!-- 02 新人福利 -->
-  <div class="sec">
-    <div class="sec-head"><h2>新人福利</h2><span class="more">等级领取 · 每日物资</span></div>
-    <div class="card">
-      <h3>等级领取</h3>
-      <table>
-        <tr><th>等级</th><th>核心奖励</th></tr>
-        <tr><td class="tier">10 级</td><td>天灵丹×1、低级宝石熔炼符×10、3级棉布×10、3级秘银×10</td></tr>
-        <tr><td class="tier">30 级</td><td>飞蝗石×1、3级棉布×10、3级秘银×10、3级精铁×10</td></tr>
-        <tr><td class="tier">50 级</td><td>5级宝石兑换卷（绑）、3级棉布×10、3级秘银×10、3级精铁×10</td></tr>
-        <tr><td class="tier">60 级</td><td>5级卷（绑）、琉璃焰×1、御瑶盘×1、功力丹×10、3级棉布/秘银/精铁×10</td></tr>
-        <tr><td class="tier">80 级</td><td>5级卷（绑）、沧海游麟×50、凤舞沙华×50、玄莲道影×50、九幽鸩鼎×50、灵玑瑶盘×50、琉璃金盏×50</td></tr>
-        <tr><td class="tier">90 级</td><td>6级宝石兑换卷（绑）、连戎神节6级×1</td></tr>
-      </table>
+    <a class="back-btn" href="tianlong.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+      返回天龙专区
+    </a>
+
+    <div class="pitch">
+      <div class="p"><b>1:1000</b><span>元宝纯散人</span></div>
+      <div class="p"><b>三端</b><span>PC/安卓/iOS</span></div>
+      <div class="p"><b>08复古</b><span>去繁从简</span></div>
     </div>
-    <div class="card">
-      <h3>每日扶持物资（每天上线记得领）</h3>
-      <ul>
-        <li>周一：金蚕丝×20　　周二：神亦石×10　　周三：千淬神玉×5</li>
-        <li>周四：天灵丹×5　　周五：重楼之泪×1　　周六：5级宝石兑换卷</li>
-        <li>周日：5级宝石兑换卷（周末两天是每周最容易补宝石的窗口）</li>
-      </ul>
+
+    <!-- 主入口卡片 -->
+    <div class="entry-grid">
+      <div class="entry-card" data-go="manual" data-section="welfare">
+        <div class="entry-ico">🎁</div>
+        <div class="entry-name">新人福利</div>
+        <div class="entry-sub">等级领取 · 每日物资</div>
+      </div>
+      <div class="entry-card" data-go="manual" data-section="sponsor">
+        <div class="entry-ico">💰</div>
+        <div class="entry-name">赞助档位</div>
+        <div class="entry-sub">1 元 = 1000 元宝</div>
+      </div>
+      <div class="entry-card" data-go="manual" data-section="strategy">
+        <div class="entry-ico">📖</div>
+        <div class="entry-name">玩法攻略</div>
+        <div class="entry-sub">升级 · 装备 · 兽魂 · BOSS</div>
+      </div>
+      <div class="entry-card" data-go="manual" data-section="intro">
+        <div class="entry-ico">🏮</div>
+        <div class="entry-name">本服特色</div>
+        <div class="entry-sub">版本定位 · 公平红线</div>
+      </div>
     </div>
   </div>
 
-  <!-- 03 赞助档位 -->
-  <div class="sec">
-    <div class="sec-head"><h2>赞助档位</h2><span class="more">1 元 = 1000 元宝</span></div>
-    <div class="card">
-      <table>
-        <tr><th>档位</th><th>核心奖励</th><th>通用附赠</th></tr>
-        <tr><td class="tier">100</td><td>武器属性自选雕文、6级宝石卷（绑）、重楼之泪×10</td><td>3级秘银棉布自选礼盒×20</td></tr>
-        <tr><td class="tier">200</td><td>衣服体力雕文、6级卷（绑）、重楼之泪×10</td><td>3级礼盒×20</td></tr>
-        <tr><td class="tier">300</td><td>护肩体力雕文、6级卷（绑）、重楼之泪×10</td><td>3级礼盒×20</td></tr>
-        <tr><td class="tier">500</td><td>仙侣情缘时装、6级卷（绑）、重楼之泪×20</td><td>4级礼盒×20</td></tr>
-        <tr><td class="tier">1000</td><td>天马坐骑、6级卷（绑）、重楼之泪×20</td><td>4级礼盒×20</td></tr>
-        <tr><td class="tier">1500</td><td>属性称号（1）、6级卷（绑）、重楼之泪×30</td><td>4级礼盒×20</td></tr>
-        <tr><td class="tier">2000</td><td>重楼甲、7级卷（绑）、重楼之泪×50</td><td>4级礼盒×20</td></tr>
-        <tr><td class="tier">5000</td><td>属性称号（2）、7级卷（绑）、重楼之泪×50</td><td>4级礼盒×30</td></tr>
-        <tr><td class="tier">10000</td><td>属性称号（3）、7级卷（绑）、重楼之泪×60</td><td>4级礼盒×50</td></tr>
-        <tr><td class="tier">15000</td><td>属性称号（4）、7级卷（绑）、重楼之泪×100</td><td>4级礼盒×80</td></tr>
-        <tr><td class="tier">20000</td><td>属性称号（5）、7级卷（绑）、重楼之泪×150、重楼链子</td><td>—</td></tr>
-      </table>
-      <div class="note">100 / 200 / 300 档为 6 级宝石卷，2000 元起统一换 7 级宝石兑换卷（绑）；1500 元起附赠 4 级礼盒数量随档位递增。每周兑换超 300 元可额外领取扶持物资，按天发放。</div>
-    </div>
-    <div class="card">
-      <h3>称号加成</h3>
-      <table>
-        <tr><th>档位</th><th>称号</th><th>属性</th></tr>
-        <tr><td class="tier">1000</td><td>揽锦撷芳·入骨相思</td><td>血上限 5000 · 四属性 50</td></tr>
-        <tr><td class="tier">5000</td><td>勇冠四海·武林豪杰</td><td>血上限 8000 · 四属性 80</td></tr>
-        <tr><td class="tier">10000</td><td>侠情盖世·凌云飞将</td><td>血上限 10000 · 四属性 100</td></tr>
-        <tr><td class="tier">15000</td><td>武略绝尘·惊天雄狮</td><td>血上限 15000 · 四属性 150</td></tr>
-        <tr><td class="tier">20000</td><td>天下霸主·九霄神君</td><td>血上限 20000 · 四属性 200</td></tr>
-      </table>
-    </div>
-  </div>
+  <!-- ============ 手册页 #manual ============ -->
+  <div class="page" id="manual">
+    <a class="back-btn" href="#" data-go="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+      返回首页
+    </a>
+    <div class="manual-head"><h2 id="manual-title">新人福利</h2></div>
+    <nav class="guide-nav">
+      <button type="button" data-section="welfare" class="on">福利</button>
+      <button type="button" data-section="sponsor">赞助</button>
+      <button type="button" data-section="strategy">攻略</button>
+      <button type="button" data-section="intro">特色</button>
+    </nav>
 
-  <!-- 04 玩法攻略（折叠分组） -->
-  <div class="sec">
-    <div class="sec-head"><h2>玩法攻略</h2><span class="more">点击展开 · 分组查阅</span></div>
-
-    <details class="fold">
-      <summary>升级路线<span class="ar">›</span></summary>
-      <div class="fold-body">
+    <!-- 本服特色 -->
+    <section class="sec" data-section="intro" hidden>
+      <div class="sec-head"><h2>本服特色</h2><span class="more">版本定位 · 公平红线</span></div>
+      <div class="card">
+        <p>本服为三端互通的「武道二」独家定制版本，九大门派完整还原，官服一比一复刻。独立客户端运行，无需把文件解压进官方天龙目录，不覆盖原有官服；整体节奏专为上班族设计，碎片时间也能跟上进度。</p>
+        <ul style="margin-top:8px">
+          <li><b>九大门派 · 武道二</b>　独立端玩法，不混市面穷奇端改良</li>
+          <li><b>三端互通体验</b>　PC / 安卓 / iOS 数据互通</li>
+          <li><b>1:1 官服还原</b>　08 复古服去繁从简</li>
+          <li><b>1:1000 元宝比例</b>　纯散人起步，无名动、无抽奖、不带暗坑</li>
+        </ul>
+        <div class="note">安装与下载：把全部文件单独解压到一个文件夹，运行带「盾」的文件即可进入游戏，不需要解压到天龙官方目录。打不开下载链接时，把链接单独复制粘贴到浏览器打开。</div>
+      </div>
+      <div class="card">
+        <h3>本服特色</h3>
         <ul>
-          <li><b>1—10 级</b>　无量山砍猴子：上线背包直接送武器，倒计时赠送新手装备，跟任务在无量山一路砍到 10 级。</li>
-          <li><b>10—15 级</b>　入门派再回无量山：到洛阳「吴德昌」拜师，完成后返回无量山练到 15 级。</li>
-          <li><b>15—21 级</b>　领等级奖励与财富卡：到大理「都大爽」处领取，绑元优先用于打宝石。</li>
-          <li><b>21—30 级</b>　魔崖洞刷怪，主线与日常任务同步推进。</li>
-          <li><b>30—55 级</b>　古墓一层为主升级场景，组队效率更高。</li>
-          <li><b>55—89 级</b>　地宫四层/三层/二层，或古墓 6、7、8、9 层，按队伍输出灵活切换。</li>
-          <li><b>90 级以后</b>　楼兰高昌、大宛、塔里木等 90 级经验图，配合活动与副本持续提升。</li>
+          <li><b>重楼进阶型玩法</b>　重楼玉 / 戒指 / 甲 / 链子完整进阶链路，副本、野外稳定获取，节奏自控。</li>
+          <li><b>真正养老激情服</b>　白漂不出城也能到顶级，日常物资 + 副本 + 挂机点闭环，同时保留帮战激情。</li>
+          <li><b>上班族零压力</b>　下班一小时也能玩，扫荡丹秒清副本，产出稳定不靠熬时长。</li>
         </ul>
       </div>
-    </details>
-
-    <details class="fold">
-      <summary>装备 · 武魂 · 神器<span class="ar">›</span></summary>
-      <div class="fold-body">
-        <ul>
-          <li><b>手工装备</b>　到苏州铁匠铺 <b>270.152</b> 找「朱锋」，先学精工、精制、精炼，再找风水宝地开打；商城买打造图、秘银 + 棉布。第一批手工建议先用低级材料试手。</li>
-          <li><b>武魂</b>　最高合成等级 7，共需 64 个武魂；6 级 32 个、5 级 16 个，逐级翻倍。合成等级只影响可学扩展技能数量，不影响属性值。破天箭开扩展属性，成长率 900 大完美下限。</li>
-          <li><b>102 神器</b>　到缥缈峰找「于婆」购买 102 神器图样，再回苏州铁匠铺学习铸造技能即可开始打造。</li>
+      <div class="card">
+        <h3>公平与红线</h3>
+        <p>从源头禁止打架机、加血机；卡代码、捣乱等行为一经发现一律封号处理，绝不姑息。时间紧张可在商店购买扫荡丹，几分钟清完副本，副本产出稳定，不靠熬时长。</p>
+        <ul style="margin-top:8px">
+          <li>允许使用蝴蝶二脚本，日常挂机更省心。</li>
+          <li>「一夜情」式临时试玩、随时绕道的玩家请慎入，本服主打长线养老。</li>
         </ul>
       </div>
-    </details>
+    </section>
 
-    <details class="fold">
-      <summary>兽魂系统<span class="ar">›</span></summary>
-      <div class="fold-body">
-        <div class="grid2">
-          <div class="gi"><b>青龙</b><span>冰属性攻击 + 冰减抗</span></div>
-          <div class="gi"><b>玄武</b><span>毒属性攻击 + 毒减抗</span></div>
-          <div class="gi"><b>白虎</b><span>玄属性攻击 + 玄减抗</span></div>
-          <div class="gi"><b>朱雀</b><span>火属性攻击 + 火减抗</span></div>
-          <div class="gi"><b>锦鲤</b><span>冰属性攻击 + 命中</span></div>
-          <div class="gi"><b>霜鹤</b><span>毒属性攻击 + 命中</span></div>
-          <div class="gi"><b>幻蝶</b><span>玄属性攻击 + 命中</span></div>
-          <div class="gi"><b>金乌</b><span>火属性攻击 + 命中</span></div>
+    <!-- 新人福利 -->
+    <section class="sec" data-section="welfare" hidden>
+      <div class="sec-head"><h2>新人福利</h2><span class="more">等级领取 · 每日物资</span></div>
+      <div class="card">
+        <h3>等级领取</h3>
+        <table>
+          <tr><th>等级</th><th>核心奖励</th></tr>
+          <tr><td class="tier">10 级</td><td>天灵丹×1、低级宝石熔炼符×10、3级棉布×10、3级秘银×10</td></tr>
+          <tr><td class="tier">30 级</td><td>飞蝗石×1、3级棉布×10、3级秘银×10、3级精铁×10</td></tr>
+          <tr><td class="tier">50 级</td><td>5级宝石兑换卷（绑）、3级棉布×10、3级秘银×10、3级精铁×10</td></tr>
+          <tr><td class="tier">60 级</td><td>5级卷（绑）、琉璃焰×1、御瑶盘×1、功力丹×10、3级棉布/秘银/精铁×10</td></tr>
+          <tr><td class="tier">80 级</td><td>5级卷（绑）、沧海游麟×50、凤舞沙华×50、玄莲道影×50、九幽鸩鼎×50、灵玑瑶盘×50、琉璃金盏×50</td></tr>
+          <tr><td class="tier">90 级</td><td>6级宝石兑换卷（绑）、连戎神节6级×1</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>每日扶持物资（每天上线记得领）</h3>
+        <ul>
+          <li>周一：金蚕丝×20　　周二：神亦石×10　　周三：千淬神玉×5</li>
+          <li>周四：天灵丹×5　　周五：重楼之泪×1　　周六：5级宝石兑换卷</li>
+          <li>周日：5级宝石兑换卷（周末两天是每周最容易补宝石的窗口）</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 赞助档位 -->
+    <section class="sec" data-section="sponsor" hidden>
+      <div class="sec-head"><h2>赞助档位</h2><span class="more">1 元 = 1000 元宝</span></div>
+      <div class="card">
+        <table>
+          <tr><th>档位</th><th>核心奖励</th><th>通用附赠</th></tr>
+          <tr><td class="tier">100</td><td>武器属性自选雕文、6级宝石卷（绑）、重楼之泪×10</td><td>3级秘银棉布自选礼盒×20</td></tr>
+          <tr><td class="tier">200</td><td>衣服体力雕文、6级卷（绑）、重楼之泪×10</td><td>3级礼盒×20</td></tr>
+          <tr><td class="tier">300</td><td>护肩体力雕文、6级卷（绑）、重楼之泪×10</td><td>3级礼盒×20</td></tr>
+          <tr><td class="tier">500</td><td>仙侣情缘时装、6级卷（绑）、重楼之泪×20</td><td>4级礼盒×20</td></tr>
+          <tr><td class="tier">1000</td><td>天马坐骑、6级卷（绑）、重楼之泪×20</td><td>4级礼盒×20</td></tr>
+          <tr><td class="tier">1500</td><td>属性称号（1）、6级卷（绑）、重楼之泪×30</td><td>4级礼盒×20</td></tr>
+          <tr><td class="tier">2000</td><td>重楼甲、7级卷（绑）、重楼之泪×50</td><td>4级礼盒×20</td></tr>
+          <tr><td class="tier">5000</td><td>属性称号（2）、7级卷（绑）、重楼之泪×50</td><td>4级礼盒×20</td></tr>
+          <tr><td class="tier">10000</td><td>属性称号（3）、7级卷（绑）、重楼之泪×60</td><td>4级礼盒×50</td></tr>
+          <tr><td class="tier">15000</td><td>属性称号（4）、7级卷（绑）、重楼之泪×100</td><td>4级礼盒×80</td></tr>
+          <tr><td class="tier">20000</td><td>属性称号（5）、7级卷（绑）、重楼之泪×150、重楼链子</td><td>—</td></tr>
+        </table>
+        <div class="note">100 / 200 / 300 档为 6 级宝石卷，2000 元起统一换 7 级宝石兑换卷（绑）；1500 元起附赠 4 级礼盒数量随档位递增。每周兑换超 300 元可额外领取扶持物资，按天发放。</div>
+      </div>
+      <div class="card">
+        <h3>称号加成</h3>
+        <table>
+          <tr><th>档位</th><th>称号</th><th>属性</th></tr>
+          <tr><td class="tier">1000</td><td>揽锦撷芳·入骨相思</td><td>血上限 5000 · 四属性 50</td></tr>
+          <tr><td class="tier">5000</td><td>勇冠四海·武林豪杰</td><td>血上限 8000 · 四属性 80</td></tr>
+          <tr><td class="tier">10000</td><td>侠情盖世·凌云飞将</td><td>血上限 10000 · 四属性 100</td></tr>
+          <tr><td class="tier">15000</td><td>武略绝尘·惊天雄狮</td><td>血上限 15000 · 四属性 150</td></tr>
+          <tr><td class="tier">20000</td><td>天下霸主·九霄神君</td><td>血上限 20000 · 四属性 200</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>额外扶持物资（每周兑换超 300 元按天发放）</h3>
+        <table>
+          <tr><th>周一</th><th>周二</th><th>周三</th><th>周四</th><th>周五</th><th>周六</th><th>周日</th></tr>
+          <tr><td>金蚕丝×100</td><td>神亦石×30</td><td>千淬神玉×20</td><td>天灵丹×20</td><td>重楼之泪×5</td><td>6级红宝石</td><td>6级自选宝石</td></tr>
+        </table>
+        <div class="note">与新人每日扶持物资是两套福利，分别领取。</div>
+      </div>
+    </section>
+
+    <!-- 玩法攻略 -->
+    <section class="sec" data-section="strategy" hidden>
+      <div class="sec-head"><h2>玩法攻略</h2><span class="more">点击展开 · 分组查阅</span></div>
+
+      <details class="fold">
+        <summary>升级路线<span class="ar">›</span></summary>
+        <div class="fold-body">
+          <ul>
+            <li><b>1—10 级</b>　无量山砍猴子：上线背包直接送武器，倒计时赠送新手装备，跟任务在无量山一路砍到 10 级。</li>
+            <li><b>10—15 级</b>　入门派再回无量山：到洛阳「吴德昌」拜师，完成后返回无量山练到 15 级。</li>
+            <li><b>15—21 级</b>　领等级奖励与财富卡：到大理「都大爽」处领取，绑元优先用于打宝石。</li>
+            <li><b>21—30 级</b>　魔崖洞刷怪，主线与日常任务同步推进。</li>
+            <li><b>30—55 级</b>　古墓一层为主升级场景，组队效率更高。</li>
+            <li><b>55—89 级</b>　地宫四层/三层/二层，或古墓 6、7、8、9 层，按队伍输出灵活切换。</li>
+            <li><b>90 级以后</b>　楼兰高昌、大宛、塔里木等 90 级经验图，配合活动与副本持续提升。</li>
+          </ul>
         </div>
-        <div class="sub">四神兽走「属性攻击 + 减抗」，四灵兽走「属性攻击 + 命中」。合成消耗：神兽魂 40 个魂玉、荒兽魂 30 个魂玉。远古神兽魂「穷奇」一阶段暂不开放。育魂魂境 6 级解锁全部扩展属性条，用「高级淬魂髓」洗词条：200 次锁 1 条、500 次锁 2 条、1000 次锁 3 条、2000 次锁 4 条、5000 次锁 5 条、10000 次锁 6 条。</div>
-      </div>
-    </details>
+      </details>
 
-    <details class="fold">
-      <summary>副本必刷<span class="ar">›</span></summary>
-      <div class="fold-body">
-        <ul>
-          <li><b>缥缈峰</b>　优先级最高：102 神器、毒抗套、玄天寒玉、缥缈神符、绑元、重楼之泪</li>
-          <li><b>燕子坞</b>　新莽神符、神兵符、寒冰星屑、绑元、重楼之泪</li>
-          <li><b>青丘</b>　兽魂体系核心：兽魂魂神之卷、淬魂髓、青丘佩、绑元、重楼之泪</li>
-          <li><b>水月</b>　武魂残篇产地：武魂残篇、绑元、重楼之泪</li>
-          <li><b>老三</b>　60 级以上掉落武魂、绑元、重楼之泪</li>
-          <li><b>新三</b>　玄昊玉、火焰妖魔蛋、新莽神符、绑元、重楼之泪</li>
-          <li><b>杀星</b>　圣兽鳞专线：圣兽鳞、魂冰珠、绑元</li>
-        </ul>
-      </div>
-    </details>
-
-    <details class="fold">
-      <summary>野外爆率 · 争夺点<span class="ar">›</span></summary>
-      <div class="fold-body">
-        <div class="grid2">
-          <div class="gi"><b>企鹅王</b><span>新莽神符、绑元</span></div>
-          <div class="gi"><b>霜影</b><span>重楼之泪、高级宝石合成符、15 朵玫瑰、100 绑元</span></div>
-          <div class="gi"><b>混江小龙</b><span>绑元、属性雕纹图样残篇、高级宝石熔炼符</span></div>
-          <div class="gi"><b>圣兽宝箱</b><span>5000 绑元</span></div>
+      <details class="fold">
+        <summary>装备 · 武魂 · 神器<span class="ar">›</span></summary>
+        <div class="fold-body">
+          <ul>
+            <li><b>手工装备</b>　到苏州铁匠铺 <b>270.152</b> 找「朱锋」，先学精工、精制、精炼，再找风水宝地开打；商城买打造图、秘银 + 棉布。第一批手工建议先用低级材料试手。</li>
+            <li><b>武魂</b>　最高合成等级 7，共需 64 个武魂；6 级 32 个、5 级 16 个，逐级翻倍。合成等级只影响可学扩展技能数量，不影响属性值。破天箭开扩展属性，成长率 900 大完美下限。</li>
+            <li><b>102 神器</b>　到缥缈峰找「于婆」购买 102 神器图样，再回苏州铁匠铺学习铸造技能即可开始打造。</li>
+          </ul>
         </div>
-        <ul style="margin-top:9px">
-          <li><b>龙龟</b>　龙龟宝宝、下线书、2000 绑元、15 朵玫瑰、重楼之泪</li>
-          <li><b>挂机点</b>　昆仑福地（饺子）、汗血领（绘金晨）、圣火宫（金蚕丝）</li>
-        </ul>
-        <div class="sub">四大场景：绑元、雕纹图样、武魂残篇、高级宝石合成符、下线书。</div>
-      </div>
-    </details>
+      </details>
 
-    <details class="fold">
-      <summary>终极 BOSS<span class="ar">›</span></summary>
-      <div class="fold-body">
-        <p>每晚 <b>21:00</b> 开启镜湖帮战，<b>最后一击</b>决定奖励归属，打出最后一刀即可拿下兔耳朵。帮战结束后的宝箱一定要抢：箱内为重楼之泪 + 5 级宝石兑换卷，性价比很高。</p>
-      </div>
-    </details>
+      <details class="fold">
+        <summary>兽魂系统<span class="ar">›</span></summary>
+        <div class="fold-body">
+          <div class="grid2">
+            <div class="gi"><b>青龙</b><span>冰属性攻击 + 冰减抗</span></div>
+            <div class="gi"><b>玄武</b><span>毒属性攻击 + 毒减抗</span></div>
+            <div class="gi"><b>白虎</b><span>玄属性攻击 + 玄减抗</span></div>
+            <div class="gi"><b>朱雀</b><span>火属性攻击 + 火减抗</span></div>
+            <div class="gi"><b>锦鲤</b><span>冰属性攻击 + 命中</span></div>
+            <div class="gi"><b>霜鹤</b><span>毒属性攻击 + 命中</span></div>
+            <div class="gi"><b>幻蝶</b><span>玄属性攻击 + 命中</span></div>
+            <div class="gi"><b>金乌</b><span>火属性攻击 + 命中</span></div>
+          </div>
+          <div class="sub">四神兽走「属性攻击 + 减抗」，四灵兽走「属性攻击 + 命中」。合成消耗：神兽魂 40 个魂玉、荒兽魂 30 个魂玉。远古神兽魂「穷奇」一阶段暂不开放。育魂魂境 6 级解锁全部扩展属性条，用「高级淬魂髓」洗词条：200 次锁 1 条、500 次锁 2 条、1000 次锁 3 条、2000 次锁 4 条、5000 次锁 5 条、10000 次锁 6 条。</div>
+        </div>
+      </details>
+
+      <details class="fold">
+        <summary>副本必刷<span class="ar">›</span></summary>
+        <div class="fold-body">
+          <ul>
+            <li><b>缥缈峰</b>　优先级最高：102 神器、毒抗套、玄天寒玉、缥缈神符、润魂石、忘无石、神易石、绑元、重楼之泪</li>
+            <li><b>燕子坞</b>　新莽神符、神兵符、寒冰星屑、绑元、重楼之泪</li>
+            <li><b>青丘</b>　兽魂体系核心：兽魂魂神之卷、淬魂髓、青丘佩、绑元、重楼之泪</li>
+            <li><b>水月</b>　武魂残篇产地：武魂残篇、绑元、重楼之泪</li>
+            <li><b>老三</b>　60 级以上掉落武魂、绑元、重楼之泪</li>
+            <li><b>新三</b>　玄昊玉、火焰妖魔蛋、新莽神符、绑元、重楼之泪</li>
+            <li><b>杀星</b>　圣兽鳞专线：圣兽鳞、魂冰珠、绑元</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="fold">
+        <summary>野外爆率 · 争夺点<span class="ar">›</span></summary>
+        <div class="fold-body">
+          <div class="grid2">
+            <div class="gi"><b>企鹅王</b><span>新莽神符、绑元</span></div>
+            <div class="gi"><b>霜影</b><span>重楼之泪、高级宝石合成符、15 朵玫瑰、100 绑元</span></div>
+            <div class="gi"><b>混江小龙</b><span>绑元、属性雕纹图样残篇、高级宝石熔炼符</span></div>
+            <div class="gi"><b>圣兽宝箱</b><span>5000 绑元</span></div>
+          </div>
+          <ul style="margin-top:9px">
+            <li><b>龙龟</b>　龙龟宝宝、下线书、2000 绑元、15 朵玫瑰、重楼之泪</li>
+            <li><b>挂机点</b>　昆仑福地（饺子）、汗血领（绘金晨）、圣火宫（金蚕丝）</li>
+          </ul>
+          <div class="sub">四大场景：绑元、雕纹图样、武魂残篇、高级宝石合成符、下线书。</div>
+        </div>
+      </details>
+
+      <details class="fold">
+        <summary>终极 BOSS<span class="ar">›</span></summary>
+        <div class="fold-body">
+          <p>每晚 <b>21:00</b> 开启镜湖帮战，<b>最后一击</b>决定奖励归属，打出最后一刀即可拿下兔耳朵。帮战结束后的宝箱一定要抢：箱内为重楼之泪 + 5 级宝石兑换卷，性价比很高。</p>
+        </div>
+      </details>
+    </section>
+
+    <div class="note">福利、爆率与档位以群公告及 GM 最终说明为准；活动规则以带时间截图为准（需含角色等级、时间与服务器信息）。</div>
   </div>
-
-  <p class="guide-sub">升级路线、装备武魂、兽魂、副本、野外与 BOSS 细则已在页内分组列出；另有一份图文版攻略可供对照查阅。</p>
-  <a class="guide-link" href="https://4mjwaa6nnxvc3.doubao.link/app/app_17jmf91z0hc" target="_blank" rel="noopener noreferrer">查看完整图文攻略 ›</a>
-
-  <div class="note">福利、爆率与档位以群公告及 GM 最终说明为准；活动规则以带时间截图为准（需含角色等级、时间与服务器信息）。</div>
 </div>
 
 <!-- ===== 底部常驻操作栏 ===== -->
@@ -327,7 +403,7 @@
   </div>
 </div>
 
-<script src="assets/tl-guixu.js?v=v20261219000001"></script>
-<script src="assets/kefu.js?v=v20261219000001"></script>
+<script src="assets/tl-guixu.js?v=v20261219000002"></script>
+<script src="assets/kefu.js?v=v20261219000002"></script>
 </body>
 </html>
