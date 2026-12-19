@@ -76,3 +76,48 @@
 
   startAuto();
 })();
+
+/* ===== 双视图导航：首页 / 手册页，分组切换（独立 IIFE，不依赖 hero 节点） ===== */
+(function () {
+  var TITLES = { welfare: '新人福利', sponsor: '赞助档位', strategy: '玩法攻略', intro: '本服特色' };
+  var pages = document.querySelectorAll('.page');
+  var sections = document.querySelectorAll('#manual section[data-section]');
+  var navBtns = document.querySelectorAll('.guide-nav button[data-section]');
+  var title = document.getElementById('manual-title');
+
+  if (!pages.length) return;
+
+  function showSection(sec) {
+    sections.forEach(function (s) { s.hidden = s.getAttribute('data-section') !== sec; });
+    navBtns.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-section') === sec); });
+    if (title) title.textContent = TITLES[sec] || '';
+  }
+
+  function go(page) {
+    pages.forEach(function (p) { p.classList.remove('on'); });
+    var el = document.getElementById(page);
+    if (el) el.classList.add('on');
+    window.scrollTo(0, 0);
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+
+    var goEl = t.closest('[data-go]');
+    if (goEl) {
+      e.preventDefault();
+      var page = goEl.getAttribute('data-go');
+      var sec = goEl.getAttribute('data-section');
+      go(page);
+      if (sec) setTimeout(function () { showSection(sec); }, 60);
+      return;
+    }
+
+    var navEl = t.closest('.guide-nav button[data-section]');
+    if (navEl) {
+      e.preventDefault();
+      showSection(navEl.getAttribute('data-section'));
+    }
+  });
+})();
