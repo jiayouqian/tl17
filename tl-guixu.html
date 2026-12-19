@@ -42,8 +42,8 @@
   .hero { position:relative; overflow:hidden; background:linear-gradient(160deg,#1a1a1a 0%,#0d0d0d 100%); touch-action:pan-y; }
   .hero-slides { position:relative; margin:0; display:flex; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; touch-action:pan-x pan-y; }
   .hero-slides::-webkit-scrollbar { display:none; }
-  .hero-slide { flex:0 0 100%; scroll-snap-align:start; position:relative; background:linear-gradient(160deg,#1a1a1a 0%,#0d0d0d 100%); display:flex; align-items:center; justify-content:center; }
-  .hero-slide img { width:100%; max-width:100%; height:auto; max-height:none; display:block; margin:0 auto; background:linear-gradient(160deg,#1a1a1a 0%,#0d0d0d 100%); }
+  .hero-slide { flex:0 0 100%; scroll-snap-align:start; position:relative; aspect-ratio:3/4; background:linear-gradient(160deg,#1a1a1a 0%,#0d0d0d 100%); display:flex; align-items:flex-end; justify-content:center; }
+  .hero-slide img { width:100%; max-width:100%; height:100%; max-height:none; object-fit:contain; object-position:bottom; display:block; margin:0 auto; background:linear-gradient(160deg,#1a1a1a 0%,#0d0d0d 100%); }
   .hero::before {
     content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
     background:
@@ -94,7 +94,7 @@
   .card b { color:var(--gold-hi); font-weight:600; }
 
   /* 双列条目网格（折叠内兽魂 / 野外复用） */
-  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .grid2 { display:grid-template-columns:1fr 1fr; gap:8px; }
   .gi { background:rgba(201,164,92,.05); border:1px solid var(--line); border-radius:9px; padding:9px 10px; }
   .gi b { display:block; color:var(--gold-hi); font-family:"Noto Serif SC",serif; font-size:12.5px; margin-bottom:2px; }
   .gi span { font-size:11.5px; color:#cfc5a8; line-height:1.7; }
