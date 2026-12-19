@@ -1,7 +1,7 @@
 /* 畅玩版页面主逻辑：分页/返回栈、复制、手册长图预览、折叠、Hero 轮播、版本秒更新
    事件绑定全部走 addEventListener / 事件委托，页面内不再有内联事件属性（配合 CSP 无 unsafe-inline） */
 (function () {
-var __ver = 'v20261218000007';
+var __ver = 'v20261218000008';
 function showPage(name, preserveScroll) {
   document.querySelectorAll('.page').forEach(function (p) { p.classList.remove('active'); });
   var el = document.getElementById('page-' + name);
@@ -316,7 +316,7 @@ function cwFoldIsOpen(f){
       })
       .catch(function () {});
   }
-  setInterval(check, 60000);  /* 3s→60s：弱网不再高频请求 */
+  setInterval(check, 300000);  /* 对齐其余版本 300s：弱网不再高频轮询 */
 })();
 /* 版本刷新后原位恢复：菜单 + 折叠展开态 + 滚动位置（深绑定返回体验） */
 (function () {

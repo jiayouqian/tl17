@@ -41,8 +41,16 @@
     var endX=e.changedTouches[0].clientX;
     if(endX-startX>50 && i===0){goSlide(N-1);}
   });
-  if(dt.length){dt.forEach(function(d,k){d.addEventListener('click',function(){goSlide(k);});});}
-  t=setInterval(function(){goSlide(i+1);},2000);
+  if(dt.length){dt.forEach(function(d,k){d.addEventListener('click',function(){goSlide(k);startAuto();});});}
+  function startAuto(){ if(t||!sl.length)return; t=setInterval(function(){goSlide(i+1);},2800); }
+  function stopAuto(){ if(t){clearInterval(t);t=null;} }
+  function homeActive(){ var h=document.getElementById('home'); return !!h && h.classList.contains('on'); }
+  /* 后台标签页 / 离开首页时暂停轮播，避免空转占带宽耗电；回到前台且在首页再续播 */
+  function syncAuto(){ if(document.hidden||!homeActive()){ stopAuto(); } else { startAuto(); } }
+  document.addEventListener('visibilitychange',syncAuto);
+  var homeEl=document.getElementById('home');
+  if(homeEl&&window.MutationObserver){ new MutationObserver(syncAuto).observe(homeEl,{attributes:true,attributeFilter:['class']}); }
+  startAuto();
 })();
 
 
