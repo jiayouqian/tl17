@@ -42,8 +42,8 @@
   .hero { position:relative; overflow:hidden; background:linear-gradient(160deg,#1a1a1a 0%,#0d0d0d 100%); touch-action:pan-y; padding:0 12px; box-sizing:border-box; }
   .hero-slides { position:relative; margin:0; display:flex; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; touch-action:pan-x pan-y; }
   .hero-slides::-webkit-scrollbar { display:none; }
-  .hero-slide { flex:0 0 100%; scroll-snap-align:start; position:relative; aspect-ratio:960/1707; background:linear-gradient(160deg,#1a1a1a 0%,#0d0d0d 100%); display:flex; align-items:flex-end; justify-content:center; }
-  .hero-slide img { width:100%; max-width:100%; height:100%; max-height:none; object-fit:contain; object-position:bottom; display:block; margin:0 auto; background:linear-gradient(160deg,#1a1a1a 0%,#0d0d0d 100%); }
+  .hero-slide { flex:0 0 100%; scroll-snap-align:start; position:relative; background:linear-gradient(160deg,#1a1a1a 0%,#0d0d0d 100%); display:flex; align-items:flex-end; justify-content:center; }
+  .hero-slide img { width:auto; max-width:100%; height:auto; max-height:calc(100dvh - var(--cta-h)); object-fit:contain; object-position:bottom; display:block; margin:0 auto; background:linear-gradient(160deg,#1a1a1a 0%,#0d0d0d 100%); }
   .hero::before {
     content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
     background:
