@@ -1,4 +1,4 @@
-var v='v20261218000009';
+var v='v20261219000001';
 (function(){
   var m=location.search.match(/ver=([^&]+)/);
   if(m && m[1]!==v){
