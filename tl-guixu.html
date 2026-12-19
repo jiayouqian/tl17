@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://web-guixu.ojbkl.com; form-action 'self'; base-uri 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script src="assets/frame-guard.js?v=v20261219000002"></script>
+<script src="assets/frame-guard.js?v=v20261219000003"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -39,10 +39,10 @@
   .topbar .sub { display:block; margin-top:1px; font-size:7px; letter-spacing:2px; color:var(--ink-faint); font-weight:300; }
 
   /* ===== Hero 竖版长图轮播 ===== */
-  .hero { position:relative; overflow:hidden; background:linear-gradient(160deg,#1a1a1a 0%,#0d0d0d 100%); touch-action:pan-y; }
+  .hero { position:relative; overflow:hidden; background:linear-gradient(160deg,#1a1a1a 0%,#0d0d0d 100%); touch-action:pan-y; padding:0 12px; box-sizing:border-box; }
   .hero-slides { position:relative; margin:0; display:flex; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; touch-action:pan-x pan-y; }
   .hero-slides::-webkit-scrollbar { display:none; }
-  .hero-slide { flex:0 0 100%; scroll-snap-align:start; position:relative; aspect-ratio:3/4; background:linear-gradient(160deg,#1a1a1a 0%,#0d0d0d 100%); display:flex; align-items:flex-end; justify-content:center; }
+  .hero-slide { flex:0 0 100%; scroll-snap-align:start; position:relative; aspect-ratio:960/1707; background:linear-gradient(160deg,#1a1a1a 0%,#0d0d0d 100%); display:flex; align-items:flex-end; justify-content:center; }
   .hero-slide img { width:100%; max-width:100%; height:100%; max-height:none; object-fit:contain; object-position:bottom; display:block; margin:0 auto; background:linear-gradient(160deg,#1a1a1a 0%,#0d0d0d 100%); }
   .hero::before {
     content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
@@ -146,14 +146,14 @@
     <!-- 入户竖版长图轮播 -->
     <div class="hero" id="hero-guixu">
       <div class="hero-slides">
-        <div class="hero-slide"><img class="hero-img" src="assets/guixu/gx_01.webp?v=v20261219000002" width="960" height="1707" alt="归墟天龙 全网独家三端可查 上线送18.8万绑定元宝 3000饺子 08复古版本特色" fetchpriority="high" decoding="async"></div>
-        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_02.webp?v=v20261219000002" width="960" height="1707" alt="独家三端08复古服 1:1000元宝纯散人 无赞助无抽奖不带暗坑 独家6V6争霸赛" decoding="async"></div>
-        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_03.webp?v=v20261219000002" width="960" height="1707" alt="起步18.8万绑定元宝 3000饺子 副本必掉绑定元宝 扫荡打金轻松开荒" decoding="async"></div>
-        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_04.webp?v=v20261219000002" width="960" height="1707" alt="1:1000元宝 一掷千金豪情礼 成长基金 首充礼包 称号加成" decoding="async"></div>
-        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_05.webp?v=v20261219000002" width="960" height="1707" alt="归墟天龙二区公测奖励 冲级争霸102级榜 1000/600/300点数" decoding="async"></div>
-        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_06.webp?v=v20261219000002" width="960" height="1707" alt="首充礼包档位奖励 42级神器 洗练符 天灵丹 称号加成介绍" decoding="async"></div>
-        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_07.webp?v=v20261219000002" width="960" height="1707" alt="三端定制版本 二区半城烟沙 内测12月16日 公测12月18日 千人同区" decoding="async"></div>
-        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_08.webp?v=v20261219000002" width="960" height="1707" alt="半城烟沙九大门派上班族养老服 内测12.16 公测12.18 上线送18.8W绑元3000饺子" decoding="async"></div>
+        <div class="hero-slide"><img class="hero-img" src="assets/guixu/gx_01.webp?v=v20261219000003" width="960" height="1707" alt="归墟天龙 全网独家三端可查 上线送18.8万绑定元宝 3000饺子 08复古版本特色" fetchpriority="high" decoding="async"></div>
+        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_02.webp?v=v20261219000003" width="960" height="1707" alt="独家三端08复古服 1:1000元宝纯散人 无赞助无抽奖不带暗坑 独家6V6争霸赛" decoding="async"></div>
+        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_03.webp?v=v20261219000003" width="960" height="1707" alt="起步18.8万绑定元宝 3000饺子 副本必掉绑定元宝 扫荡打金轻松开荒" decoding="async"></div>
+        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_04.webp?v=v20261219000003" width="960" height="1707" alt="1:1000元宝 一掷千金豪情礼 成长基金 首充礼包 称号加成" decoding="async"></div>
+        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_05.webp?v=v20261219000003" width="960" height="1707" alt="归墟天龙二区公测奖励 冲级争霸102级榜 1000/600/300点数" decoding="async"></div>
+        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_06.webp?v=v20261219000003" width="960" height="1707" alt="首充礼包档位奖励 42级神器 洗练符 天灵丹 称号加成介绍" decoding="async"></div>
+        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_07.webp?v=v20261219000003" width="960" height="1707" alt="三端定制版本 二区半城烟沙 内测12月16日 公测12月18日 千人同区" decoding="async"></div>
+        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_08.webp?v=v20261219000003" width="960" height="1707" alt="半城烟沙九大门派上班族养老服 内测12.16 公测12.18 上线送18.8W绑元3000饺子" decoding="async"></div>
       </div>
       <div class="hero-dots"><button class="hd on" data-i="0" type="button" aria-label="第1张"></button><button class="hd" data-i="1" type="button" aria-label="第2张"></button><button class="hd" data-i="2" type="button" aria-label="第3张"></button><button class="hd" data-i="3" type="button" aria-label="第4张"></button><button class="hd" data-i="4" type="button" aria-label="第5张"></button><button class="hd" data-i="5" type="button" aria-label="第6张"></button><button class="hd" data-i="6" type="button" aria-label="第7张"></button><button class="hd" data-i="7" type="button" aria-label="第8张"></button></div>
     </div>
@@ -184,7 +184,7 @@
       <div class="entry-card" data-go="manual" data-section="strategy">
         <div class="entry-ico">📖</div>
         <div class="entry-name">玩法攻略</div>
-        <div class="entry-sub">升级 · 装备 · 兽魂 · BOSS</div>
+        <div class="entry-sub">升级 · 装备 · 兽魂 · 副本 · 野外 · BOSS</div>
       </div>
       <div class="entry-card" data-go="manual" data-section="intro">
         <div class="entry-ico">🏮</div>
@@ -222,7 +222,7 @@
         <div class="note">安装与下载：把全部文件单独解压到一个文件夹，运行带「盾」的文件即可进入游戏，不需要解压到天龙官方目录。打不开下载链接时，把链接单独复制粘贴到浏览器打开。</div>
       </div>
       <div class="card">
-        <h3>本服特色</h3>
+        <h3>版本特色亮点</h3>
         <ul>
           <li><b>重楼进阶型玩法</b>　重楼玉 / 戒指 / 甲 / 链子完整进阶链路，副本、野外稳定获取，节奏自控。</li>
           <li><b>真正养老激情服</b>　白漂不出城也能到顶级，日常物资 + 副本 + 挂机点闭环，同时保留帮战激情。</li>
@@ -282,7 +282,7 @@
           <tr><td class="tier">15000</td><td>属性称号（4）、7级卷（绑）、重楼之泪×100</td><td>4级礼盒×80</td></tr>
           <tr><td class="tier">20000</td><td>属性称号（5）、7级卷（绑）、重楼之泪×150、重楼链子</td><td>—</td></tr>
         </table>
-        <div class="note">100 / 200 / 300 档为 6 级宝石卷，2000 元起统一换 7 级宝石兑换卷（绑）；1500 元起附赠 4 级礼盒数量随档位递增。每周兑换超 300 元可额外领取扶持物资，按天发放。</div>
+        <div class="note">100~1500 档为 6 级宝石卷，2000 元起统一换 7 级宝石兑换卷（绑）；1500 元起附赠 4 级礼盒数量随档位递增。每周兑换超 300 元可额外领取扶持物资，按天发放。</div>
       </div>
       <div class="card">
         <h3>称号加成</h3>
@@ -405,7 +405,7 @@
   </div>
 </div>
 
-<script src="assets/tl-guixu.js?v=v20261219000002"></script>
-<script src="assets/kefu.js?v=v20261219000002"></script>
+<script src="assets/tl-guixu.js?v=v20261219000003"></script>
+<script src="assets/kefu.js?v=v20261219000003"></script>
 </body>
 </html>
