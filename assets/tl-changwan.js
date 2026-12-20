@@ -1,7 +1,7 @@
 /* 快乐天龙页面主逻辑：分页/返回栈、复制、手册长图预览、折叠、Hero 轮播、版本秒更新
    事件绑定全部走 addEventListener / 事件委托，页面内不再有内联事件属性（配合 CSP 无 unsafe-inline） */
 (function () {
-var __ver = 'v20261219000001';
+var __ver = 'v20261221000001';
 function showPage(name, preserveScroll) {
   document.querySelectorAll('.page').forEach(function (p) { p.classList.remove('active'); });
   var el = document.getElementById('page-' + name);
@@ -242,10 +242,14 @@ document.addEventListener('DOMContentLoaded', function () {
   var slides = scroller.querySelectorAll('.hero-slide');
   var dots = hero.querySelectorAll('.hero-dots .hd');
   var N = slides.length;
-  var fc = slides[0].cloneNode(true);
-  fc.classList.remove('on');
-  scroller.appendChild(fc);
-  var TOTAL = N + 1;
+  if (N > 1) {
+    var fc = slides[0].cloneNode(true);
+    fc.classList.remove('on');
+    scroller.appendChild(fc);
+  } else {
+    dots.forEach(function (d) { d.style.display = 'none'; });
+  }
+  var TOTAL = N + (N > 1 ? 1 : 0);
   var idx = 0, timer = null, idleTimer = null, interacting = false;
   function cur() { var w = scroller.clientWidth || 1; return Math.round(scroller.scrollLeft / w); }
   var activeDot = -1;
@@ -292,7 +296,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function syncAuto() { if (document.hidden) { stopAuto(); } else { startAuto(); } }
   document.addEventListener('visibilitychange', syncAuto);
 
-  startAuto();
+  if (N > 1) startAuto();
 })();
 
 /* ===== 秒更新 ===== */
