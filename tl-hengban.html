@@ -17,6 +17,7 @@
 <meta property="og:title" content="腾讯手游17职业版 · 17职业横版攻略福利">
 <meta property="og:description" content="腾讯手游17职业版，17职业横版鏖战，福利礼包、升级路线与战力打造攻略一站查看。">
 <link rel="canonical" href="https://jiayouqian.github.io/tl17/tl-hengban.html">
+<link rel="preload" as="image" href="assets/tl-hb-full/hb_hero_1.webp?v=v20261220000003">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   :root {
@@ -63,17 +64,41 @@
   .pitch .p b { display:block; font-family:"Noto Serif SC",serif; font-size:15px; font-weight:900; color:var(--gold-hi); }
   .pitch .p span { font-size:10px; color:var(--ink-faint); letter-spacing:1px; display:block; margin-top:2px; }
 
+  /* ===== 分区小标题（首页实景/入口） ===== */
+  .block-head { display:flex; align-items:center; gap:10px; margin:18px 18px 12px; }
+  .block-head h2 { font-family:"Noto Serif SC",serif; font-size:14px; font-weight:700; color:var(--ink); letter-spacing:2px; }
+  .block-head h2::after { content:""; display:block; width:26px; height:1px; background:linear-gradient(90deg,var(--gold),transparent); margin-top:4px; }
+  .block-head .more { margin-left:auto; font-size:10px; color:var(--ink-faint); letter-spacing:1px; font-weight:300; }
+
   /* ===== 首页主入口卡片 ===== */
-  .entry-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:4px 18px 22px; }
-  .entry-card { background:linear-gradient(150deg,var(--surface2),var(--surface)); border:1px solid var(--line); border-radius:14px; padding:16px 12px; text-align:center; cursor:pointer; box-shadow:0 10px 24px rgba(0,0,0,.35); transition:transform .14s ease; }
-  .entry-card:active { transform:scale(.96); }
-  .entry-ico { font-size:24px; margin-bottom:6px; }
+  .entry-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 18px 22px; }
+  .entry-card { position:relative; overflow:hidden; background:linear-gradient(150deg,var(--surface2),var(--surface)); border:1px solid var(--line); border-radius:14px; padding:18px 12px 15px; text-align:center; cursor:pointer; box-shadow:0 10px 24px rgba(0,0,0,.35); transition:transform .14s ease,border-color .2s ease; }
+  .entry-card::before { content:""; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent 8%,var(--gold) 30%,var(--gold-hi) 55%,var(--gold-dk) 80%,transparent 95%); }
+  .entry-card:active { transform:scale(.96); border-color:rgba(201,164,92,.45); }
+  .entry-card:focus-visible { outline:2px solid var(--gold-hi); outline-offset:2px; }
+  .entry-ico { width:46px; height:46px; margin:0 auto 8px; display:flex; align-items:center; justify-content:center; font-size:23px; border-radius:50%; background:rgba(201,164,92,.12); border:1px solid rgba(201,164,92,.28); }
   .entry-name { font-family:"Noto Serif SC",serif; font-size:14px; font-weight:700; color:var(--gold-hi); letter-spacing:1px; }
-  .entry-sub { font-size:10.5px; color:var(--ink-faint); margin-top:3px; line-height:1.6; }
+  .entry-sub { font-size:10.5px; color:var(--ink-faint); margin-top:4px; line-height:1.6; }
 
   /* ===== 实景图墙 ===== */
-  .real-gallery { margin:4px 18px 22px; display:flex; flex-direction:column; gap:12px; }
-  .real-img img { width:100%; height:auto; display:block; border-radius:12px; border:1px solid var(--line); box-shadow:0 10px 24px rgba(0,0,0,.35); }
+  .real-gallery { margin:0 18px 22px; display:flex; flex-direction:column; gap:14px; }
+  .real-img { border-radius:12px; overflow:hidden; border:1px solid var(--line); box-shadow:0 10px 24px rgba(0,0,0,.35); background:var(--surface); }
+  .real-img img { width:100%; height:auto; display:block; }
+  .real-cap { display:flex; align-items:center; gap:7px; padding:9px 12px; font-size:11.5px; color:#cfc5a8; letter-spacing:.5px; }
+  .real-cap::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--gold); flex:none; }
+  .real-cap span { color:var(--ink-faint); font-size:10px; margin-left:auto; letter-spacing:1px; }
+
+  /* ===== 手册页胶囊导航 ===== */
+  .guide-nav { display:flex; gap:8px; padding:12px 18px 6px; }
+  .guide-nav button { flex:none; border:1px solid var(--line-strong); background:rgba(201,164,92,.06); color:var(--ink-dim); border-radius:999px; padding:8px 15px; font-size:12.5px; letter-spacing:1px; cursor:pointer; white-space:nowrap; transition:all .2s; }
+  .guide-nav button.on { background:linear-gradient(135deg,var(--gold),var(--gold-dk)); color:#14100a; border-color:var(--gold); font-weight:700; }
+  .guide-nav button:focus-visible { outline:2px solid var(--gold-hi); outline-offset:2px; }
+
+  /* ===== 礼包长图 ===== */
+  .lb-tip { margin:0 18px 14px; padding:10px 13px; background:rgba(201,164,92,.06); border-left:2px solid var(--gold-dk); border-radius:0 8px 8px 0; font-size:11px; color:var(--ink-dim); line-height:1.7; }
+  .gift-cap { display:flex; align-items:baseline; gap:8px; margin:16px 0 7px; }
+  .gift-cap b { font-family:"Noto Serif SC",serif; font-size:12.5px; color:var(--gold-hi); letter-spacing:1px; }
+  .gift-cap span { font-size:10px; color:var(--ink-faint); letter-spacing:1px; }
 
   /* ===== 手册页 ===== */
   .manual-head { padding:14px 18px 0; }
@@ -151,19 +176,27 @@
     </div>
 
     <!-- 实机截图墙 -->
+    <div class="block-head"><h2>实机实录</h2><span class="more">秦皇地宫五层 · 帮会混战</span></div>
     <div class="real-gallery">
-      <div class="real-img"><img src="assets/tl-hb-full/hb_real_1.webp?v=v20261220000003" width="1080" height="600" alt="秦皇地宫五层 帮会混战 粉紫技能特效 实机截图" loading="lazy" decoding="async"></div>
-      <div class="real-img"><img src="assets/tl-hb-full/hb_real_2.webp?v=v20261220000003" width="1080" height="597" alt="秦皇地宫五层 红紫技能特效 实机战斗场景" loading="lazy" decoding="async"></div>
+      <figure class="real-img">
+        <img src="assets/tl-hb-full/hb_real_1.webp?v=v20261220000003" width="1080" height="600" alt="秦皇地宫五层 帮会混战 粉紫技能特效 实机截图" loading="lazy" decoding="async">
+        <figcaption class="real-cap">帮会混战 · 地宫五层<span>实机画面</span></figcaption>
+      </figure>
+      <figure class="real-img">
+        <img src="assets/tl-hb-full/hb_real_2.webp?v=v20261220000003" width="1080" height="597" alt="秦皇地宫五层 红紫技能特效 实机战斗场景" loading="lazy" decoding="async">
+        <figcaption class="real-cap">技能交火 · 团战场景<span>实机画面</span></figcaption>
+      </figure>
     </div>
 
     <!-- 主入口卡片 -->
+    <div class="block-head"><h2>快速进入</h2><span class="more">礼包福利 · 成长攻略</span></div>
     <div class="entry-grid">
-      <div class="entry-card" data-go="manual-hb" data-section="gifts">
+      <div class="entry-card" role="button" tabindex="0" aria-label="进入礼包福利" data-go="manual-hb" data-section="gifts">
         <div class="entry-ico">🎁</div>
         <div class="entry-name">礼包福利</div>
         <div class="entry-sub">时装坐骑 · 充值档位 · 月卡终身卡</div>
       </div>
-      <div class="entry-card" data-go="manual-hb" data-section="strategy">
+      <div class="entry-card" role="button" tabindex="0" aria-label="进入游戏攻略" data-go="manual-hb" data-section="strategy">
         <div class="entry-ico">📖</div>
         <div class="entry-name">游戏攻略</div>
         <div class="entry-sub">注册 · 升级 · 宝石神器神兽打造</div>
@@ -178,15 +211,25 @@
       返回首页
     </a>
     <div class="manual-head"><h2 id="manual-title">礼包福利</h2></div>
+    <nav class="guide-nav">
+      <button type="button" data-section="gifts" class="on">礼包福利</button>
+      <button type="button" data-section="strategy">游戏攻略</button>
+    </nav>
 
     <!-- 礼包长图 -->
     <section class="sec" data-section="gifts">
-      <div class="sec-head"><h2>礼包档位长图</h2><span class="more">点击长图全屏放大</span></div>
+      <div class="lb-tip">💡 点击任意礼包长图可<b>全屏放大查看</b>，返回键或右上角 × 关闭；档位与限购规则以游戏内为准。</div>
+      <div class="gift-cap"><b>时装坐骑限时礼包</b><span>4 款 · 限购一次</span></div>
       <div class="man-img"><img width="1080" height="882" src="assets/tl-hb-full/hb_gift_1.webp?v=v20261220000003" alt="时装坐骑限时礼包 4款 限购一次" loading="lazy" data-lb decoding="async"></div>
+      <div class="gift-cap"><b>每日充值礼包</b><span>19 档</span></div>
       <div class="man-img"><img width="869" height="1280" src="assets/tl-hb-full/hb_gift_2.webp?v=v20261220000003" alt="每日充值礼包 19档" loading="lazy" data-lb decoding="async"></div>
+      <div class="gift-cap"><b>幻化称号礼包</b><span>9 款 · 限购一次</span></div>
       <div class="man-img"><img width="925" height="1279" src="assets/tl-hb-full/hb_gift_3.webp?v=v20261220000003" alt="幻化称号礼包 9款 限购一次" loading="lazy" data-lb decoding="async"></div>
+      <div class="gift-cap"><b>宝石终极礼包</b><span>9 款 · 不限购</span></div>
       <div class="man-img"><img width="1080" height="1110" src="assets/tl-hb-full/hb_gift_4.webp?v=v20261220000003" alt="宝石终极礼包 9款 不限购" loading="lazy" data-lb decoding="async"></div>
+      <div class="gift-cap"><b>累计充值礼包</b><span>21 档</span></div>
       <div class="man-img"><img width="667" height="1280" src="assets/tl-hb-full/hb_gift_5.webp?v=v20261220000003" alt="累计充值礼包 21档" loading="lazy" data-lb decoding="async"></div>
+      <div class="gift-cap"><b>月卡终身卡礼包</b><span>5 款</span></div>
       <div class="man-img"><img width="1080" height="1068" src="assets/tl-hb-full/hb_gift_6.webp?v=v20261220000003" alt="月卡终身卡礼包 5款" loading="lazy" data-lb decoding="async"></div>
     </section>
 
@@ -258,7 +301,7 @@
   </div>
 </div>
 
-<script defer src="assets/tl-hengban.js?v=v20261220000003"></script>
+<script defer src="assets/tl-hengban.js?v=v20261220000004"></script>
 <script defer src="assets/kefu.js?v=v20261220000001"></script>
 </body>
 </html>

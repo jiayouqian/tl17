@@ -119,8 +119,10 @@
   }
   function showSection(sec) {
     var sections = document.querySelectorAll('#page-manual-hb section[data-section]');
+    var navBtns = document.querySelectorAll('.guide-nav button[data-section]');
     var title = document.getElementById('manual-title');
     sections.forEach(function (s) { s.hidden = s.getAttribute('data-section') !== sec; });
+    navBtns.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-section') === sec); });
     if (title) title.textContent = TITLES[sec] || '';
   }
 
@@ -170,8 +172,26 @@
       if (lbImg) { lbOpen(lbImg.src); return; }
       if (t.id === 'imgLightbox') { lbClose(); return; }
 
+      var navBtn = t.closest('.guide-nav button[data-section]');
+      if (navBtn) { showSection(navBtn.getAttribute('data-section')); return; }
+
       var goEl = t.closest('[data-go]');
       if (goEl) {
+        e.preventDefault();
+        var page = goEl.getAttribute('data-go');
+        var sec = goEl.getAttribute('data-section');
+        if (page === 'manual-hb') { enterManual(sec); }
+        else { backHome(); }
+      }
+    });
+
+    /* 键盘可达：role=button 卡片响应回车 / 空格触发 */
+    document.addEventListener('keydown', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var goEl = t.closest('[data-go][role="button"]');
+      if (!goEl) return;
+      if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         var page = goEl.getAttribute('data-go');
         var sec = goEl.getAttribute('data-section');
