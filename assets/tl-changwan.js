@@ -287,6 +287,11 @@ document.addEventListener('DOMContentLoaded', function () {
     if (raf) return;
     raf = requestAnimationFrame(onScroll);
   }, { passive: true });
+
+  /* 后台标签页暂停轮播，回到前台续播，减少空转 */
+  function syncAuto() { if (document.hidden) { stopAuto(); } else { startAuto(); } }
+  document.addEventListener('visibilitychange', syncAuto);
+
   startAuto();
 })();
 

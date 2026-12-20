@@ -2,6 +2,7 @@
    + 指示点 + 点击进入 + 可选触摸滑动。
    非首帧图片在 HTML 中以 data-src 声明，由本脚本在需要时赋给 src，首屏不拉全部轮播图。 */
 (function () {
+  var syncers = [];
   function initCarousel(root) {
     var slides = Array.prototype.slice.call(root.querySelectorAll('.slide'));
     var dots = Array.prototype.slice.call(root.querySelectorAll('.dot'));
@@ -111,7 +112,11 @@
     root.addEventListener('mouseleave', start);
     /* 后台标签页暂停轮播，回到前台再续播，减少空转 */
     function syncAuto() { if (document.hidden) { clearInterval(timer); } else { start(); } }
-    document.addEventListener('visibilitychange', syncAuto);
+    syncers.push(syncAuto);
   }
   Array.prototype.forEach.call(document.querySelectorAll('.carousel'), initCarousel);
+  /* 单次全局监听：遍历所有轮播实例同步暂停/续播，避免每实例重复注册 visibilitychange */
+  document.addEventListener('visibilitychange', function () {
+    for (var n = 0; n < syncers.length; n++) syncers[n]();
+  });
 })();
