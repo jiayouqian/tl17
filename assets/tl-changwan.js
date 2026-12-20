@@ -127,11 +127,6 @@ function lbClose() {
   b.style.display = 'none';
   document.body.style.overflow = '';
 }
-function copyInvite(card) {
-  var code = card.querySelector('.pass-code b');
-  copyText(code ? code.textContent : 'PPAP', card.querySelector('.invite-hint'));
-}
-
 /* 内联事件属性的委托替代：data-nav 切页 / data-copy 复制 / data-lb 看长图 / data-lb-close 关预览 */
 document.addEventListener('click', function (e) {
   var nav = e.target.closest('[data-nav]');
