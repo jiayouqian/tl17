@@ -10,145 +10,98 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>天龙手游专区 · 归墟 / 归来17 / 国语 / 快乐天龙 / 魔幻</title>
-<meta name="description" content="天龙手游专区：归墟天龙、归来17、国语版、快乐天龙、魔幻版五个版本，攻略、门派职业指引、福利领取与下载注册入口。">
+<title>天龙手游专区 · 归墟 / 归来17 / 国语 / 快乐天龙 / 畅玩 / 魔幻 / 横版17</title>
+<meta name="description" content="天龙手游专区：归墟天龙、归来17、国语版、快乐天龙、畅玩版、魔幻版、横版17职业七个版本，攻略、门派职业指引、福利领取与下载注册入口。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="天龙传奇专区">
-<meta property="og:title" content="天龙手游专区 · 归墟 / 归来17 / 国语 / 快乐天龙 / 魔幻">
-<meta property="og:description" content="天龙手游专区：归墟天龙、归来17、国语版、快乐天龙、魔幻版五个版本攻略与下载注册入口。">
+<meta property="og:title" content="天龙手游专区 · 归墟 / 归来17 / 国语 / 快乐天龙 / 畅玩 / 魔幻 / 横版17">
+<meta property="og:description" content="天龙手游专区七个版本攻略与下载注册入口。">
 <link rel="canonical" href="https://jiayouqian.github.io/tl17/tianlong.html">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:radial-gradient(120% 80% at 50% 0%,#1a130b 0%,#0d0a06 58%,#080603 100%) fixed;color:#f2e7cf;font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
-.wrap{max-width:1600px;margin:0 auto;padding:0 10px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
-header{display:flex;align-items:center;justify-content:space-between;padding:8px 6px 8px;border-bottom:1px solid #33271a;margin-bottom:10px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 12px 24px;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 6px;border-bottom:1px solid #33271a;margin-bottom:12px}
 .logo{display:flex;align-items:center;gap:8px;font-family:"Noto Serif SC",serif;font-weight:900;font-size:18px;color:#c9a45c}
 .logo svg{width:22px;height:22px;flex:none}
 .logo small{display:block;font-size:9px;font-weight:400;color:#8a7a5e;letter-spacing:2px}
 .back{font-size:12px;color:#b6a584;text-decoration:none;border:1px solid #33271a;border-radius:999px;padding:2px 10px;flex:none}
 .back:hover{color:#c9a45c;border-color:#c9a45c}
-.dual{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;flex:1;min-height:0;align-content:space-evenly}
-@media(max-width:1200px){.dual{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:760px){.dual{grid-template-columns:1fr;gap:8px}}
-.zc{position:relative;background:#171209;border-radius:12px;overflow:hidden;min-width:0;min-height:0;display:flex;flex-direction:column}
-.zc-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px 0}
-.zc-hd b{font-family:"Noto Serif SC",serif;font-size:15px;color:#e8cf9a;font-weight:900;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.zc-hd em{font-style:normal;font-size:11px;color:#8a7a5e;white-space:nowrap}
-.enter{font-size:12px;color:#b6a584;text-decoration:none;border:1px solid #33271a;border-radius:999px;padding:2px 10px;flex:none;transition:.2s}
-.enter:hover{color:#c9a45c;border-color:#c9a45c}
-.carousel{position:relative;width:100%;margin-top:6px;overflow:hidden;aspect-ratio:3/2;flex:none;background:#171209}
-.slide{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;transition:opacity .7s ease;pointer-events:none;overflow:hidden;background:#171209}
-.slide.on{opacity:1;pointer-events:auto}
-.slide img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
-.dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px}
-.dot{width:6px;height:6px;border-radius:50%;border:none;background:rgba(255,255,255,.45);padding:0;margin:0 2px;cursor:pointer;transition:.25s;box-shadow:0 0 4px rgba(0,0,0,.6)}
-.dot.on{background:rgba(255,255,255,.9)}
-.foot{text-align:center;color:#8a7a5e;font-size:11px;margin:10px 0 6px;flex:none}
+.tl-list{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:700px){.tl-list{grid-template-columns:1fr 1fr;gap:12px}}
+.tl-card{display:flex;align-items:center;gap:12px;background:#171209;border:1px solid #2a2013;border-radius:14px;padding:10px 12px;min-height:64px;text-decoration:none;color:inherit;transition:border-color .2s,background .2s}
+.tl-card:hover{border-color:#c9a45c;background:#1d160d}
+.tl-thumb{width:52px;height:52px;flex:none;border-radius:10px;object-fit:cover;background:#0d0a06;border:1px solid #33271a}
+.tl-thumb.ph{display:flex;align-items:center;justify-content:center;font-family:"Noto Serif SC",serif;font-size:22px;font-weight:900;color:#5a4a2e}
+.tl-info{flex:1;min-width:0}
+.tl-info h3{font-family:"Noto Serif SC",serif;font-size:15px;font-weight:900;color:#e8cf9a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-info p{font-size:12px;color:#8a7a5e;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-badge{flex:none;font-size:10px;color:#c9a45c;border:1px solid #3a2e1c;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.tl-arrow{flex:none;color:#8a7a5e;font-size:16px;line-height:1}
+.foot{text-align:center;color:#8a7a5e;font-size:11px;margin-top:16px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="logo"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 5.2L19.5 9l-5.3 1.8L12 16l-2.2-5.2L4.5 9l5.3-1.8z" fill="#c9a45c"/></svg><div>天龙手游专区<small>归墟 · 归来17 · 国语 · 快乐天龙 · 魔幻</small></div></div>
+    <div class="logo"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 5.2L19.5 9l-5.3 1.8L12 16l-2.2-5.2L4.5 9l5.3-1.8z" fill="#c9a45c"/></svg><div>天龙手游专区<small>归墟 · 归来17 · 国语 · 快乐天龙 · 畅玩 · 魔幻 · 横版17</small></div></div>
     <a class="back" href="index.html">‹ 返回门户</a>
   </header>
 
-  <div class="dual">
-    <!-- ① 归墟天龙（08复古·三端互通） -->
-    <div class="zc">
-      <div class="zc-hd"><b>归墟天龙</b><em>08复古·三端互通</em><a class="enter" href="tl-guixu.html?ver=v20261219000001">进入归墟 ›</a></div>
-      <div class="carousel" data-swipe data-href="tl-guixu.html?ver=v20261219000001">
-        <div class="slide on"><img src="assets/guixu/banner_1.webp?v=v20261219000002" alt="归墟天龙 高爆江湖 1比1000元宝 红衣女将持剑 散人起步公平玩法" fetchpriority="high" decoding="async"></div>
-        <div class="slide"><img data-src="assets/guixu/banner_2.webp?v=v20261219000002" alt="归墟天龙 龙起云巅 水墨金龙长剑 1比1000元宝 开局即领" decoding="async"></div>
-        <div class="slide"><img data-src="assets/guixu/banner_3.webp?v=v20261219000002" alt="归墟天龙 门派争霸 蓝红对垒 散人组队 公平竞技" decoding="async"></div>
-        <div class="slide"><img data-src="assets/guixu/banner_4.webp?v=v20261219000002" alt="归墟天龙 福利狂欢 18.8W绑定元宝 首充礼包 成长基金 称号加成 副本奖励" decoding="async"></div>
-        <div class="slide"><img data-src="assets/guixu/banner_5.webp?v=v20261219000002" alt="归墟天龙 二区半城烟沙 开战 战场金龙宝剑 长久稳定 散人可玩" decoding="async"></div>
-        <div class="slide"><img data-src="assets/guixu/banner_6.webp?v=v20261219000002" alt="归墟天龙 古龙秘境 牌坊云海龙 上线领18.8W绑定元宝 进入江湖" decoding="async"></div>
-        <div class="dots"><button class="dot on" data-i="0" type="button" aria-label="第1张"></button><button class="dot" data-i="1" type="button" aria-label="第2张"></button><button class="dot" data-i="2" type="button" aria-label="第3张"></button><button class="dot" data-i="3" type="button" aria-label="第4张"></button><button class="dot" data-i="4" type="button" aria-label="第5张"></button><button class="dot" data-i="5" type="button" aria-label="第6张"></button></div>
-      </div>
-    </div>
-    <!-- ② 天龙归来17 -->
-    <div class="zc">
-      <div class="zc-hd"><b>天龙归来17</b><em>现役归来17</em><a class="enter" href="tl-guilai.html?ver=v20261219000001">进入归来17 ›</a></div>
-      <div class="carousel" data-swipe data-href="tl-guilai.html?ver=v20261219000001">
-        <div class="slide on"><img src="assets/home-carousel/tl_entry_1.webp?v=v20261219000001" alt="天龙归来17 进入游戏加载公告页" fetchpriority="high" decoding="async"></div>
-        <div class="slide"><img data-src="assets/home-carousel/tl_entry_2.webp?v=v20261219000001" alt="天龙归来17 账号登录界面" decoding="async"></div>
-        <div class="slide"><img data-src="assets/home-carousel/tl_entry_3.webp?v=v20261219000001" alt="天龙归来17 首充赠礼礼包界面" decoding="async"></div>
-        <div class="slide"><img data-src="assets/home-carousel/tl_entry_4.webp?v=v20261219000001" alt="天龙归来17 外观坐骑界面" decoding="async"></div>
-        <div class="slide"><img data-src="assets/home-carousel/tl_entry_5.webp?v=v20261219000001" alt="天龙归来17 世界BOSS活动界面" decoding="async"></div>
-        <div class="slide"><img data-src="assets/home-carousel/tl_entry_6.webp?v=v20261219000001" alt="天龙归来17 地宫世界首领活动界面" decoding="async"></div>
-        <div class="slide"><img data-src="assets/home-carousel/tl_entry_7.webp?v=v20261219000001" alt="天龙归来17 古墓世界首领活动界面" decoding="async"></div>
-        <div class="dots"><button class="dot on" data-i="0" type="button" aria-label="第1张"></button><button class="dot" data-i="1" type="button" aria-label="第2张"></button><button class="dot" data-i="2" type="button" aria-label="第3张"></button><button class="dot" data-i="3" type="button" aria-label="第4张"></button><button class="dot" data-i="4" type="button" aria-label="第5张"></button><button class="dot" data-i="5" type="button" aria-label="第6张"></button><button class="dot" data-i="6" type="button" aria-label="第7张"></button></div>
-      </div>
-    </div>
+  <div class="tl-list">
+    <!-- ① 归墟天龙（08复古·三端互通）——图标待补 -->
+    <a class="tl-card" href="tl-guixu.html?ver=v20261221000002">
+      <span class="tl-thumb ph">墟</span>
+      <span class="tl-info"><h3>归墟天龙</h3><p>08复古 · 三端互通</p></span>
+      <span class="tl-badge">08复古</span><span class="tl-arrow">›</span>
+    </a>
 
-    <!-- ③ 国语版 -->
-    <div class="zc">
-      <div class="zc-hd"><b>国语版</b><em>17职业国语版</em><a class="enter" href="tl-mohuan.html?ver=v20261219000001">进入国语版 ›</a></div>
-      <div class="carousel" data-swipe data-href="tl-mohuan.html?ver=v20261219000001">
-        <div class="slide on"><img src="assets/home-carousel/ml_guoyu1.webp?v=v20261219000001" alt="天龙国语版宣传图1" fetchpriority="high" decoding="async"></div>
-        <div class="slide"><img data-src="assets/home-carousel/ml_guoyu2.webp?v=v20261219000001" alt="天龙国语版宣传图2" decoding="async"></div>
-        <div class="slide"><img data-src="assets/home-carousel/ml_guoyu3.webp?v=v20261219000001" alt="天龙国语版宣传图3" decoding="async"></div>
-        <div class="slide"><img data-src="assets/home-carousel/ml_guoyu4.webp?v=v20261219000001" alt="天龙国语版宣传图4" decoding="async"></div>
-        <div class="slide"><img data-src="assets/home-carousel/ml_guoyu5.webp?v=v20261219000001" alt="天龙国语版宣传图5" decoding="async"></div>
-        <div class="dots"><button class="dot on" data-i="0" type="button" aria-label="第1张"></button><button class="dot" data-i="1" type="button" aria-label="第2张"></button><button class="dot" data-i="2" type="button" aria-label="第3张"></button><button class="dot" data-i="3" type="button" aria-label="第4张"></button><button class="dot" data-i="4" type="button" aria-label="第5张"></button></div>
-      </div>
-    </div>
+    <!-- ② 天龙归来17 -->
+    <a class="tl-card" href="tl-guilai.html?ver=v20261221000002">
+      <img class="tl-thumb" src="assets/tl-appicons/general.webp" alt="天龙归来17 图标" decoding="async">
+      <span class="tl-info"><h3>天龙归来17</h3><p>现役归来17</p></span>
+      <span class="tl-badge">归来17</span><span class="tl-arrow">›</span>
+    </a>
+
+    <!-- ③ 国语版 ——图标待补 -->
+    <a class="tl-card" href="tl-mohuan.html?ver=v20261221000002">
+      <span class="tl-thumb ph">语</span>
+      <span class="tl-info"><h3>国语版</h3><p>17职业国语版</p></span>
+      <span class="tl-badge">国语</span><span class="tl-arrow">›</span>
+    </a>
 
     <!-- ④ 快乐天龙 -->
-    <div class="zc">
-      <div class="zc-hd"><b>快乐天龙</b><em>国服17职业</em><a class="enter" href="tl-changwan.html?ver=v20261221000001">进入快乐天龙 ›</a></div>
-      <div class="carousel" data-swipe data-href="tl-changwan.html?ver=v20261221000001">
-        <div class="slide on"><img src="assets/tl-cw-full/hero_kltl1.webp?v=v20261220000002" alt="快乐天龙 八重豪礼 七日礼包 福利海报" fetchpriority="high" decoding="async"></div>
-        <div class="slide"><img data-src="assets/home-carousel/cw_gonglue_uni.webp?v=v20261219000001" alt="快乐天龙游戏攻略" decoding="async"></div>
-        <div class="slide"><img data-src="assets/home-carousel/cw_xinwanfa_uni.webp?v=v20261219000001" alt="快乐天龙更新全新玩法" decoding="async"></div>
-        <div class="slide"><img data-src="assets/home-carousel/cw_emei_uni.webp?v=v20261219000001" alt="快乐天龙峨眉门派" decoding="async"></div>
-        <div class="slide"><img data-src="assets/home-carousel/cw_shuangjie_uni.webp?v=v20261219000001" alt="快乐天龙双节同庆" decoding="async"></div>
-        <div class="dots"><button class="dot on" data-i="0" type="button" aria-label="第1张"></button><button class="dot" data-i="1" type="button" aria-label="第2张"></button><button class="dot" data-i="2" type="button" aria-label="第3张"></button><button class="dot" data-i="3" type="button" aria-label="第4张"></button><button class="dot" data-i="4" type="button" aria-label="第5张"></button></div>
-      </div>
-    </div>
+    <a class="tl-card" href="tl-changwan.html?ver=v20261221000002">
+      <img class="tl-thumb" src="assets/tl-appicons/general.webp" alt="快乐天龙 图标" decoding="async">
+      <span class="tl-info"><h3>快乐天龙</h3><p>国服17职业</p></span>
+      <span class="tl-badge">国服17</span><span class="tl-arrow">›</span>
+    </a>
 
-    <!-- ④b 畅玩版 -->
-    <div class="zc">
-      <div class="zc-hd"><b>畅玩版</b><em>17职业国际服</em><a class="enter" href="tl-cw.html?ver=v20261221000001">进入畅玩版 ›</a></div>
-      <div class="carousel" data-swipe data-href="tl-cw.html?ver=v20261221000001">
-        <div class="slide on"><img src="assets/tl-cw-old/hero_cz10.webp?v=v20261221000001" alt="畅玩版 BOSS盲盒 尊享卡篇" fetchpriority="high" decoding="async"></div>
-        <div class="slide"><img data-src="assets/tl-cw-old/hero_cz09.webp?v=v20261221000001" alt="畅玩版 BOSS盲盒 终身卡篇" decoding="async"></div>
-        <div class="slide"><img data-src="assets/tl-cw-old/hero_cz08.webp?v=v20261221000001" alt="畅玩版 BOSS盲盒 月卡篇" decoding="async"></div>
-        <div class="slide"><img data-src="assets/tl-cw-old/hero_cz07.webp?v=v20261221000001" alt="畅玩版 BOSS盲盒 周卡篇" decoding="async"></div>
-        <div class="slide"><img data-src="assets/tl-cw-old/hero_cz11.webp?v=v20261221000001" alt="畅玩版 BOSS盲盒 惊喜篇" decoding="async"></div>
-        <div class="dots"><button class="dot on" data-i="0" type="button" aria-label="第1张"></button><button class="dot" data-i="1" type="button" aria-label="第2张"></button><button class="dot" data-i="2" type="button" aria-label="第3张"></button><button class="dot" data-i="3" type="button" aria-label="第4张"></button><button class="dot" data-i="4" type="button" aria-label="第5张"></button></div>
-      </div>
-    </div>
+    <!-- ⑤ 畅玩版 -->
+    <a class="tl-card" href="tl-cw.html?ver=v20261221000002">
+      <img class="tl-thumb" src="assets/tl-appicons/general.webp" alt="畅玩版 图标" decoding="async">
+      <span class="tl-info"><h3>畅玩版</h3><p>17职业国际服</p></span>
+      <span class="tl-badge">国际服</span><span class="tl-arrow">›</span>
+    </a>
 
-    <!-- ⑤ 魔幻版 -->
-    <div class="zc">
-      <div class="zc-hd"><b>魔幻版</b><em>正版0.01折</em><a class="enter" href="tl-magic.html?ver=v20261219000001">进入魔幻版 ›</a></div>
-      <div class="carousel" data-swipe data-href="tl-magic.html?ver=v20261219000001">
-        <div class="slide on"><img src="assets/home-carousel/magic_01zhe_uni.webp?v=v20261219000001" alt="魔幻天龙0.01折钜惠" fetchpriority="high" decoding="async"></div>
-        <div class="slide"><img data-src="assets/home-carousel/magic_gongce_uni.webp?v=v20261219000001" alt="魔幻天龙公测江湖" decoding="async"></div>
-        <div class="slide"><img data-src="assets/home-carousel/magic_free_uni.webp?v=v20261219000001" alt="魔幻天龙免费福利馈赠" decoding="async"></div>
-        <div class="slide"><img data-src="assets/home-carousel/magic_qiri_uni.webp?v=v20261219000001" alt="魔幻天龙七日献礼" decoding="async"></div>
-        <div class="slide"><img data-src="assets/home-carousel/magic_zhongzi_uni.webp?v=v20261219000001" alt="魔幻天龙中资终身礼包" decoding="async"></div>
-        <div class="dots"><button class="dot on" data-i="0" type="button" aria-label="第1张"></button><button class="dot" data-i="1" type="button" aria-label="第2张"></button><button class="dot" data-i="2" type="button" aria-label="第3张"></button><button class="dot" data-i="3" type="button" aria-label="第4张"></button><button class="dot" data-i="4" type="button" aria-label="第5张"></button></div>
-      </div>
-    </div>
+    <!-- ⑥ 魔幻版 -->
+    <a class="tl-card" href="tl-magic.html?ver=v20261221000002">
+      <img class="tl-thumb" src="assets/tl-appicons/general.webp" alt="魔幻版 图标" decoding="async">
+      <span class="tl-info"><h3>魔幻版</h3><p>正版0.01折</p></span>
+      <span class="tl-badge">0.01折</span><span class="tl-arrow">›</span>
+    </a>
 
-    <!-- ⑥ 腾讯手游17职业版 -->
-    <div class="zc">
-      <div class="zc-hd"><b>腾讯手游17职业版</b><em>17职业横版</em><a class="enter" href="tl-hengban.html?ver=v20261219000001">进入横版17职业 ›</a></div>
-      <div class="carousel" data-swipe data-href="tl-hengban.html?ver=v20261219000001">
-        <div class="slide on"><img src="assets/tl-hb-full/hb_real_1.webp?v=v20261220000003" alt="腾讯手游17职业版 秦皇地宫五层 帮会混战 实机截图" fetchpriority="high" decoding="async"></div>
-        <div class="slide"><img data-src="assets/tl-hb-full/hb_real_2.webp?v=v20261220000003" alt="腾讯手游17职业版 地宫团战 技能交火 实机场景" decoding="async"></div>
-        <div class="dots"><button class="dot on" data-i="0" type="button" aria-label="第1张"></button><button class="dot" data-i="1" type="button" aria-label="第2张"></button></div>
-      </div>
-    </div>
+    <!-- ⑦ 腾讯手游17职业版（横版） -->
+    <a class="tl-card" href="tl-hengban.html?ver=v20261221000002">
+      <img class="tl-thumb" src="assets/tl-appicons/hengban.webp" alt="腾讯手游17职业版 图标" decoding="async">
+      <span class="tl-info"><h3>腾讯手游17职业版</h3><p>17职业横版</p></span>
+      <span class="tl-badge">横版17</span><span class="tl-arrow">›</span>
+    </a>
   </div>
 
-  <p class="foot">天龙手游专区 · 归墟天龙 + 归来17 + 国语版 + 快乐天龙 + 魔幻版 + 横版17职业</p>
+  <p class="foot">天龙手游专区 · 归墟天龙 + 归来17 + 国语版 + 快乐天龙 + 畅玩版 + 魔幻版 + 横版17职业</p>
 </div>
-<script defer src="assets/carousel.js?v=v20261219000001"></script>
-<script defer src="assets/rv-check.js?v=v20261219000001"></script>
+<script defer src="assets/rv-check.js?v=v20261221000002"></script>
 <script defer src="assets/kefu.js?v=v20261219000001"></script>
 
 </body>

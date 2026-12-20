@@ -2,7 +2,7 @@
    事件绑定全部走 addEventListener / 事件委托，无内联事件属性（配合 CSP script-src 'self'）。
    折叠分组使用原生 details/summary，本脚本不直接处理折叠开合。 */
 (function () {
-  var __ver = 'v20261219000001';
+  var __ver = 'v20261221000002';
   var TITLES = { gifts: '礼包福利', strategy: '游戏攻略' };
 
   /* ===== Hero 轮播 ===== */
