@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; form-action 'self'; base-uri 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="assets/frame-guard.js?v=v20261220000001"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230a0d10'/%3E%3Crect x='8' y='8' width='48' height='48' rx='6' fill='none' stroke='%23c9a45c' stroke-width='2'/%3E%3Ctext x='32' y='42' font-size='26' text-anchor='middle' fill='%23e8cf9a' font-family='serif' font-weight='900'%3E龙%3C/text%3E%3C/svg%3E">
+<title>腾讯手游17职业版 · 17职业横版攻略福利</title>
+<meta name="description" content="腾讯手游17职业版：17职业横版鏖战，注册福利、礼包档位、升级路线与宝石神器神兽等战力打造攻略一站式查看。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="天龙传奇专区">
+<meta property="og:title" content="腾讯手游17职业版 · 17职业横版攻略福利">
+<meta property="og:description" content="腾讯手游17职业版，17职业横版鏖战，福利礼包、升级路线与战力打造攻略一站查看。">
+<link rel="canonical" href="https://jiayouqian.github.io/tl17/tl-hengban.html">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  :root {
+    --gold:#c9a45c; --gold-hi:#e8cf9a; --gold-dk:#8a6a35;
+    --bg:#0a0d10; --bg2:#131722; --surface:#161a26; --surface2:#1c2130;
+    --ink:#e9e2d0; --ink-dim:#8f8b7c; --ink-faint:#5c5a52;
+    --line:rgba(201,164,92,.16); --line-strong:rgba(201,164,92,.4);
+    --cta-h:110px;
+  }
+  body { background:var(--bg); color:var(--ink); font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; line-height:1.7; min-height:100vh; overscroll-behavior-y:none; }
+  .wrap { max-width:480px; margin:0 auto; padding-bottom:150px; position:relative; }
+
+  /* ===== 双视图切换 ===== */
+  .page { display:none; }
+  .page.on { display:block; }
+
+  .topbar { position:absolute; top:0; left:12px; right:12px; z-index:100; background:linear-gradient(rgba(8,10,13,.55),rgba(8,10,13,.08) 58%,transparent); padding:18px 0 30px; text-align:center; border-radius:16px 16px 0 0; pointer-events:none; }
+  .topbar .brand { font-family:"Noto Serif SC",serif; font-size:13px; font-weight:900; color:var(--ink); letter-spacing:3px; text-shadow:0 1px 24px rgba(201,164,92,.22); }
+  .topbar .brand i { font-style:normal; background:linear-gradient(120deg,var(--gold-hi),var(--gold-dk)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .topbar .sub { display:block; margin-top:1px; font-size:7px; letter-spacing:2px; color:var(--ink-faint); font-weight:300; }
+
+  /* ===== Hero 竖版长图轮播 ===== */
+  .hero { position:relative; overflow:hidden; background:linear-gradient(160deg,#1a1a1a 0%,#0d0d0d 100%); touch-action:pan-y; padding:0 12px; box-sizing:border-box; }
+  .hero-slides { position:relative; margin:0; display:flex; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; touch-action:pan-x pan-y; }
+  .hero-slides::-webkit-scrollbar { display:none; }
+  .hero-slide { flex:0 0 100%; scroll-snap-align:start; position:relative; background:linear-gradient(160deg,#1a1a1a 0%,#0d0d0d 100%); display:flex; align-items:flex-end; justify-content:center; }
+  .hero-slide img { width:auto; max-width:100%; height:auto; max-height:calc(100dvh - var(--cta-h)); object-fit:contain; object-position:bottom; display:block; margin:0 auto; background:linear-gradient(160deg,#1a1a1a 0%,#0d0d0d 100%); border-radius:12px; border:1px solid rgba(201,164,92,.22); box-shadow:0 18px 40px rgba(0,0,0,.5); }
+  .hero::before {
+    content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+    background:
+      linear-gradient(180deg, rgba(10,13,16,.18), transparent 22%, transparent 62%, rgba(10,13,16,.66)),
+      radial-gradient(120% 80% at 50% 0%, rgba(201,164,92,.07), transparent 55%);
+  }
+  .hero-dots { position:absolute; bottom:10px; left:0; right:0; z-index:99; display:flex; justify-content:center; gap:8px; width:fit-content; margin:0 auto; pointer-events:auto; }
+  .hero-dots button { width:8px; height:8px; border-radius:50%; border:none; cursor:pointer; background:rgba(255,255,255,.30); padding:0; margin:0 2px; transition:all .3s; }
+  .hero-dots button.on { background:rgba(255,255,255,.88); }
+
+  .back-btn { display:flex; align-items:center; gap:7px; padding:16px 18px 10px; color:var(--ink-dim); font-size:12.5px; font-weight:400; text-decoration:none; background:none; border:none; letter-spacing:1px; }
+  .back-btn svg { width:15px; height:15px; stroke:var(--gold); }
+
+  .pitch { display:grid; grid-template-columns:1fr 1fr 1fr; margin:14px 18px 22px; background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden; box-shadow:0 14px 34px rgba(0,0,0,.42); }
+  .pitch .p { padding:12px 4px 10px; text-align:center; position:relative; }
+  .pitch .p + .p::before { content:""; position:absolute; left:0; top:20%; bottom:20%; width:1px; background:linear-gradient(180deg,transparent,var(--line-strong),transparent); }
+  .pitch .p b { display:block; font-family:"Noto Serif SC",serif; font-size:15px; font-weight:900; color:var(--gold-hi); }
+  .pitch .p span { font-size:10px; color:var(--ink-faint); letter-spacing:1px; display:block; margin-top:2px; }
+
+  /* ===== 首页主入口卡片 ===== */
+  .entry-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:4px 18px 22px; }
+  .entry-card { background:linear-gradient(150deg,var(--surface2),var(--surface)); border:1px solid var(--line); border-radius:14px; padding:16px 12px; text-align:center; cursor:pointer; box-shadow:0 10px 24px rgba(0,0,0,.35); transition:transform .14s ease; }
+  .entry-card:active { transform:scale(.96); }
+  .entry-ico { font-size:24px; margin-bottom:6px; }
+  .entry-name { font-family:"Noto Serif SC",serif; font-size:14px; font-weight:700; color:var(--gold-hi); letter-spacing:1px; }
+  .entry-sub { font-size:10.5px; color:var(--ink-faint); margin-top:3px; line-height:1.6; }
+
+  /* ===== 实景图墙 ===== */
+  .real-gallery { margin:4px 18px 22px; display:flex; flex-direction:column; gap:12px; }
+  .real-img img { width:100%; height:auto; display:block; border-radius:12px; border:1px solid var(--line); box-shadow:0 10px 24px rgba(0,0,0,.35); }
+
+  /* ===== 手册页 ===== */
+  .manual-head { padding:14px 18px 0; }
+  .manual-head h2 { font-family:"Noto Serif SC",serif; font-size:16px; font-weight:700; color:var(--ink); letter-spacing:2px; }
+
+  .sec { padding:0 18px; margin-bottom:26px; }
+  .sec-head { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+  .sec-head h2 { font-family:"Noto Serif SC",serif; font-size:15px; font-weight:700; color:var(--ink); letter-spacing:2px; }
+  .sec-head h2::after { content:""; display:block; width:26px; height:1px; background:linear-gradient(90deg,var(--gold),transparent); margin-top:4px; }
+  .sec-head .more { margin-left:auto; font-size:10px; color:var(--ink-faint); letter-spacing:1px; font-weight:300; }
+
+  /* ===== 玩法攻略折叠分组（原生 details） ===== */
+  .fold { margin-bottom:8px; }
+  .fold > summary { list-style:none; display:flex; align-items:center; gap:10px; width:100%; padding:12px 14px; background:linear-gradient(180deg,rgba(201,164,92,.10),rgba(201,164,92,.03)); border:1px solid rgba(201,164,92,.22); border-radius:10px; color:#e9d9ac; font-size:13.5px; font-weight:700; cursor:pointer; letter-spacing:1px; }
+  .fold > summary::-webkit-details-marker { display:none; }
+  .fold > summary::before { content:""; width:4px; height:15px; border-radius:2px; flex:none; background:linear-gradient(180deg,#f0d9a0,var(--gold-dk)); }
+  .fold > summary .ar { margin-left:auto; transition:transform .22s; color:var(--gold); font-size:14px; font-weight:300; }
+  .fold[open] > summary { border-color:rgba(201,164,92,.45); border-radius:10px 10px 0 0; }
+  .fold[open] > summary .ar { transform:rotate(90deg); }
+  .fold-body { padding:12px 16px 14px; background:rgba(18,22,28,.5); font-size:12.5px; line-height:1.95; color:#cfc5a8; border:1px solid var(--line); border-top:none; border-radius:0 0 10px 10px; margin-top:-1px; }
+  .fold-body ul { list-style:none; }
+  .fold-body ul li { padding:3px 0 3px 12px; position:relative; }
+  .fold-body ul li::before { content:"·"; position:absolute; left:0; color:var(--gold); font-weight:700; }
+  .fold-body b { color:var(--gold-hi); font-weight:600; }
+  .fold-body .sub { margin-top:9px; background:rgba(201,164,92,.05); border-left:2px solid var(--gold-dk); border-radius:0 8px 8px 0; padding:9px 12px; font-size:12px; color:var(--ink-dim); }
+
+  /* ===== 礼包长图 ===== */
+  .man-img { margin-bottom:14px; }
+  .man-img img { width:100%; height:auto; display:block; border-radius:10px; border:1px solid var(--line); cursor:zoom-in; }
+  .lb { position:fixed; inset:0; z-index:999; background:rgba(3,5,9,.96); display:none; flex-direction:column; align-items:center; overflow:auto; -webkit-overflow-scrolling:touch; }
+  .lb img { width:auto; max-width:100%; margin:44px auto 60px; display:block; border-radius:6px; }
+  .lb-close { position:fixed; top:calc(10px + env(safe-area-inset-top,0px)); right:14px; z-index:1000; width:40px; height:40px; border-radius:50%; background:rgba(0,0,0,.55); border:1px solid rgba(232,182,76,.45); color:var(--gold-hi); font-size:22px; line-height:1; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+
+  .note { margin:2px 18px 26px; padding:12px 14px; background:rgba(201,164,92,.05); border-left:2px solid var(--gold-dk); border-radius:0 8px 8px 0; font-size:11px; color:var(--ink-dim); line-height:1.8; }
+
+  /* ===== 底部常驻操作栏 ===== */
+  .cta-bar { position:fixed; bottom:0; left:0; right:0; z-index:100; max-width:480px; margin:0 auto; background:#0a0d10; border-top:1px solid var(--line); padding:9px 12px calc(6px + env(safe-area-inset-bottom,0px)); display:flex; flex-direction:column; }
+  .cta-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+  .cta-btn { display:block; text-align:center; text-decoration:none; border-radius:9px; padding:11px 4px; font-size:13.5px; font-weight:600; letter-spacing:2px; line-height:1.2; font-family:"PingFang SC",system-ui,sans-serif; touch-action:manipulation; transition:transform .14s ease; }
+  .cta-btn:active { transform:scale(.95); }
+  .cta-gold { background:linear-gradient(135deg,#c9a45c 0%,#b08d4e 50%,#8a6a35 100%); color:#14100a; box-shadow:0 4px 14px rgba(201,164,92,.18), inset 0 1px 0 rgba(255,255,255,.10); }
+  .cta-cinnabar { background:linear-gradient(135deg,#1e2d42 0%,#162030 55%,#0e1622 100%); color:#e8cf9a; box-shadow:0 6px 18px rgba(10,16,26,.4), inset 0 1px 0 rgba(255,255,255,.1), 0 0 0 1px rgba(201,164,92,.4); }
+  .cta-ghost { background:transparent; border:1px solid var(--line-strong); color:var(--gold-hi); }
+  @media (prefers-reduced-motion:reduce) { .hero-slide{transition:none;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ 首页 #page-hb ============ -->
+  <div class="page on" id="page-hb">
+    <div class="topbar">
+      <span class="brand"><i>腾讯手游17职业版</i></span>
+      <span class="sub">17 职业 · 横版鏖战 · 内测畅玩</span>
+    </div>
+
+    <!-- 入户竖版长图轮播 -->
+    <div class="hero" id="hero-hb">
+      <div class="hero-slides">
+        <div class="hero-slide"><img src="assets/tl-hb-full/hb_hero_1.webp?v=v20261220000003" width="437" height="1280" alt="腾讯手游17职业版 内测畅玩福利 免费领取 预充99送 等级元宝材料" fetchpriority="high" decoding="async"></div>
+        <div class="hero-slide"><img data-src="assets/tl-hb-full/hb_hero_2.webp?v=v20261220000003" width="526" height="1280" alt="腾讯手游17职业版 游戏特色 内测时间 宣发渠道 版本简介" decoding="async"></div>
+      </div>
+      <div class="hero-dots"><button class="hd on" data-i="0" type="button" aria-label="第1张"></button><button class="hd" data-i="1" type="button" aria-label="第2张"></button></div>
+    </div>
+
+    <a class="back-btn" href="tianlong.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+      返回天龙专区
+    </a>
+
+    <div class="pitch">
+      <div class="p"><b>17职业</b><span>横版鏖战</span></div>
+      <div class="p"><b>内测福利</b><span>免费领取</span></div>
+      <div class="p"><b>帮会混战</b><span>地宫争锋</span></div>
+    </div>
+
+    <!-- 实机截图墙 -->
+    <div class="real-gallery">
+      <div class="real-img"><img src="assets/tl-hb-full/hb_real_1.webp?v=v20261220000003" width="1080" height="600" alt="秦皇地宫五层 帮会混战 粉紫技能特效 实机截图" loading="lazy" decoding="async"></div>
+      <div class="real-img"><img src="assets/tl-hb-full/hb_real_2.webp?v=v20261220000003" width="1080" height="597" alt="秦皇地宫五层 红紫技能特效 实机战斗场景" loading="lazy" decoding="async"></div>
+    </div>
+
+    <!-- 主入口卡片 -->
+    <div class="entry-grid">
+      <div class="entry-card" data-go="manual-hb" data-section="gifts">
+        <div class="entry-ico">🎁</div>
+        <div class="entry-name">礼包福利</div>
+        <div class="entry-sub">时装坐骑 · 充值档位 · 月卡终身卡</div>
+      </div>
+      <div class="entry-card" data-go="manual-hb" data-section="strategy">
+        <div class="entry-ico">📖</div>
+        <div class="entry-name">游戏攻略</div>
+        <div class="entry-sub">注册 · 升级 · 宝石神器神兽打造</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 手册页 #page-manual-hb ============ -->
+  <div class="page" id="page-manual-hb">
+    <a class="back-btn" href="#" data-go="hb">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+      返回首页
+    </a>
+    <div class="manual-head"><h2 id="manual-title">礼包福利</h2></div>
+
+    <!-- 礼包长图 -->
+    <section class="sec" data-section="gifts">
+      <div class="sec-head"><h2>礼包档位长图</h2><span class="more">点击长图全屏放大</span></div>
+      <div class="man-img"><img width="1080" height="882" src="assets/tl-hb-full/hb_gift_1.webp?v=v20261220000003" alt="时装坐骑限时礼包 4款 限购一次" loading="lazy" data-lb decoding="async"></div>
+      <div class="man-img"><img width="869" height="1280" src="assets/tl-hb-full/hb_gift_2.webp?v=v20261220000003" alt="每日充值礼包 19档" loading="lazy" data-lb decoding="async"></div>
+      <div class="man-img"><img width="925" height="1279" src="assets/tl-hb-full/hb_gift_3.webp?v=v20261220000003" alt="幻化称号礼包 9款 限购一次" loading="lazy" data-lb decoding="async"></div>
+      <div class="man-img"><img width="1080" height="1110" src="assets/tl-hb-full/hb_gift_4.webp?v=v20261220000003" alt="宝石终极礼包 9款 不限购" loading="lazy" data-lb decoding="async"></div>
+      <div class="man-img"><img width="667" height="1280" src="assets/tl-hb-full/hb_gift_5.webp?v=v20261220000003" alt="累计充值礼包 21档" loading="lazy" data-lb decoding="async"></div>
+      <div class="man-img"><img width="1080" height="1068" src="assets/tl-hb-full/hb_gift_6.webp?v=v20261220000003" alt="月卡终身卡礼包 5款" loading="lazy" data-lb decoding="async"></div>
+    </section>
+
+    <!-- 玩法攻略 -->
+    <section class="sec" data-section="strategy" hidden>
+      <div class="sec-head"><h2>快速升级 · 战力打造</h2><span class="more">点击展开 · 分组查阅</span></div>
+
+      <details class="fold">
+        <summary>注册三步<span class="ar">›</span></summary>
+        <div class="fold-body">
+          <ul>
+            <li><b>第一步 · 注册账号</b>　填写自己的注册信息完成账号注册。</li>
+            <li><b>第二步 · 创建角色</b>　登录上线后创建自己的游戏角色。</li>
+            <li><b>第三步 · 领取福利</b>　前往网页领取新手福利。</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="fold">
+        <summary>升级路线<span class="ar">›</span></summary>
+        <div class="fold-body">
+          <ul>
+            <li><b>1 级起步</b>　做主线 + 支线任务；17 级打满全身 5 级宝石再去打试炼，打到不能打后把试炼箱子领一下。</li>
+            <li><b>20—84 级</b>　20 级后可直接吃经验丹升级，能吃到 84 级（一键吃会浪费几颗，追求极致可手动慢慢吃）。</li>
+            <li><b>84 级以后</b>　清主线、支线、桃花岛、海域任务，挂地宫、做武林悬赏慢慢升；想卡级建议卡 89 级，人多活动多，最低也要卡 89。</li>
+          </ul>
+          <div class="sub">注意：49 级以后每升 5 级需修炼点满才能继续升级；帮贡可去帮会宴请/吃席（推荐），或元宝商城购买。69、79、89 级需回帮会找「吴维」进行等级突破。</div>
+        </div>
+      </details>
+
+      <details class="fold">
+        <summary>战力打造 13 条<span class="ar">›</span></summary>
+        <div class="fold-body">
+          <ul>
+            <li><b>1. 宝石打造</b>　绑元商城买 3 级宝石升到满 5 级；升 6/7 级需提升符，神秘商店每周 15 张 + 每日活跃 1 张（每周 22 张），充值活动卡、每日充值累计奖励也可获得提升符。</li>
+            <li><b>2. 神器打造</b>　主线任务解锁，每个角色获一件系统赠送神器；82 级神铸满后开启注魂，8 件神器都可注满；五色石、新莽神符不用留，有就用。</li>
+            <li><b>3. 授印（狩印）</b>　吃完经验丹 75 级找帮派 NPC（征战捐献思洋）解锁；战勋令牌来自充值、捐献任务、帮会贡献及扶风郡商店；升星需进阶后开刻纹位，高级刻纹靠占卜开，不需要的熔炼后去刻纹商店购买；8 个升星位：体力—属性攻击—血—内功(外功)—闪避—灵气—身法—命中。</li>
+            <li><b>4. 暗器打造</b>　材料稀有、产出小，每周商店拉满；多余只能神值获取或拍卖收材料。缓印宝珠升星材料可绑元购买拉满；征战功勋每天把帮会三种捐献拉满慢慢积累，额外靠充值累计。</li>
+            <li><b>5. 神兽宝宝</b>　550 颗珠子即可完全体血脉觉醒，多珠可无限炼魂加战力；凤凰、龙、虎容易出（每日神兽掉落），麒麟、鲲鹏、玄武靠充值带神兽珠子的活动礼包直接觉醒；珍兽技能在元宝商城、交易商会购买，驱散/嗜血及部分神技充值累计有送。血脉凤凰主技能神佑，驱散或血迹；血脉龙（麒麟、鹏同理）分嗜血龙与咆哮龙两套技能。老虎、麒麟、玄武多用于附体。</li>
+            <li><b>6. 内丹打造</b>　单职业内丹：属性—减属性—抗性—针对抗性(或减抗)—血—闪避—会心—命中；四属性内丹：冰火玄毒—主减抗—附减抗—主抗—血，或打四减四抗。</li>
+            <li><b>7. 附体幻化</b>　两个附体阵内丹达到四级即可，幻形玉在元宝商店按需购买。</li>
+            <li><b>8. 披风</b>　69 级解锁，需凤灵引升级、引灵梭。</li>
+            <li><b>9. 武魂</b>　79 级解锁，少室山每天固定产出材料，周常商店清空，神值累计送材料，凝魂绑元拉满；普通幻化每月四个全买可叠加，特殊精铸开箱获取，龙泉剑神秘商店买一月期限装备；打造材料商会购买，元宝商城材料礼包较划算，保星符神秘商店/元宝商城/充值礼包购买。</li>
+            <li><b>10. 英雄谱</b>　银两商店买碎片箱子开（约 400 箱出 200 碎片，看运气），无崖子打英雄试炼获取。</li>
+            <li><b>11. 经脉</b>　推荐段誉—段延庆—丁春秋—天山童姥—乔峰—王语嫣—慕容复—无崖子（紫色木婉清备用，无崖子出来再换）；英雄谱 500 左右即 30 级，优先 30 级以上，往后酌情升级；材料为潜能果、回天珠、钥匙；潜能果橙色满前期约 4 组、全满 8 组；回天珠内功：属性—体力—灵气—身法，外功：属性—体力—力量—身法。抽经脉装备注意绑元消耗，绑元快没可在元宝商城打造用元宝兑换绑元，避免超量自动五倍扣元宝。</li>
+            <li><b>12. 涅槃</b>　生 85 级宝宝投喂给需要的神兽；本次 17 职业涅槃可花元宝加速孵化；7—9 星材料宝宝投喂给神兽获得出战或附体特性技能；内功出通灵与攻击属性系列，外功出减抗，体力一般血和抗性。</li>
+            <li><b>13. 龙纹</b>　主龙元：巨力、斩绝、舍生、神钦、电跃、振武、御反；辅助龙元以穿刺攻击、穿刺防御为主，不够再补体力；抽龙纹当天抽完不要隔夜。</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <div class="note">福利档位、爆率与规则以游戏内及官方公告为准；活动规则以带角色等级、时间与服务器信息的截图为准。</div>
+  </div>
+</div>
+
+<!-- ===== 手册长图全屏预览 ===== -->
+<div class="lb" id="imgLightbox">
+  <button class="lb-close" data-lb-close type="button" aria-label="关闭预览">×</button>
+  <img id="lbImg" src="" alt="礼包长图" decoding="async">
+</div>
+
+<!-- ===== 底部常驻操作栏 ===== -->
+<div class="cta-bar">
+  <div class="cta-grid">
+    <a class="cta-btn cta-gold" href="https://1818.nkwyc.com/pages/register/register?g=tlbb17&a=8485&t=1797764988390" target="_blank" rel="noopener noreferrer">注册账号</a>
+    <a class="cta-btn cta-cinnabar" href="https://w1.wsjy.xyz/m/leA7MS" target="_blank" rel="noopener noreferrer">立即下载</a>
+    <a class="cta-btn cta-ghost" href="https://1818.nkwyc.com/pages/payProduct/payProduct?g=tlbb17&a=8485&t=1797765170428" target="_blank" rel="noopener noreferrer">充值后台</a>
+  </div>
+</div>
+
+<script defer src="assets/tl-hengban.js?v=v20261220000003"></script>
+<script defer src="assets/kefu.js?v=v20261220000001"></script>
+</body>
+</html>
