@@ -356,8 +356,12 @@ document.addEventListener('click', function (e) {
   topBtn.addEventListener('click', function(){
     try { window.scrollTo({top:0, behavior:'smooth'}); } catch(e) { window.scrollTo(0,0); }
   });
+  var topBtnOn = false;
   window.addEventListener('scroll', function(){
-    topBtn.classList.toggle('on', viewList.classList.contains('on') && window.scrollY > 600);
+    var on = viewList.classList.contains('on') && window.scrollY > 600;
+    if (on === topBtnOn) return;
+    topBtnOn = on;
+    topBtn.classList.toggle('on', on);
   }, {passive:true});
 
   // 搜索框一键清除：输错关键词时不必手动全选删除

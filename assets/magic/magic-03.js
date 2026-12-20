@@ -17,7 +17,8 @@
   var fc=sl[0].cloneNode(true);fc.classList.remove('on');c.appendChild(fc);
   var TOTAL=N+1;
   function cur(){var w=c.clientWidth||1;return Math.round(c.scrollLeft/w);}
-  function syncDots(k){for(var j=0;j<dt.length;j++)dt[j].classList.toggle('on',j===k);}
+  var activeDot=-1;
+  function syncDots(k){if(k===activeDot)return;for(var j=0;j<dt.length;j++)dt[j].classList.toggle('on',j===k);activeDot=k;}
   /* 按需补载：把指定帧的 data-src 赋给 src（首帧外的 banner 不首屏并发） */
   function ensure(k){
     var s=sl[((k%N)+N)%N]; if(!s)return;
@@ -28,11 +29,17 @@
   ensure(0);
   /* 空闲预取下一帧，避免切帧等图 */
   setTimeout(function(){ ensure(1); },1200);
-  c.addEventListener('scroll',function(){
+  var raf=0;
+  function onScroll(){
+    raf=0;
     var w=c.clientWidth||1;
     var k=cur();
     if(c.scrollLeft>=N*w-2){i=0;syncDots(0);c.scrollLeft=0;return;}
     if(k!==i){i=k;syncDots(k);}
+  }
+  c.addEventListener('scroll',function(){
+    if(raf)return;
+    raf=requestAnimationFrame(onScroll);
   },{passive:true});
   /* 右滑回环：第一张往右滑跳转到最后一张 */
   var startX=0;
@@ -46,7 +53,10 @@
   function stopAuto(){ if(t){clearInterval(t);t=null;} }
   function homeActive(){ var h=document.getElementById('home'); return !!h && h.classList.contains('on'); }
   /* 后台标签页 / 离开首页时暂停轮播，避免空转占带宽耗电；回到前台且在首页再续播 */
-  function syncAuto(){ if(document.hidden||!homeActive()){ stopAuto(); } else { startAuto(); } }
+  function syncAuto(){
+    document.documentElement.classList.toggle('paused-anim', document.hidden);
+    if(document.hidden||!homeActive()){ stopAuto(); } else { startAuto(); }
+  }
   document.addEventListener('visibilitychange',syncAuto);
   var homeEl=document.getElementById('home');
   if(homeEl&&window.MutationObserver){ new MutationObserver(syncAuto).observe(homeEl,{attributes:true,attributeFilter:['class']}); }

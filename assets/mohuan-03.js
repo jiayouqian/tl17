@@ -17,14 +17,21 @@
   var fc=sl[0].cloneNode(true);fc.classList.remove('on');c.appendChild(fc);
   var TOTAL=N+1;
   function cur(){var w=c.clientWidth||1;return Math.round(c.scrollLeft/w);}
-  function syncDots(k){for(var j=0;j<dt.length;j++)dt[j].classList.toggle('on',j===k);}
+  var activeDot=-1;
+  function syncDots(k){if(k===activeDot)return;for(var j=0;j<dt.length;j++)dt[j].classList.toggle('on',j===k);activeDot=k;}
   function ensure(k){var s=sl[((k%N)+N)%N];if(!s)return;var im=s.querySelector('img[data-src]');if(im&&im.getAttribute('data-src')){im.src=im.getAttribute('data-src');im.removeAttribute('data-src');}}
   function goSlide(n){if(!sl.length)return;i=n%TOTAL;ensure(i);ensure(i+1);c.scrollLeft=i*c.clientWidth;syncDots(i>=N?0:i);}
-  c.addEventListener('scroll',function(){
+  var raf=0;
+  function onScroll(){
+    raf=0;
     var w=c.clientWidth||1;
     var k=cur();
     if(c.scrollLeft>=N*w-2){i=0;syncDots(0);c.scrollLeft=0;return;}
     if(k!==i){i=k;syncDots(k);}
+  }
+  c.addEventListener('scroll',function(){
+    if(raf)return;
+    raf=requestAnimationFrame(onScroll);
   },{passive:true});
   /* 右滑回环：第一张往右滑跳转到最后一张 */
   var startX=0;

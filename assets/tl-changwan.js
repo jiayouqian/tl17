@@ -253,7 +253,12 @@ document.addEventListener('DOMContentLoaded', function () {
   var TOTAL = N + 1;
   var idx = 0, timer = null, idleTimer = null, interacting = false;
   function cur() { var w = scroller.clientWidth || 1; return Math.round(scroller.scrollLeft / w); }
-  function syncDots(k) { for (var j = 0; j < dots.length; j++) dots[j].classList.toggle('on', j === k); }
+  var activeDot = -1;
+  function syncDots(k) {
+    if (k === activeDot) return;
+    for (var j = 0; j < dots.length; j++) dots[j].classList.toggle('on', j === k);
+    activeDot = k;
+  }
   function startAuto() { stopAuto(); timer = setInterval(function () { go(idx + 1); }, 2000); }
   function stopAuto() { clearInterval(timer); timer = null; }
   function go(n) {
@@ -268,7 +273,10 @@ document.addEventListener('DOMContentLoaded', function () {
   scroller.addEventListener('pointerup', function () { interacting = false; clearTimeout(idleTimer); idleTimer = setTimeout(startAuto, 1400); });
   scroller.addEventListener('pointercancel', function () { interacting = false; clearTimeout(idleTimer); idleTimer = setTimeout(startAuto, 1400); });
   scroller.addEventListener('wheel', function () { stopAuto(); clearTimeout(idleTimer); idleTimer = setTimeout(startAuto, 1400); }, { passive: true });
-  scroller.addEventListener('scroll', function () {
+  /* scroll 高频回调包进 rAF：避免每帧同步读 scrollLeft/clientWidth 触发强制回流 */
+  var raf = 0;
+  function onScroll() {
+    raf = 0;
     var w = scroller.clientWidth || 1;
     var i = cur();
     if (scroller.scrollLeft >= N * w - 2) {
@@ -279,6 +287,10 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     if (i !== idx) { idx = i; syncDots(i); }
     if (!interacting) { clearTimeout(idleTimer); idleTimer = setTimeout(startAuto, 1400); }
+  }
+  scroller.addEventListener('scroll', function () {
+    if (raf) return;
+    raf = requestAnimationFrame(onScroll);
   }, { passive: true });
   startAuto();
 })();
