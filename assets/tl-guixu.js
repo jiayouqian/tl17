@@ -38,7 +38,12 @@
   var idx = 0, timer = null, idleTimer = null, interacting = false;
 
   function cur() { var w = scroller.clientWidth || 1; return Math.round(scroller.scrollLeft / w); }
-  function syncDots(k) { for (var j = 0; j < dots.length; j++) dots[j].classList.toggle('on', j === k); }
+  var activeDot = -1;
+  function syncDots(k) {
+    if (k === activeDot) return;
+    for (var j = 0; j < dots.length; j++) dots[j].classList.toggle('on', j === k);
+    activeDot = k;
+  }
 
   function startAuto() { stopAuto(); timer = setInterval(function () { go(idx + 1); }, 2200); }
   function stopAuto() { clearInterval(timer); timer = null; }
@@ -61,7 +66,10 @@
   scroller.addEventListener('pointercancel', function () { interacting = false; clearTimeout(idleTimer); idleTimer = setTimeout(startAuto, 1400); });
   scroller.addEventListener('wheel', function () { stopAuto(); clearTimeout(idleTimer); idleTimer = setTimeout(startAuto, 1400); }, { passive: true });
 
-  scroller.addEventListener('scroll', function () {
+  /* scroll 高频回调包进 rAF：避免每帧同步读 scrollLeft/clientWidth 触发强制回流 */
+  var raf = 0;
+  function onScroll() {
+    raf = 0;
     var w = scroller.clientWidth || 1;
     var i = cur();
     if (scroller.scrollLeft >= N * w - 2) {
@@ -72,12 +80,16 @@
     }
     if (i !== idx) { idx = i; syncDots(i === N ? 0 : i); }
     if (!interacting) { clearTimeout(idleTimer); idleTimer = setTimeout(startAuto, 1400); }
+  }
+  scroller.addEventListener('scroll', function () {
+    if (raf) return;
+    raf = requestAnimationFrame(onScroll);
   }, { passive: true });
 
   startAuto();
 })();
 
-/* ===== 双视图导航：首页 / 手册页，分组切换（独立 IIFE，不依赖 hero 节点） ===== */
+/* ===== 双视图导航：首页 / 手册页，分组切换 + 历史栈逐级返回（独立 IIFE，不依赖 hero 节点） ===== */
 (function () {
   var TITLES = { welfare: '新人福利', sponsor: '赞助档位', strategy: '玩法攻略', intro: '本服特色' };
   var pages = document.querySelectorAll('.page');
@@ -87,18 +99,47 @@
 
   if (!pages.length) return;
 
+  var cur = 'home';  /* 当前页层级：home / manual，返回键逐级回退的唯一依据 */
+
   function showSection(sec) {
     sections.forEach(function (s) { s.hidden = s.getAttribute('data-section') !== sec; });
     navBtns.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-section') === sec); });
     if (title) title.textContent = TITLES[sec] || '';
   }
 
-  function go(page) {
+  function showPage(page) {
     pages.forEach(function (p) { p.classList.remove('on'); });
     var el = document.getElementById(page);
     if (el) el.classList.add('on');
     window.scrollTo(0, 0);
   }
+
+  /* 进入手册：压来源页占位，保证系统返回键能逐级回首页 */
+  function enterManual(sec) {
+    cur = 'manual';
+    showPage('manual');
+    try { history.pushState({ gx: 1 }, ''); } catch (e) {}
+    if (sec) setTimeout(function () { showSection(sec); }, 60);
+  }
+
+  /* 页面内"返回首页"：明确意图，清栈对齐，不吞历史 */
+  function backHome() {
+    cur = 'home';
+    showPage('home');
+    try { history.replaceState({ gx: 1 }, ''); } catch (e) {}
+  }
+
+  /* 初始化盖章一条占位，保证返回键始终有记录可弹 */
+  try { history.replaceState({ gx: 1 }, ''); } catch (e) {}
+
+  /* 系统返回键：手册逐级回首页；首页态不拦截，交浏览器退出/回门户；客服面板占位只关面板，不退两层 */
+  window.addEventListener('popstate', function (e) {
+    if (e.state && e.state.fk) return;
+    if (cur === 'manual') {
+      cur = 'home';
+      showPage('home');
+    }
+  });
 
   document.addEventListener('click', function (e) {
     var t = e.target;
@@ -109,8 +150,8 @@
       e.preventDefault();
       var page = goEl.getAttribute('data-go');
       var sec = goEl.getAttribute('data-section');
-      go(page);
-      if (sec) setTimeout(function () { showSection(sec); }, 60);
+      if (page === 'manual') { enterManual(sec); }
+      else { backHome(); }
       return;
     }
 

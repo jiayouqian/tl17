@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://web-guixu.ojbkl.com; form-action 'self'; base-uri 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script src="assets/frame-guard.js?v=v20261219000003"></script>
+<script src="assets/frame-guard.js?v=v20261220000001"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -43,7 +43,7 @@
   .hero-slides { position:relative; margin:0; display:flex; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; touch-action:pan-x pan-y; }
   .hero-slides::-webkit-scrollbar { display:none; }
   .hero-slide { flex:0 0 100%; scroll-snap-align:start; position:relative; background:linear-gradient(160deg,#1a1a1a 0%,#0d0d0d 100%); display:flex; align-items:flex-end; justify-content:center; }
-  .hero-slide img { width:auto; max-width:100%; height:auto; max-height:calc(100dvh - var(--cta-h)); object-fit:contain; object-position:bottom; display:block; margin:0 auto; background:linear-gradient(160deg,#1a1a1a 0%,#0d0d0d 100%); }
+  .hero-slide img { width:auto; max-width:100%; height:auto; max-height:calc(100dvh - var(--cta-h)); object-fit:contain; object-position:bottom; display:block; margin:0 auto; background:linear-gradient(160deg,#1a1a1a 0%,#0d0d0d 100%); border-radius:12px; border:1px solid rgba(201,164,92,.22); box-shadow:0 18px 40px rgba(0,0,0,.5); }
   .hero::before {
     content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
     background:
@@ -107,6 +107,8 @@
 
   .note { margin:2px 18px 26px; padding:12px 14px; background:rgba(201,164,92,.05); border-left:2px solid var(--gold-dk); border-radius:0 8px 8px 0; font-size:11px; color:var(--ink-dim); line-height:1.8; }
   .card .note { margin:10px 0 0; }
+  .guide-link { display:flex; align-items:center; justify-content:center; margin:0 18px 14px; padding:12px 14px; border:1px solid var(--line-strong); border-radius:12px; color:var(--gold-hi); text-decoration:none; font-size:13px; letter-spacing:1px; background:rgba(201,164,92,.06); touch-action:manipulation; }
+  .guide-link:active { background:rgba(201,164,92,.14); }
 
   /* ===== 玩法攻略折叠分组（原生 details） ===== */
   .fold { margin-bottom:8px; }
@@ -146,14 +148,14 @@
     <!-- 入户竖版长图轮播 -->
     <div class="hero" id="hero-guixu">
       <div class="hero-slides">
-        <div class="hero-slide"><img class="hero-img" src="assets/guixu/gx_01.webp?v=v20261219000003" width="960" height="1707" alt="归墟天龙 全网独家三端可查 上线送18.8万绑定元宝 3000饺子 08复古版本特色" fetchpriority="high" decoding="async"></div>
-        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_02.webp?v=v20261219000003" width="960" height="1707" alt="独家三端08复古服 1:1000元宝纯散人 无赞助无抽奖不带暗坑 独家6V6争霸赛" decoding="async"></div>
-        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_03.webp?v=v20261219000003" width="960" height="1707" alt="起步18.8万绑定元宝 3000饺子 副本必掉绑定元宝 扫荡打金轻松开荒" decoding="async"></div>
-        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_04.webp?v=v20261219000003" width="960" height="1707" alt="1:1000元宝 一掷千金豪情礼 成长基金 首充礼包 称号加成" decoding="async"></div>
-        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_05.webp?v=v20261219000003" width="960" height="1707" alt="归墟天龙二区公测奖励 冲级争霸102级榜 1000/600/300点数" decoding="async"></div>
-        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_06.webp?v=v20261219000003" width="960" height="1707" alt="首充礼包档位奖励 42级神器 洗练符 天灵丹 称号加成介绍" decoding="async"></div>
-        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_07.webp?v=v20261219000003" width="960" height="1707" alt="三端定制版本 二区半城烟沙 内测12月16日 公测12月18日 千人同区" decoding="async"></div>
-        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_08.webp?v=v20261219000003" width="960" height="1707" alt="半城烟沙九大门派上班族养老服 内测12.16 公测12.18 上线送18.8W绑元3000饺子" decoding="async"></div>
+        <div class="hero-slide"><img class="hero-img" src="assets/guixu/gx_01.webp?v=v20261220000001" width="960" height="1707" alt="归墟天龙 全网独家三端可查 上线送18.8万绑定元宝 3000饺子 08复古版本特色" fetchpriority="high" decoding="async"></div>
+        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_02.webp?v=v20261220000001" width="960" height="1707" alt="独家三端08复古服 1:1000元宝纯散人 无赞助无抽奖不带暗坑 独家6V6争霸赛" decoding="async"></div>
+        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_03.webp?v=v20261220000001" width="960" height="1707" alt="起步18.8万绑定元宝 3000饺子 副本必掉绑定元宝 扫荡打金轻松开荒" decoding="async"></div>
+        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_04.webp?v=v20261220000001" width="960" height="1707" alt="1:1000元宝 一掷千金豪情礼 成长基金 首充礼包 称号加成" decoding="async"></div>
+        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_05.webp?v=v20261220000001" width="960" height="1707" alt="归墟天龙二区公测奖励 冲级争霸102级榜 1000/600/300点数" decoding="async"></div>
+        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_06.webp?v=v20261220000001" width="960" height="1707" alt="首充礼包档位奖励 42级神器 洗练符 天灵丹 称号加成介绍" decoding="async"></div>
+        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_07.webp?v=v20261220000001" width="960" height="1707" alt="三端定制版本 二区半城烟沙 内测12月16日 公测12月18日 千人同区" decoding="async"></div>
+        <div class="hero-slide"><img class="hero-img" data-src="assets/guixu/gx_08.webp?v=v20261220000001" width="960" height="1707" alt="半城烟沙九大门派上班族养老服 内测12.16 公测12.18 上线送18.8W绑元3000饺子" decoding="async"></div>
       </div>
       <div class="hero-dots"><button class="hd on" data-i="0" type="button" aria-label="第1张"></button><button class="hd" data-i="1" type="button" aria-label="第2张"></button><button class="hd" data-i="2" type="button" aria-label="第3张"></button><button class="hd" data-i="3" type="button" aria-label="第4张"></button><button class="hd" data-i="4" type="button" aria-label="第5张"></button><button class="hd" data-i="5" type="button" aria-label="第6张"></button><button class="hd" data-i="6" type="button" aria-label="第7张"></button><button class="hd" data-i="7" type="button" aria-label="第8张"></button></div>
     </div>
@@ -277,7 +279,7 @@
           <tr><td class="tier">1000</td><td>天马坐骑、6级卷（绑）、重楼之泪×20</td><td>4级礼盒×20</td></tr>
           <tr><td class="tier">1500</td><td>属性称号（1）、6级卷（绑）、重楼之泪×30</td><td>4级礼盒×20</td></tr>
           <tr><td class="tier">2000</td><td>重楼甲、7级卷（绑）、重楼之泪×50</td><td>4级礼盒×20</td></tr>
-          <tr><td class="tier">5000</td><td>属性称号（2）、7级卷（绑）、重楼之泪×50</td><td>4级礼盒×20</td></tr>
+          <tr><td class="tier">5000</td><td>属性称号（2）、7级卷（绑）、重楼之泪×50</td><td>4级礼盒×30</td></tr>
           <tr><td class="tier">10000</td><td>属性称号（3）、7级卷（绑）、重楼之泪×60</td><td>4级礼盒×50</td></tr>
           <tr><td class="tier">15000</td><td>属性称号（4）、7级卷（绑）、重楼之泪×100</td><td>4级礼盒×80</td></tr>
           <tr><td class="tier">20000</td><td>属性称号（5）、7级卷（绑）、重楼之泪×150、重楼链子</td><td>—</td></tr>
@@ -328,7 +330,7 @@
         <summary>装备 · 武魂 · 神器<span class="ar">›</span></summary>
         <div class="fold-body">
           <ul>
-            <li><b>手工装备</b>　到苏州铁匠铺 <b>270.152</b> 找「朱锋」，先学精工、精制、精炼，再找风水宝地开打；商城买打造图、秘银 + 棉布。第一批手工建议先用低级材料试手。</li>
+            <li><b>手工装备</b>　到苏州铁匠铺 <b>270.152</b> 找「朱锋」，先学精工、精制、精炼，再找风水宝地开打；打造图、秘银、棉布、精铁可在商城「热卖商品」直接购买。第一批手工建议先用低级材料试手。</li>
             <li><b>武魂</b>　最高合成等级 7，共需 64 个武魂；6 级 32 个、5 级 16 个，逐级翻倍。合成等级只影响可学扩展技能数量，不影响属性值。破天箭开扩展属性，成长率 900 大完美下限。</li>
             <li><b>102 神器</b>　到缥缈峰找「于婆」购买 102 神器图样，再回苏州铁匠铺学习铸造技能即可开始打造。</li>
           </ul>
@@ -348,7 +350,7 @@
             <div class="gi"><b>幻蝶</b><span>玄属性攻击 + 命中</span></div>
             <div class="gi"><b>金乌</b><span>火属性攻击 + 命中</span></div>
           </div>
-          <div class="sub">四神兽走「属性攻击 + 减抗」，四灵兽走「属性攻击 + 命中」。合成消耗：神兽魂 40 个魂玉、荒兽魂 30 个魂玉。远古神兽魂「穷奇」一阶段暂不开放。育魂魂境 6 级解锁全部扩展属性条，用「高级淬魂髓」洗词条：200 次锁 1 条、500 次锁 2 条、1000 次锁 3 条、2000 次锁 4 条、5000 次锁 5 条、10000 次锁 6 条。</div>
+          <div class="sub">四神兽走「属性攻击 + 减抗」，四灵兽走「属性攻击 + 命中」。合成消耗：神兽魂 40 个魂玉、荒兽魂 30 个魂玉。远古神兽魂「穷奇」一阶段暂不开放，二阶段开放。育魂魂境 6 级解锁全部扩展属性条，用「高级淬魂髓」洗词条：200 次锁 1 条、500 次锁 2 条、1000 次锁 3 条、2000 次锁 4 条、5000 次锁 5 条、10000 次锁 6 条。</div>
         </div>
       </details>
 
@@ -392,6 +394,7 @@
       </details>
     </section>
 
+    <a class="guide-link" href="https://4mjwaa6nnxvc3.doubao.link/app/app_17jmf91z0hc" target="_blank" rel="noopener noreferrer">查看完整图文攻略 ›</a>
     <div class="note">福利、爆率与档位以群公告及 GM 最终说明为准；活动规则以带时间截图为准（需含角色等级、时间与服务器信息）。</div>
   </div>
 </div>
@@ -405,7 +408,7 @@
   </div>
 </div>
 
-<script defer src="assets/tl-guixu.js?v=v20261219000003"></script>
-<script defer src="assets/kefu.js?v=v20261219000003"></script>
+<script defer src="assets/tl-guixu.js?v=v20261220000001"></script>
+<script defer src="assets/kefu.js?v=v20261220000001"></script>
 </body>
 </html>
