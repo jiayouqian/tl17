@@ -165,4 +165,19 @@
       showSection(navEl.getAttribute('data-section'));
     }
   });
+
+  /* 键盘可达：role=button 卡片响应回车 / 空格触发 */
+  document.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var goEl = t.closest('[data-go][role="button"]');
+    if (!goEl) return;
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      var page = goEl.getAttribute('data-go');
+      var sec = goEl.getAttribute('data-section');
+      if (page === 'manual') { enterManual(sec); }
+      else { backHome(); }
+    }
+  });
 })();

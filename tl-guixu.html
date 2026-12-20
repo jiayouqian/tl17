@@ -65,9 +65,11 @@
 
   /* ===== 首页主入口卡片 ===== */
   .entry-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:4px 18px 22px; }
-  .entry-card { background:linear-gradient(150deg,var(--surface2),var(--surface)); border:1px solid var(--line); border-radius:14px; padding:16px 12px; text-align:center; cursor:pointer; box-shadow:0 10px 24px rgba(0,0,0,.35); transition:transform .14s ease; }
-  .entry-card:active { transform:scale(.96); }
-  .entry-ico { font-size:24px; margin-bottom:6px; }
+  .entry-card { position:relative; background:linear-gradient(150deg,var(--surface2),var(--surface)); border:1px solid var(--line); border-radius:14px; padding:16px 12px; text-align:center; cursor:pointer; box-shadow:0 10px 24px rgba(0,0,0,.35); transition:transform .14s ease,border-color .2s ease; }
+  .entry-card::before { content:""; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent 8%,var(--gold) 30%,var(--gold-hi) 55%,var(--gold-dk) 80%,transparent 95%); }
+  .entry-card:active { transform:scale(.96); border-color:rgba(201,164,92,.45); }
+  .entry-card:focus-visible { outline:2px solid var(--gold-hi); outline-offset:2px; }
+  .entry-ico { width:46px; height:46px; margin:0 auto 6px; display:flex; align-items:center; justify-content:center; font-size:23px; border-radius:50%; background:rgba(201,164,92,.12); border:1px solid rgba(201,164,92,.28); }
   .entry-name { font-family:"Noto Serif SC",serif; font-size:14px; font-weight:700; color:var(--gold-hi); letter-spacing:1px; }
   .entry-sub { font-size:10.5px; color:var(--ink-faint); margin-top:3px; line-height:1.6; }
 
@@ -173,22 +175,22 @@
 
     <!-- 主入口卡片 -->
     <div class="entry-grid">
-      <div class="entry-card" data-go="manual" data-section="welfare">
+      <div class="entry-card" role="button" tabindex="0" aria-label="进入新人福利" data-go="manual" data-section="welfare">
         <div class="entry-ico">🎁</div>
         <div class="entry-name">新人福利</div>
         <div class="entry-sub">等级领取 · 每日物资</div>
       </div>
-      <div class="entry-card" data-go="manual" data-section="sponsor">
+      <div class="entry-card" role="button" tabindex="0" aria-label="进入赞助档位" data-go="manual" data-section="sponsor">
         <div class="entry-ico">💰</div>
         <div class="entry-name">赞助档位</div>
         <div class="entry-sub">1 元 = 1000 元宝</div>
       </div>
-      <div class="entry-card" data-go="manual" data-section="strategy">
+      <div class="entry-card" role="button" tabindex="0" aria-label="进入玩法攻略" data-go="manual" data-section="strategy">
         <div class="entry-ico">📖</div>
         <div class="entry-name">玩法攻略</div>
         <div class="entry-sub">升级 · 装备 · 兽魂 · 副本 · 野外 · BOSS</div>
       </div>
-      <div class="entry-card" data-go="manual" data-section="intro">
+      <div class="entry-card" role="button" tabindex="0" aria-label="进入本服特色" data-go="manual" data-section="intro">
         <div class="entry-ico">🏮</div>
         <div class="entry-name">本服特色</div>
         <div class="entry-sub">版本定位 · 公平红线</div>
@@ -408,7 +410,7 @@
   </div>
 </div>
 
-<script defer src="assets/tl-guixu.js?v=v20261220000001"></script>
+<script defer src="assets/tl-guixu.js?v=v20261220000005"></script>
 <script defer src="assets/kefu.js?v=v20261220000001"></script>
 </body>
 </html>
