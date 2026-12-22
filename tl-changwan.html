@@ -153,6 +153,17 @@
   }
   .pitch .p span { font-size: 10px; color: var(--ink-faint); letter-spacing: 1px; display: block; margin-top: 2px; }
 
+  /* ===== 开服时间公告条 ===== */
+  .open-time {
+    margin: 12px 18px 0; padding: 10px 12px;
+    background: linear-gradient(145deg, var(--surface2), var(--surface));
+    border: 1px solid var(--line-strong); border-radius: 12px;
+    text-align: center; position: relative; z-index: 6;
+    box-shadow: 0 8px 20px rgba(0,0,0,.35);
+  }
+  .open-time .ot-t { font-size: 13px; font-weight: 700; color: var(--gold-hi); letter-spacing: 1px; }
+  .open-time .ot-s { font-size: 10.5px; color: var(--ink-dim); margin-top: 2px; letter-spacing: 1px; }
+
   /* ===== 通行令主卡 ===== */
   .pass {
     position: relative; overflow: hidden; cursor: pointer;
@@ -486,6 +497,11 @@
         <div class="hero-slide on"><img class="hero-img" src="assets/tl-cw-full/hero_kltl1.webp?v=v20261221000001" width="720" height="958" alt="最屌快乐天龙 八重豪礼 七日礼包 福利海报" fetchpriority="high" decoding="async"></div>
       </div>
       <div class="hero-dots"><button class="hd on" data-i="0" type="button" aria-label="第1张"></button></div>
+    </div>
+
+    <div class="open-time">
+      <div class="ot-t">🕐 新区开服 · 每周四、周日 14:00</div>
+      <div class="ot-s">固定时段开新服 · 具体以游戏内公告为准</div>
     </div>
 
     <div class="pitch">
