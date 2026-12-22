@@ -4,7 +4,7 @@
 (function () {
   var KEY = 'rv_reloaded_v';
   /* 页面当前版本（与 version.json 保持一致；外部脚本常量，避免内联脚本被 CSP 拦截） */
-  var PAGE = 'v20261222000004';
+  var PAGE = 'v20261223000005';
 
   fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.json(); })
