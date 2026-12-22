@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; form-action 'self'; base-uri 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="assets/frame-guard.js?v=v20261220000001"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230a0d10'/%3E%3Crect x='8' y='8' width='48' height='48' rx='6' fill='none' stroke='%23c9a45c' stroke-width='2'/%3E%3Ctext x='32' y='42' font-size='26' text-anchor='middle' fill='%23e8cf9a' font-family='serif' font-weight='900'%3E龙%3C/text%3E%3C/svg%3E">
+<title>永恒大陆 · 永恒经典 内测十大门派攻略福利</title>
+<meta name="description" content="永恒大陆（天龙归来·永恒经典）内测武侠服：十大门派随心选，挂机爆装涨战力，海量豪礼开局送，帮派集结争霸；钻石档位、礼包特权卡、累充回馈与玩法攻略一站查看。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="天龙传奇专区">
+<meta property="og:title" content="永恒大陆 · 永恒经典 内测十大门派攻略福利">
+<meta property="og:description" content="永恒大陆内测武侠服，十大门派、挂机爆装、帮派争霸，福利礼包与累充档位一站查看。">
+<link rel="canonical" href="https://jiayouqian.github.io/tl17/tl-yongheng.html">
+<link rel="preload" as="image" href="assets/tl-yh-full/yh_hero_1.webp?v=v20261222000004">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  :root {
+    --gold:#c9a45c; --gold-hi:#e8cf9a; --gold-dk:#8a6a35;
+    --bg:#0a0d10; --bg2:#131722; --surface:#161a26; --surface2:#1c2130;
+    --ink:#e9e2d0; --ink-dim:#8f8b7c; --ink-faint:#5c5a52;
+    --line:rgba(201,164,92,.16); --line-strong:rgba(201,164,92,.4);
+    --cta-h:110px;
+  }
+  body { background:var(--bg); color:var(--ink); font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; line-height:1.7; min-height:100vh; overscroll-behavior-y:none; }
+  .wrap { max-width:480px; margin:0 auto; padding-bottom:150px; position:relative; }
+
+  .page { display:none; }
+  .page.on { display:block; }
+
+  .topbar { position:absolute; top:0; left:12px; right:12px; z-index:100; background:linear-gradient(rgba(8,10,13,.55),rgba(8,10,13,.08) 58%,transparent); padding:18px 0 30px; text-align:center; border-radius:16px 16px 0 0; pointer-events:none; }
+  .topbar .brand { font-family:"Noto Serif SC",serif; font-size:13px; font-weight:900; color:var(--ink); letter-spacing:3px; text-shadow:0 1px 24px rgba(201,164,92,.22); }
+  .topbar .brand i { font-style:normal; background:linear-gradient(120deg,var(--gold-hi),var(--gold-dk)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .topbar .sub { display:block; margin-top:1px; font-size:7px; letter-spacing:2px; color:var(--ink-faint); font-weight:300; }
+
+  .hero { position:relative; overflow:hidden; background:linear-gradient(160deg,#1a1a1a 0%,#0d0d0d 100%); touch-action:pan-y; padding:0 12px; box-sizing:border-box; }
+  .hero-slides { position:relative; margin:0; display:flex; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; touch-action:pan-x pan-y; }
+  .hero-slides::-webkit-scrollbar { display:none; }
+  .hero-slide { flex:0 0 100%; scroll-snap-align:start; position:relative; height:min(74vh,640px); background:linear-gradient(160deg,#1a1a1a 0%,#0d0d0d 100%); display:flex; align-items:stretch; justify-content:center; }
+  .hero-slide img { width:100%; height:100%; object-fit:cover; object-position:center 18%; display:block; background:linear-gradient(160deg,#1a1a1a 0%,#0d0d0d 100%); border-radius:12px; border:1px solid rgba(201,164,92,.22); box-shadow:0 18px 40px rgba(0,0,0,.5); }
+  .hero::before {
+    content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+    background:
+      linear-gradient(180deg, rgba(10,13,16,.18), transparent 22%, transparent 62%, rgba(10,13,16,.66)),
+      radial-gradient(120% 80% at 50% 0%, rgba(201,164,92,.07), transparent 55%);
+  }
+
+  .hero-overlay { position:absolute; inset:0; z-index:3; display:flex; align-items:flex-end; padding:0 16px 26px; pointer-events:none; }
+  .hero-overlay-inner { width:100%; text-align:center; }
+  .hero-pill { display:inline-block; padding:5px 13px; border:1px solid rgba(232,207,154,.5); border-radius:999px; background:rgba(20,16,10,.42); color:var(--gold-hi); font-size:11px; letter-spacing:2px; margin-bottom:10px; }
+  .hero-title { font-family:"Noto Serif SC",serif; font-size:38px; font-weight:900; letter-spacing:4px; line-height:1.1; background:linear-gradient(180deg,#f6e6bd 0%,#e8cf9a 45%,#b98f48 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 2px 10px rgba(0,0,0,.7)); }
+  .hero-banner { margin:11px auto 0; display:inline-block; max-width:92%; padding:8px 14px; background:linear-gradient(135deg,rgba(120,30,28,.92),rgba(86,20,22,.92)); border:1px solid rgba(232,182,76,.45); border-radius:8px; color:#f3e2b6; font-size:12px; letter-spacing:1px; line-height:1.6; }
+
+  .feat-tags { display:flex; flex-wrap:wrap; gap:8px; margin:16px 18px 0; }
+  .feat-tags .ft { padding:7px 12px; border:1px solid var(--line-strong); border-radius:999px; background:rgba(201,164,92,.08); color:var(--ink); font-size:11.5px; letter-spacing:.5px; }
+
+  .gift-spot { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:12px 18px 0; }
+  .gift-spot .gs { padding:12px 8px; text-align:center; background:linear-gradient(160deg,rgba(201,164,92,.14),rgba(201,164,92,.05)); border:1px solid rgba(201,164,92,.28); border-radius:12px; }
+  .gift-spot .gs b { display:block; font-family:"Noto Serif SC",serif; font-size:13.5px; color:var(--gold-hi); letter-spacing:1px; }
+  .gift-spot .gs span { display:block; margin-top:3px; font-size:10px; color:var(--ink-dim); line-height:1.5; }
+
+  .block-head { display:flex; align-items:center; gap:10px; margin:18px 18px 12px; }
+  .block-head h2 { font-family:"Noto Serif SC",serif; font-size:14px; font-weight:700; color:var(--ink); letter-spacing:2px; }
+  .block-head h2::after { content:""; display:block; width:26px; height:1px; background:linear-gradient(90deg,var(--gold),transparent); margin-top:4px; }
+  .block-head .more { margin-left:auto; font-size:10px; color:var(--ink-faint); letter-spacing:1px; font-weight:300; }
+
+  .entry-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 18px 22px; }
+  .entry-card { position:relative; overflow:hidden; background:linear-gradient(150deg,var(--surface2),var(--surface)); border:1px solid var(--line); border-radius:14px; padding:18px 12px 15px; text-align:center; cursor:pointer; box-shadow:0 10px 24px rgba(0,0,0,.35); transition:transform .14s ease,border-color .2s ease; }
+  .entry-card::before { content:""; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent 8%,var(--gold) 30%,var(--gold-hi) 55%,var(--gold-dk) 80%,transparent 95%); }
+  .entry-card:active { transform:scale(.96); border-color:rgba(201,164,92,.45); }
+  .entry-card:focus-visible { outline:2px solid var(--gold-hi); outline-offset:2px; }
+  .entry-ico { width:46px; height:46px; margin:0 auto 8px; display:flex; align-items:center; justify-content:center; font-size:23px; border-radius:50%; background:rgba(201,164,92,.12); border:1px solid rgba(201,164,92,.28); }
+  .entry-name { font-family:"Noto Serif SC",serif; font-size:14px; font-weight:700; color:var(--gold-hi); letter-spacing:1px; }
+  .entry-sub { font-size:10.5px; color:var(--ink-faint); margin-top:4px; line-height:1.6; }
+
+  .guide-nav { display:flex; gap:8px; padding:12px 18px 6px; }
+  .guide-nav button { flex:none; border:1px solid var(--line-strong); background:rgba(201,164,92,.06); color:var(--ink-dim); border-radius:999px; padding:8px 15px; font-size:12.5px; letter-spacing:1px; cursor:pointer; white-space:nowrap; transition:all .2s; }
+  .guide-nav button.on { background:linear-gradient(135deg,var(--gold),var(--gold-dk)); color:#14100a; border-color:var(--gold); font-weight:700; }
+  .guide-nav button:focus-visible { outline:2px solid var(--gold-hi); outline-offset:2px; }
+
+  .lb-tip { margin:0 18px 14px; padding:10px 13px; background:rgba(201,164,92,.06); border-left:2px solid var(--gold-dk); border-radius:0 8px 8px 0; font-size:11px; color:var(--ink-dim); line-height:1.7; }
+  .gift-cap { display:flex; align-items:baseline; gap:8px; margin:16px 0 7px; }
+  .gift-cap--mt { margin-top:18px; }
+  .gift-cap b { font-family:"Noto Serif SC",serif; font-size:12.5px; color:var(--gold-hi); letter-spacing:1px; }
+  .gift-cap span { font-size:10px; color:var(--ink-faint); letter-spacing:1px; }
+
+  .manual-head { padding:14px 18px 0; }
+  .manual-head h2 { font-family:"Noto Serif SC",serif; font-size:16px; font-weight:700; color:var(--ink); letter-spacing:2px; }
+
+  .sec { padding:0 18px; margin-bottom:26px; }
+  .sec-head { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+  .sec-head h2 { font-family:"Noto Serif SC",serif; font-size:15px; font-weight:700; color:var(--ink); letter-spacing:2px; }
+  .sec-head h2::after { content:""; display:block; width:26px; height:1px; background:linear-gradient(90deg,var(--gold),transparent); margin-top:4px; }
+  .sec-head .more { margin-left:auto; font-size:10px; color:var(--ink-faint); letter-spacing:1px; font-weight:300; }
+
+  .fold { margin-bottom:8px; }
+  .fold > summary { list-style:none; display:flex; align-items:center; gap:10px; width:100%; padding:12px 14px; background:linear-gradient(180deg,rgba(201,164,92,.10),rgba(201,164,92,.03)); border:1px solid rgba(201,164,92,.22); border-radius:10px; color:#e9d9ac; font-size:13.5px; font-weight:700; cursor:pointer; letter-spacing:1px; }
+  .fold > summary::-webkit-details-marker { display:none; }
+  .fold > summary::before { content:""; width:4px; height:15px; border-radius:2px; flex:none; background:linear-gradient(180deg,#f0d9a0,var(--gold-dk)); }
+  .fold > summary .ar { margin-left:auto; transition:transform .22s; color:var(--gold); font-size:14px; font-weight:300; }
+  .fold[open] > summary { border-color:rgba(201,164,92,.45); border-radius:10px 10px 0 0; }
+  .fold[open] > summary .ar { transform:rotate(90deg); }
+  .fold-body { padding:12px 16px 14px; background:rgba(18,22,28,.5); font-size:12.5px; line-height:1.95; color:#cfc5a8; border:1px solid var(--line); border-top:none; border-radius:0 0 10px 10px; margin-top:-1px; }
+  .fold-body ul { list-style:none; }
+  .fold-body ul li { padding:3px 0 3px 12px; position:relative; }
+  .fold-body ul li::before { content:"·"; position:absolute; left:0; color:var(--gold); font-weight:700; }
+  .fold-body b { color:var(--gold-hi); font-weight:600; }
+  .sub-note { margin-top:9px; background:rgba(201,164,92,.05); border-left:2px solid var(--gold-dk); border-radius:0 8px 8px 0; padding:9px 12px; font-size:12px; color:var(--ink-dim); }
+
+  .tier { margin-bottom:10px; padding:11px 13px; background:rgba(201,164,92,.05); border:1px solid var(--line); border-radius:10px; }
+  .tier .t-hd { display:flex; align-items:baseline; gap:8px; margin-bottom:5px; }
+  .tier .t-hd b { font-family:"Noto Serif SC",serif; font-size:13px; color:var(--gold-hi); }
+  .tier .t-hd span { font-size:10px; color:var(--ink-faint); letter-spacing:1px; }
+  .tier .t-bd { font-size:12px; color:#cfc5a8; line-height:1.8; }
+
+  .man-img { margin-bottom:14px; }
+  .man-img img { width:100%; height:auto; display:block; border-radius:10px; border:1px solid var(--line); cursor:zoom-in; }
+  .lb { position:fixed; inset:0; z-index:999; background:rgba(3,5,9,.96); display:none; flex-direction:column; align-items:center; overflow:auto; -webkit-overflow-scrolling:touch; }
+  .lb img { width:auto; max-width:100%; margin:44px auto 60px; display:block; border-radius:6px; }
+  .lb-close { position:fixed; top:calc(10px + env(safe-area-inset-top,0px)); right:14px; z-index:1000; width:40px; height:40px; border-radius:50%; background:rgba(0,0,0,.55); border:1px solid rgba(232,182,76,.45); color:var(--gold-hi); font-size:22px; line-height:1; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+
+  .note { margin:2px 18px 26px; padding:12px 14px; background:rgba(201,164,92,.05); border-left:2px solid var(--gold-dk); border-radius:0 8px 8px 0; font-size:11px; color:var(--ink-dim); line-height:1.8; }
+
+  .cta-bar { position:fixed; bottom:0; left:0; right:0; z-index:100; max-width:480px; margin:0 auto; background:#0a0d10; border-top:1px solid var(--line); padding:9px 12px calc(6px + env(safe-area-inset-bottom,0px)); display:flex; flex-direction:column; }
+  .cta-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+  .cta-btn { display:block; text-align:center; text-decoration:none; border-radius:9px; padding:11px 4px; font-size:13.5px; font-weight:600; letter-spacing:2px; line-height:1.2; font-family:"PingFang SC",system-ui,sans-serif; touch-action:manipulation; transition:transform .14s ease; }
+  .cta-btn:active { transform:scale(.95); }
+  .cta-gold { background:linear-gradient(135deg,#c9a45c 0%,#b08d4e 50%,#8a6a35 100%); color:#14100a; box-shadow:0 4px 14px rgba(201,164,92,.18), inset 0 1px 0 rgba(255,255,255,.10); }
+  .cta-cinnabar { background:linear-gradient(135deg,#1e2d42 0%,#162030 55%,#0e1622 100%); color:#e8cf9a; box-shadow:0 6px 18px rgba(10,16,26,.4), inset 0 1px 0 rgba(255,255,255,.1), 0 0 0 1px rgba(201,164,92,.4); }
+  .cta-ghost { background:transparent; border:1px solid var(--line-strong); color:var(--gold-hi); }
+  @media (prefers-reduced-motion:reduce) { .hero-slide{transition:none;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ 首页 #page-yh ============ -->
+  <div class="page on" id="page-yh">
+    <div class="topbar">
+      <span class="brand"><i>永恒大陆</i></span>
+      <span class="sub">永恒经典 · 内测 · 十大门派</span>
+    </div>
+
+    <div class="hero" id="hero-yh">
+      <div class="hero-slides">
+        <div class="hero-slide"><img src="assets/tl-yh-full/yh_hero_1.webp?v=v20261222000004" width="1152" height="2048" alt="永恒大陆 天龙归来永恒经典 内测充值活动 武侠江湖宣传海报" fetchpriority="high" decoding="async"></div>
+      </div>
+      <div class="hero-overlay">
+        <div class="hero-overlay-inner">
+          <span class="hero-pill">内测福利服 · 武侠江湖</span>
+          <h1 class="hero-title">十大门派闯江湖</h1>
+          <div class="hero-banner">挂机爆装涨战力 · 海量豪礼开局送 · 帮派集结争霸</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat-tags">
+      <span class="ft">十大门派随心选</span>
+      <span class="ft">挂机爆装涨战力</span>
+      <span class="ft">海量豪礼开局送</span>
+      <span class="ft">帮派集结战首领</span>
+      <span class="ft">内测福利回馈</span>
+    </div>
+
+    <div class="gift-spot">
+      <div class="gs"><b>每日免费领</b><span>钻石×1888 每日可领</span></div>
+      <div class="gs"><b>开服特惠</b><span>398 元=50W 钻 限购1次</span></div>
+      <div class="gs"><b>累充回馈</b><span>6 档装备宝石翅膀逐级送</span></div>
+    </div>
+
+    <div class="block-head"><h2>快速进入</h2><span class="more">福利礼包 · 成长攻略</span></div>
+    <div class="entry-grid">
+      <div class="entry-card" role="button" tabindex="0" aria-label="进入礼包福利" data-go="manual-yh" data-section="gifts">
+        <div class="entry-ico">🎁</div>
+        <div class="entry-name">福利礼包</div>
+        <div class="entry-sub">钻石档位 · 特权卡 · 累充回馈</div>
+      </div>
+      <div class="entry-card" role="button" tabindex="0" aria-label="进入游戏攻略" data-go="manual-yh" data-section="strategy">
+        <div class="entry-ico">📖</div>
+        <div class="entry-name">游戏攻略</div>
+        <div class="entry-sub">门派特色 · 宝石养成 · 野外商会</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 手册页 #page-manual-yh ============ -->
+  <div class="page" id="page-manual-yh">
+    <div class="manual-head"><h2 id="manual-title">福利礼包</h2></div>
+    <nav class="guide-nav">
+      <button type="button" data-section="gifts" class="on">福利礼包</button>
+      <button type="button" data-section="strategy">游戏攻略</button>
+    </nav>
+
+    <!-- 福利礼包 -->
+    <section class="sec" data-section="gifts">
+      <div class="lb-tip">💡 点击氛围图可<b>全屏放大查看</b>，返回键或右上角 × 关闭；档位与规则以游戏内及官方公告为准。</div>
+
+      <div class="gift-cap"><b>服务器与规则说明</b><span>内测中</span></div>
+      <div class="fold" open>
+        <summary>区服 · 交易发言 · 选角说明<span class="ar">›</span></summary>
+        <div class="fold-body">
+          <ul>
+            <li><b>区服</b>　永恒大陆一区（345）、永恒大陆二区（302），当前处于内测阶段。</li>
+            <li><b>交易与发言</b>　交易、发言权限按角色开通；每新建一个角色，需重新消耗平台币开通交易与发言权限。</li>
+            <li><b>先建角色再消费</b>　未绑定角色时平台币充到账号；购买礼包、特权卡、领取累充奖励，需先在游戏内创建角色并选角后再操作。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="gift-cap"><b>钻石充值档位</b><span>后台实际配置</span></div>
+      <div class="tier">
+        <div class="t-hd"><b>30 元</b><span>钻石×30000</span></div>
+        <div class="t-bd">钻石×3W。</div>
+      </div>
+      <div class="tier">
+        <div class="t-hd"><b>50 元</b><span>钻石×50000</span></div>
+        <div class="t-bd">钻石×5W。</div>
+      </div>
+      <div class="tier">
+        <div class="t-hd"><b>100 元</b><span>钻石×100000</span></div>
+        <div class="t-bd">钻石×10W。</div>
+      </div>
+      <div class="tier">
+        <div class="t-hd"><b>300 元</b><span>钻石×300000</span></div>
+        <div class="t-bd">钻石×30W。</div>
+      </div>
+      <div class="tier">
+        <div class="t-hd"><b>500 元</b><span>钻石×500000</span></div>
+        <div class="t-bd">钻石×50W。</div>
+      </div>
+      <div class="tier">
+        <div class="t-hd"><b>998 元</b><span>钻石×1000000</span></div>
+        <div class="t-bd">钻石×100W。</div>
+      </div>
+      <div class="tier">
+        <div class="t-hd"><b>1998 元</b><span>钻石×2000000</span></div>
+        <div class="t-bd">钻石×100W + 钻石×100W，合计 200W。</div>
+      </div>
+      <div class="tier">
+        <div class="t-hd"><b>10 元</b><span>充值券×100</span></div>
+        <div class="t-bd">100 代金券。</div>
+      </div>
+
+      <div class="gift-cap"><b>福利礼包</b><span>限购规则见备注</span></div>
+      <div class="fold" open>
+        <summary>每日福利 · 开服特惠 · 强化礼包<span class="ar">›</span></summary>
+        <div class="fold-body">
+          <ul>
+            <li><b>每日钻石福利</b>　免费领取，每日 1 次，钻石×1888。</li>
+            <li><b>开服特惠礼包</b>　398 元，钻石×500000；每个角色永久限购 1 次。</li>
+            <li><b>强化礼包</b>　188 元，祝福宝石×288 + 灵魂宝石×288 + 创造宝石×88；每日限购 3 次。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="gift-cap"><b>豪华特权卡</b><span>永久 · 角色限购1次</span></div>
+      <div class="fold">
+        <summary>特权卡内容与领取<span class="ar">›</span></summary>
+        <div class="fold-body">
+          <ul>
+            <li><b>卡面</b>　豪华特权卡 198 元，365 天，永久有效，每个角色限购 1 次。</li>
+            <li><b>内含</b>　1 亿金币×1、50% 经验印章（30 分钟）×10、100% 经验印章（30 分钟）×10、绑定钻石×1280。</li>
+            <li><b>每日领取</b>　买卡后在特权卡页领取每日奖励；续购不重复发放当天奖励。</li>
+            <li><b>周卡 / 月卡</b>　游戏内另有 7 天周卡、30 天月卡（7 天返利 300%、30 天返利 400%），细则以游戏内实际配置为准。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="gift-cap gift-cap--mt"><b>累充回馈档位</b><span>按本账号累计</span></div>
+      <div class="tier">
+        <div class="t-hd"><b>累计 500 元</b><span>武器起步</span></div>
+        <div class="t-bd">大天使武器自选箱×1、大天使的铁锤×3、300% 经验印章（15 分钟）×10。</div>
+      </div>
+      <div class="tier">
+        <div class="t-hd"><b>累计 1000 元</b><span>荧光宝石 · 兽角</span></div>
+        <div class="t-bd">1 级荧光宝石宝箱×10、炎狼兽之角-幻影×1、祝福炽天使大天使武器自选箱×1、守护宝石×30、掠影：亟雷×1、神秘之石×2、300% 经验印章×20。</div>
+      </div>
+      <div class="tier">
+        <div class="t-hd"><b>累计 2000 元</b><span>三代翅膀圣物</span></div>
+        <div class="t-bd">1 级荧光宝石宝箱×10、3 代翅膀圣物×3、幽灵战马印章×1、大天使的铁锤×3、光之石碎片×3000、守护宝石×30、300% 经验印章×40。</div>
+      </div>
+      <div class="tier">
+        <div class="t-hd"><b>累计 3000 元</b><span>古代英雄之魂</span></div>
+        <div class="t-bd">3 级荧石宝箱×5、3 代翅膀圣物×3、古代英雄之魂×5、光之石碎片×3000、守护宝石×50、神秘之石×6、300% 经验印章×60。</div>
+      </div>
+      <div class="tier">
+        <div class="t-hd"><b>累计 5000 元</b><span>神器套装</span></div>
+        <div class="t-bd">3 级荧石宝箱×5、4 代翅膀圣物×3、神器 1 号×1、神器 2 号×1、神器 3 号×1、神器 4 号×1、神器 5 号×2、神器 7 号×1、大天使的铁锤×3、光之石碎片×3000、守护宝石×50、300% 经验印章×100。</div>
+      </div>
+      <div class="tier">
+        <div class="t-hd"><b>累计 10000 元</b><span>高阶结晶 · 追击</span></div>
+        <div class="t-bd">3 级荧石宝箱×10、4 代翅膀圣物×3、光之石碎片×3000、守护宝石×80、追击能力结晶×255、神秘之石×15、300% 经验印章×200。</div>
+      </div>
+      <div class="sub-note">注：单日累充奖励当前未开放；累充按本账号累计，礼包限购分账号 / 角色范围，以游戏内标注为准。</div>
+
+      <div class="gift-cap gift-cap--mt"><b>内测宣传福利</b><span>海报口径 · 与钻石档分开看</span></div>
+      <div class="fold">
+        <summary>充值比例与公测返还<span class="ar">›</span></summary>
+        <div class="fold-body">
+          <ul>
+            <li><b>宣传比例</b>　官方 10 倍充值，1 元 = 10 元游戏代金；此为宣传口径，与上方钻石购买档位不是同一套折算。</li>
+            <li><b>公测返还</b>　内测期间充值用户，公测后多返还 15% 充值奖励。</li>
+            <li><b>首充连领</b>　首充 ¥6 / ¥30 / ¥68 连领 3 天，绝版时装 + 3 级晶石，超值返利 500%。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="man-img"><img width="1080" height="588" src="assets/tl-yh-full/yh_gift_1.webp?v=v20261222000004" alt="永恒大陆 首充连领三天 绝版时装 3级晶石 返利500% 氛围图" loading="lazy" data-lb decoding="async"></div>
+      <div class="man-img"><img width="1080" height="573" src="assets/tl-yh-full/yh_gift_2.webp?v=v20261222000004" alt="永恒大陆 充值商城元宝档位 六档充值界面 氛围图" loading="lazy" data-lb decoding="async"></div>
+      <div class="man-img"><img width="1080" height="636" src="assets/tl-yh-full/yh_gift_3.webp?v=v20261222000004" alt="永恒大陆 特权周卡尊享月卡 7天返利300% 30天返利400% 氛围图" loading="lazy" data-lb decoding="async"></div>
+    </section>
+
+    <!-- 游戏攻略 -->
+    <section class="sec" data-section="strategy" hidden>
+      <div class="sec-head"><h2>门派特色 · 养成玩法</h2><span class="more">点击展开 · 分组查阅</span></div>
+
+      <details class="fold">
+        <summary>江湖特色<span class="ar">›</span></summary>
+        <div class="fold-body">
+          <ul>
+            <li><b>经典武侠再相逢</b>　刀光剑影闯江湖，还原传统武侠江湖氛围。</li>
+            <li><b>十大门派随心选</b>　武学招式破重关，按偏好选择门派方向（具体门派名称与技能以游戏内为准）。</li>
+            <li><b>挂机爆装涨战力</b>　轻松历练无压力，挂机过程中掉落装备与养成材料。</li>
+            <li><b>海量豪礼开局送</b>　零氪也能当大侠，开局福利与每日福利持续补给。</li>
+            <li><b>帮派集结战首领</b>　帮派集结争夺首领，热血争霸夺荣耀。</li>
+          </ul>
+        </div>
+      </details>
+
+      <div class="man-img"><img width="958" height="660" src="assets/tl-yh-full/yh_strategy_1.webp?v=v20261222000004" alt="永恒大陆 7级宝石镶嵌 纯净红晶石 紫玉 红冥石 养成氛围图" loading="lazy" data-lb decoding="async"></div>
+
+      <details class="fold">
+        <summary>宝石养成<span class="ar">›</span></summary>
+        <div class="fold-body">
+          <ul>
+            <li><b>高阶宝石</b>　游戏内可见 7 级宝石镶嵌，如纯净红晶石（火攻击）、紫玉（命中）、红冥石（减火抗）等。</li>
+            <li><b>镶嵌位置</b>　宝石镶嵌于对应装备部位，按攻击 / 命中 / 抗性等方向搭配提升属性。</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="fold">
+        <summary>野外玩法 · 偷袭门派<span class="ar">›</span></summary>
+        <div class="fold-body">
+          <ul>
+            <li><b>高昌迷宫</b>　野外刷怪挂机地图，可在此历练升级、掉落养成材料。</li>
+            <li><b>偷袭门派</b>　限时活动 16:00–18:00，门派之间相互偷袭，需及时回防门派肃清来敌。</li>
+          </ul>
+        </div>
+      </details>
+
+      <div class="man-img"><img width="1080" height="607" src="assets/tl-yh-full/yh_strategy_2.webp?v=v20261222000004" alt="永恒大陆 高昌迷宫野外战斗 偷袭门派16点到18点 实机氛围图" loading="lazy" data-lb decoding="async"></div>
+
+      <details class="fold">
+        <summary>商会交易<span class="ar">›</span></summary>
+        <div class="fold-body">
+          <ul>
+            <li><b>商会货品</b>　商会可购装备与养成材料，如天罡强化精华、通用鉴定符 12 级、金刚砂等。</li>
+            <li><b>交易规则</b>　交易权限按角色开通，详见首页「服务器与规则说明」。</li>
+          </ul>
+        </div>
+      </details>
+
+      <div class="man-img"><img width="1080" height="608" src="assets/tl-yh-full/yh_strategy_3.webp?v=v20261222000004" alt="永恒大陆 商会交易 天罡强化精华 通用鉴定符12级 金刚砂 实机氛围图" loading="lazy" data-lb decoding="async"></div>
+
+      <div class="note">十大门派具体名称、技能体系与新区开服节奏，以后续游戏内开放及官方公告为准；本页仅陈述后台与实机截图可见内容。福利档位、爆率与规则以游戏内及官方公告为准。</div>
+    </section>
+  </div>
+</div>
+
+<!-- ===== 手册长图全屏预览 ===== -->
+<div class="lb" id="imgLightbox">
+  <button class="lb-close" data-lb-close type="button" aria-label="关闭预览">×</button>
+  <img id="lbImg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==" alt="氛围图预览" decoding="async">
+</div>
+
+<!-- ===== 底部常驻操作栏 ===== -->
+<div class="cta-bar">
+  <div class="cta-grid">
+    <a class="cta-btn cta-gold" href="https://sdk.yhdl168.top:19881/enroll/7hexd" target="_blank" rel="noopener noreferrer">注册账号</a>
+    <a class="cta-btn cta-cinnabar" href="https://s.wuhuandyiptv.asia/MMcX" target="_blank" rel="noopener noreferrer">立即下载</a>
+    <a class="cta-btn cta-ghost" href="https://sdk.yhdl168.top:19881/panda" target="_blank" rel="noopener noreferrer">充值后台</a>
+  </div>
+</div>
+
+<script defer src="assets/tl-yongheng.js?v=v20261222000004"></script>
+<script defer src="assets/kefu.js?v=v20261219000001"></script>
+<script defer src="assets/rv-check.js?v=v20261222000004"></script>
+</body>
+</html>
