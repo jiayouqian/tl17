@@ -3,6 +3,7 @@ _shots/
 _agent_output/
 _backup/
 _backup_*.html
+.tmp-kx/
 audit_*
 _agent_output/pick_*.json
 *.bak_v*
