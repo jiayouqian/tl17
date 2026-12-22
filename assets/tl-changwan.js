@@ -1,7 +1,7 @@
 /* 快乐天龙页面主逻辑：分页/返回栈、复制、手册长图预览、折叠、Hero 轮播、版本秒更新
    事件绑定全部走 addEventListener / 事件委托，页面内不再有内联事件属性（配合 CSP 无 unsafe-inline） */
 (function () {
-var __ver = 'v20261221000002';
+var __ver = 'v20261222000002';
 function showPage(name, preserveScroll) {
   document.querySelectorAll('.page').forEach(function (p) { p.classList.remove('active'); });
   var el = document.getElementById('page-' + name);
@@ -54,7 +54,7 @@ window.addEventListener('popstate', function (e) {
   if (e.state && e.state.fk) return;  /* 客服面板压的返回栈：只关面板(kefu.js 处理)，不动折叠/页面，防一次返回退两层 */
   /* 手册长图全屏预览：返回键先关预览，重占位不消费历史，防一次返回退两层 */
   var lbEl = document.getElementById('imgLightbox');
-  if (lbEl && lbEl.style.display !== 'none') {
+  if (lbEl && getComputedStyle(lbEl).display !== 'none') {
     lbClose();
     try { history.pushState({ cw: 1 }, ''); } catch (e2) {}
     return;

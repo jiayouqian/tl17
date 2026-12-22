@@ -2,7 +2,7 @@
    事件绑定全部走 addEventListener / 事件委托，无内联事件属性（配合 CSP script-src 'self'）。
    折叠分组使用原生 details/summary，本脚本不直接处理折叠开合。 */
 (function () {
-  var __ver = 'v20261221000002';
+  var __ver = 'v20261222000002';
   var TITLES = { gifts: '礼包福利', strategy: '游戏攻略' };
 
   /* ===== Hero 轮播 ===== */
@@ -158,7 +158,7 @@
     window.addEventListener('popstate', function (e) {
       if (e.state && e.state.fk) return;  /* 客服面板占位：只关面板，不退两层 */
       var lbEl = document.getElementById('imgLightbox');
-      if (lbEl && lbEl.style.display !== 'none') { lbClose(); try { history.pushState({ hb: 1 }, ''); } catch (e2) {} return; }
+      if (lbEl && getComputedStyle(lbEl).display !== 'none') { lbClose(); try { history.pushState({ hb: 1 }, ''); } catch (e2) {} return; }
       if (cur === 'manual-hb') { cur = 'hb'; showPage('page-hb'); }
     });
 
