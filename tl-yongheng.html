@@ -10,14 +10,14 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230a0d10'/%3E%3Crect x='8' y='8' width='48' height='48' rx='6' fill='none' stroke='%23c9a45c' stroke-width='2'/%3E%3Ctext x='32' y='42' font-size='26' text-anchor='middle' fill='%23e8cf9a' font-family='serif' font-weight='900'%3E龙%3C/text%3E%3C/svg%3E">
-<title>永恒大陆 · 永恒经典 内测十大门派攻略福利</title>
-<meta name="description" content="永恒大陆（天龙归来·永恒经典）内测武侠服：十大门派随心选，挂机爆装涨战力，海量豪礼开局送，帮派集结争霸；钻石档位、礼包特权卡、累充回馈与玩法攻略一站查看。">
+<title>天龙怀旧服纯手游版·经典永恒 公测十大门派攻略福利</title>
+<meta name="description" content="天龙怀旧服纯手游版·经典永恒：十大门派随心选，挂机爆装涨战力，海量豪礼开局送，帮派集结争霸；CDK 兑换码、代币元宝说明与新手攻略一站查看。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="天龙传奇专区">
-<meta property="og:title" content="永恒大陆 · 永恒经典 内测十大门派攻略福利">
-<meta property="og:description" content="永恒大陆内测武侠服，十大门派、挂机爆装、帮派争霸，福利礼包与累充档位一站查看。">
+<meta property="og:title" content="天龙怀旧服纯手游版·经典永恒 公测十大门派攻略福利">
+<meta property="og:description" content="天龙怀旧服纯手游版·经典永恒，十大门派、挂机爆装、帮派争霸，CDK 兑换与新手攻略一站查看。">
 <link rel="canonical" href="https://jiayouqian.github.io/tl17/tl-yongheng.html">
-<link rel="preload" as="image" href="assets/tl-yh-full/yh_hero_1.webp?v=v20261223000006">
+<link rel="preload" as="image" href="assets/tl-yh-full/yh_cdk_1.webp?v=v20261223000010">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   :root {
@@ -105,7 +105,8 @@
   .fold > summary .ar { margin-left:auto; transition:transform .22s; color:var(--gold); font-size:14px; font-weight:300; }
   .fold[open] > summary { border-color:rgba(201,164,92,.45); border-radius:10px 10px 0 0; }
   .fold[open] > summary .ar { transform:rotate(90deg); }
-  .fold-body { padding:12px 16px 14px; background:rgba(18,22,28,.5); font-size:12.5px; line-height:1.95; color:#cfc5a8; border:1px solid var(--line); border-top:none; border-radius:0 0 10px 10px; margin-top:-1px; }
+  .fold-body { padding:12px 16px 14px; background:rgba(18,22,28,.5); font-size:12.5px; line-height:1.95; color:#cfc5a8; border:1px solid var(--line); border-top:none; border-radius:0 0 10px 10px; margin-top:-1px; display:none; }
+  .fold[open] .fold-body { display:block; }
   .fold-body ul { list-style:none; }
   .fold-body ul li { padding:3px 0 3px 12px; position:relative; }
   .fold-body ul li::before { content:"·"; position:absolute; left:0; color:var(--gold); font-weight:700; }
@@ -142,20 +143,13 @@
   <!-- ============ 首页 #page-yh ============ -->
   <div class="page on" id="page-yh">
     <div class="topbar">
-      <span class="brand"><i>永恒大陆</i></span>
-      <span class="sub">永恒经典 · 内测 · 十大门派</span>
+      <span class="brand"><i>天龙怀旧</i></span>
+      <span class="sub">纯手游版 · 经典永恒 · 公测 · 十大门派</span>
     </div>
 
     <div class="hero" id="hero-yh">
       <div class="hero-slides">
-        <div class="hero-slide"><img src="assets/tl-yh-full/yh_hero_1.webp?v=v20261223000006" width="1152" height="2048" alt="永恒大陆 天龙归来永恒经典 内测充值活动 武侠江湖宣传海报" fetchpriority="high" decoding="async"></div>
-      </div>
-      <div class="hero-overlay">
-        <div class="hero-overlay-inner">
-          <span class="hero-pill">内测福利服 · 武侠江湖</span>
-          <h1 class="hero-title">十大门派闯江湖</h1>
-          <div class="hero-banner">挂机爆装涨战力 · 海量豪礼开局送 · 帮派集结争霸</div>
-        </div>
+        <div class="hero-slide"><img src="assets/tl-yh-full/yh_cdk_1.webp?v=v20261223000010" width="1152" height="2051" alt="天龙怀旧服纯手游版·经典永恒 1折 CDK兑换码 代金券棉布秘银精铁 武侠江湖宣传海报" fetchpriority="high" decoding="async"></div>
       </div>
     </div>
 
@@ -164,160 +158,96 @@
       <span class="ft">挂机爆装涨战力</span>
       <span class="ft">海量豪礼开局送</span>
       <span class="ft">帮派集结战首领</span>
-      <span class="ft">内测福利回馈</span>
+      <span class="ft">公测福利回馈</span>
     </div>
 
     <div class="gift-spot">
-      <div class="gs"><b>每日免费领</b><span>钻石×1888 每日可领</span></div>
-      <div class="gs"><b>开服特惠</b><span>398 元=50W 钻 限购1次</span></div>
-      <div class="gs"><b>累充回馈</b><span>6 档装备宝石翅膀逐级送</span></div>
+      <div class="gs"><b>CDK 兑换码</b><span>111111 开放后邮件领奖</span></div>
+      <div class="gs"><b>主线直升 92 级</b><span>跟着主线走 升级最快</span></div>
+      <div class="gs"><b>结拜组队</b><span>兄弟带打副本刷怪</span></div>
     </div>
 
-    <div class="block-head"><h2>快速进入</h2><span class="more">福利礼包 · 成长攻略</span></div>
+    <div class="block-head"><h2>快速进入</h2><span class="more">CDK 福利 · 新手攻略</span></div>
     <div class="entry-grid">
-      <div class="entry-card" role="button" tabindex="0" aria-label="进入礼包福利" data-go="manual-yh" data-section="gifts">
+      <div class="entry-card" role="button" tabindex="0" aria-label="进入 CDK 福利" data-go="manual-yh" data-section="gifts">
         <div class="entry-ico">🎁</div>
-        <div class="entry-name">福利礼包</div>
-        <div class="entry-sub">钻石档位 · 特权卡 · 累充回馈</div>
+        <div class="entry-name">CDK 福利</div>
+        <div class="entry-sub">兑换码 · 代币元宝 · 下载说明</div>
       </div>
-      <div class="entry-card" role="button" tabindex="0" aria-label="进入游戏攻略" data-go="manual-yh" data-section="strategy">
+      <div class="entry-card" role="button" tabindex="0" aria-label="进入新手攻略" data-go="manual-yh" data-section="strategy">
         <div class="entry-ico">📖</div>
-        <div class="entry-name">游戏攻略</div>
-        <div class="entry-sub">门派特色 · 宝石养成 · 野外商会</div>
+        <div class="entry-name">新手攻略</div>
+        <div class="entry-sub">门派特色 · 成长路线 · 日常玩法</div>
       </div>
     </div>
   </div>
 
   <!-- ============ 手册页 #page-manual-yh ============ -->
   <div class="page" id="page-manual-yh">
-    <div class="manual-head"><h2 id="manual-title">福利礼包</h2></div>
+    <div class="manual-head"><h2 id="manual-title">CDK 福利</h2></div>
     <nav class="guide-nav">
-      <button type="button" data-section="gifts" class="on">福利礼包</button>
-      <button type="button" data-section="strategy">游戏攻略</button>
+      <button type="button" data-section="gifts" class="on">CDK 福利</button>
+      <button type="button" data-section="strategy">新手攻略</button>
     </nav>
 
-    <!-- 福利礼包 -->
+    <!-- CDK 福利 -->
     <section class="sec" data-section="gifts">
-      <div class="lb-tip">💡 点击氛围图可<b>全屏放大查看</b>，返回键或右上角 × 关闭；档位与规则以游戏内及官方公告为准。</div>
+      <div class="lb-tip">💡 兑换码、档位与规则以游戏内及官方公告为准；本站仅陈述公开可见信息。</div>
 
-      <div class="gift-cap"><b>服务器与规则说明</b><span>内测中</span></div>
-      <div class="fold" open>
-        <summary>区服 · 交易发言 · 选角说明<span class="ar">›</span></summary>
+      <div class="gift-cap"><b>区组选择</b><span>火热公测</span></div>
+      <details class="fold" open>
+        <summary>当前区服<span class="ar">›</span></summary>
         <div class="fold-body">
           <ul>
-            <li><b>区服</b>　永恒大陆一区（345）、永恒大陆二区（302），当前处于内测阶段。</li>
-            <li><b>交易与发言</b>　交易、发言权限按角色开通；每新建一个角色，需重新消耗平台币开通交易与发言权限。</li>
-            <li><b>先建角色再消费</b>　未绑定角色时平台币充到账号；购买礼包、特权卡、领取累充奖励，需先在游戏内创建角色并选角后再操作。</li>
+            <li><b>1 区</b>　经典永恒。</li>
+            <li><b>4 区</b>　永恒二区。</li>
           </ul>
         </div>
-      </div>
+      </details>
 
-      <div class="gift-cap"><b>钻石充值档位</b><span>后台实际配置</span></div>
-      <div class="tier">
-        <div class="t-hd"><b>30 元</b><span>钻石×30000</span></div>
-        <div class="t-bd">钻石×3W。</div>
-      </div>
-      <div class="tier">
-        <div class="t-hd"><b>50 元</b><span>钻石×50000</span></div>
-        <div class="t-bd">钻石×5W。</div>
-      </div>
-      <div class="tier">
-        <div class="t-hd"><b>100 元</b><span>钻石×100000</span></div>
-        <div class="t-bd">钻石×10W。</div>
-      </div>
-      <div class="tier">
-        <div class="t-hd"><b>300 元</b><span>钻石×300000</span></div>
-        <div class="t-bd">钻石×30W。</div>
-      </div>
-      <div class="tier">
-        <div class="t-hd"><b>500 元</b><span>钻石×500000</span></div>
-        <div class="t-bd">钻石×50W。</div>
-      </div>
-      <div class="tier">
-        <div class="t-hd"><b>998 元</b><span>钻石×1000000</span></div>
-        <div class="t-bd">钻石×100W。</div>
-      </div>
-      <div class="tier">
-        <div class="t-hd"><b>1998 元</b><span>钻石×2000000</span></div>
-        <div class="t-bd">钻石×100W + 钻石×100W，合计 200W。</div>
-      </div>
-      <div class="tier">
-        <div class="t-hd"><b>10 元</b><span>充值券×100</span></div>
-        <div class="t-bd">100 代金券。</div>
-      </div>
-
-      <div class="gift-cap"><b>福利礼包</b><span>限购规则见备注</span></div>
-      <div class="fold" open>
-        <summary>每日福利 · 开服特惠 · 强化礼包<span class="ar">›</span></summary>
+      <div class="gift-cap"><b>CDK 兑换码</b><span>礼包码兑换</span></div>
+      <details class="fold" open>
+        <summary>兑换码 111111 与领取奖励<span class="ar">›</span></summary>
         <div class="fold-body">
           <ul>
-            <li><b>每日钻石福利</b>　免费领取，每日 1 次，钻石×1888。</li>
-            <li><b>开服特惠礼包</b>　398 元，钻石×500000；每个角色永久限购 1 次。</li>
-            <li><b>强化礼包</b>　188 元，祝福宝石×288 + 灵魂宝石×288 + 创造宝石×88；每日限购 3 次。</li>
+            <li><b>兑换码</b>　111111。</li>
+            <li><b>奖励内容</b>　代金券×10000、3 级棉布×300、3 级秘银×300、3 级精铁×300。</li>
+            <li><b>兑换入口</b>　角色升到 10 级后，进入主界面右上角「福利」，在福利大厅左侧列表滑到最底下，点「礼包码兑换」输入兑换码。</li>
+            <li><b>到账方式</b>　兑换码当前仍在配置中，开放后输入领取，成功后奖励到游戏邮件内查收。</li>
           </ul>
         </div>
-      </div>
+      </details>
 
-      <div class="gift-cap"><b>豪华特权卡</b><span>永久 · 角色限购1次</span></div>
-      <div class="fold">
-        <summary>特权卡内容与领取<span class="ar">›</span></summary>
+      <div class="gift-cap"><b>代币与元宝</b><span>两类货币用途</span></div>
+      <details class="fold">
+        <summary>代币 / 元宝分别怎么用<span class="ar">›</span></summary>
         <div class="fold-body">
           <ul>
-            <li><b>卡面</b>　豪华特权卡 198 元，365 天，永久有效，每个角色限购 1 次。</li>
-            <li><b>内含</b>　1 亿金币×1、50% 经验印章（30 分钟）×10、100% 经验印章（30 分钟）×10、绑定钻石×1280。</li>
-            <li><b>每日领取</b>　买卡后在特权卡页领取每日奖励；续购不重复发放当天奖励。</li>
-            <li><b>周卡 / 月卡</b>　游戏内另有 7 天周卡、30 天月卡（7 天返利 300%、30 天返利 400%），细则以游戏内实际配置为准。</li>
+            <li><b>代币</b>　用于本站网页端购买礼包、月卡、元宝等。</li>
+            <li><b>元宝</b>　进入游戏后，用于商城购买道具与礼包。</li>
           </ul>
         </div>
-      </div>
+      </details>
 
-      <div class="gift-cap gift-cap--mt"><b>累充回馈档位</b><span>按本账号累计</span></div>
-      <div class="tier">
-        <div class="t-hd"><b>累计 500 元</b><span>武器起步</span></div>
-        <div class="t-bd">大天使武器自选箱×1、大天使的铁锤×3、300% 经验印章（15 分钟）×10。</div>
-      </div>
-      <div class="tier">
-        <div class="t-hd"><b>累计 1000 元</b><span>荧光宝石 · 兽角</span></div>
-        <div class="t-bd">1 级荧光宝石宝箱×10、炎狼兽之角-幻影×1、祝福炽天使大天使武器自选箱×1、守护宝石×30、掠影：亟雷×1、神秘之石×2、300% 经验印章×20。</div>
-      </div>
-      <div class="tier">
-        <div class="t-hd"><b>累计 2000 元</b><span>三代翅膀圣物</span></div>
-        <div class="t-bd">1 级荧光宝石宝箱×10、3 代翅膀圣物×3、幽灵战马印章×1、大天使的铁锤×3、光之石碎片×3000、守护宝石×30、300% 经验印章×40。</div>
-      </div>
-      <div class="tier">
-        <div class="t-hd"><b>累计 3000 元</b><span>古代英雄之魂</span></div>
-        <div class="t-bd">3 级荧石宝箱×5、3 代翅膀圣物×3、古代英雄之魂×5、光之石碎片×3000、守护宝石×50、神秘之石×6、300% 经验印章×60。</div>
-      </div>
-      <div class="tier">
-        <div class="t-hd"><b>累计 5000 元</b><span>神器套装</span></div>
-        <div class="t-bd">3 级荧石宝箱×5、4 代翅膀圣物×3、神器 1 号×1、神器 2 号×1、神器 3 号×1、神器 4 号×1、神器 5 号×2、神器 7 号×1、大天使的铁锤×3、光之石碎片×3000、守护宝石×50、300% 经验印章×100。</div>
-      </div>
-      <div class="tier">
-        <div class="t-hd"><b>累计 10000 元</b><span>高阶结晶 · 追击</span></div>
-        <div class="t-bd">3 级荧石宝箱×10、4 代翅膀圣物×3、光之石碎片×3000、守护宝石×80、追击能力结晶×255、神秘之石×15、300% 经验印章×200。</div>
-      </div>
-      <div class="sub-note">注：单日累充奖励当前未开放；累充按本账号累计，礼包限购分账号 / 角色范围，以游戏内标注为准。</div>
-
-      <div class="gift-cap gift-cap--mt"><b>内测宣传福利</b><span>海报口径 · 与钻石档分开看</span></div>
-      <div class="fold">
-        <summary>充值比例与公测返还<span class="ar">›</span></summary>
+      <div class="gift-cap"><b>下载说明</b><span>版本 1.0.1</span></div>
+      <details class="fold">
+        <summary>安装与 iOS 提示<span class="ar">›</span></summary>
         <div class="fold-body">
           <ul>
-            <li><b>宣传比例</b>　官方 10 倍充值，1 元 = 10 元游戏代金；此为宣传口径，与上方钻石购买档位不是同一套折算。</li>
-            <li><b>公测返还</b>　内测期间充值用户，公测后多返还 15% 充值奖励。</li>
-            <li><b>首充连领</b>　首充 ¥6 / ¥30 / ¥68 连领 3 天，绝版时装 + 3 级晶石，超值返利 500%。</li>
+            <li><b>版本大小</b>　版本 1.0.1，安装包约 854.41MB，安卓可高速下载或扫码下载。</li>
+            <li><b>安装提示</b>　点击安装后，下载过程中请勿操作桌面图标，下载完成后自动安装，请耐心等待。</li>
+            <li><b>安卓安装拦截</b>　部分手机安全设置可能拦截浏览器下载，若被拦截，按下载页教程在系统设置中允许本次安装（小米/华为详见下载页教程）。</li>
+            <li><b>iOS 掉签</b>　若出现掉签、闪退打不开，删除原 APP 重新下载安装即可；本站实行掉签预先补签，一般 30 分钟内补签完毕。</li>
+            <li><b>iOS 信任开发者</b>　若提示「未受信任的企业级开发者」，按下载页对应解决办法完成描述文件信任后再打开。</li>
+            <li><b>iPad 兼容</b>　iPad 用户建议使用第三方浏览器打开下载页，兼容性更好。</li>
           </ul>
         </div>
-      </div>
-
-      <div class="man-img"><img width="1080" height="588" src="assets/tl-yh-full/yh_gift_1.webp?v=v20261223000006" alt="永恒大陆 首充连领三天 绝版时装 3级晶石 返利500% 氛围图" loading="lazy" data-lb decoding="async"></div>
-      <div class="man-img"><img width="1080" height="636" src="assets/tl-yh-full/yh_gift_3.webp?v=v20261223000006" alt="永恒大陆 特权周卡尊享月卡 7天返利300% 30天返利400% 氛围图" loading="lazy" data-lb decoding="async"></div>
-      <div class="man-img"><img width="1080" height="592" src="assets/tl-yh-full/yh_gift_4.webp?v=v20261223000006" alt="永恒大陆 七日登录 累计登录3天领雕纹奇珍 氛围图" loading="lazy" data-lb decoding="async"></div>
+      </details>
     </section>
 
-    <!-- 游戏攻略 -->
+    <!-- 新手攻略 -->
     <section class="sec" data-section="strategy" hidden>
-      <div class="sec-head"><h2>门派特色 · 养成玩法</h2><span class="more">点击展开 · 分组查阅</span></div>
+      <div class="sec-head"><h2>门派特色 · 成长路线</h2><span class="more">点击展开 · 分组查阅</span></div>
 
       <details class="fold">
         <summary>江湖特色<span class="ar">›</span></summary>
@@ -326,49 +256,24 @@
             <li><b>经典武侠再相逢</b>　刀光剑影闯江湖，还原传统武侠江湖氛围。</li>
             <li><b>十大门派随心选</b>　武学招式破重关，按偏好选择门派方向（具体门派名称与技能以游戏内为准）。</li>
             <li><b>挂机爆装涨战力</b>　轻松历练无压力，挂机过程中掉落装备与养成材料。</li>
-            <li><b>海量豪礼开局送</b>　零氪也能当大侠，开局福利与每日福利持续补给。</li>
+            <li><b>海量豪礼开局送</b>　零氪也能当大侠，开局福利持续补给。</li>
             <li><b>帮派集结战首领</b>　帮派集结争夺首领，热血争霸夺荣耀。</li>
           </ul>
         </div>
       </details>
 
-      <div class="man-img"><img width="958" height="660" src="assets/tl-yh-full/yh_strategy_1.webp?v=v20261223000006" alt="永恒大陆 7级宝石镶嵌 纯净红晶石 紫玉 红冥石 养成氛围图" loading="lazy" data-lb decoding="async"></div>
-
       <details class="fold">
-        <summary>宝石养成<span class="ar">›</span></summary>
+        <summary>新手成长路线<span class="ar">›</span></summary>
         <div class="fold-body">
           <ul>
-            <li><b>高阶宝石</b>　游戏内可见 7 级宝石镶嵌，如纯净红晶石（火攻击）、紫玉（命中）、红冥石（减火抗）等。</li>
-            <li><b>镶嵌位置</b>　宝石镶嵌于对应装备部位，按攻击 / 命中 / 抗性等方向搭配提升属性。</li>
+            <li><b>主线升级最快</b>　跟着主线任务走，一路带到 92 级，打怪、对话、副本都会带着做，先别急着乱跑。</li>
+            <li><b>结拜组队更快</b>　抓紧找结拜兄弟，带着一起打副本、刷怪，比单人练快得多。</li>
+            <li><b>日常别落下</b>　师门、乡试、跑商每天做完；哪天没上线，第二天去盈福把经验补回来。</li>
           </ul>
         </div>
       </details>
 
-      <details class="fold">
-        <summary>野外玩法 · 偷袭门派<span class="ar">›</span></summary>
-        <div class="fold-body">
-          <ul>
-            <li><b>高昌迷宫</b>　野外刷怪挂机地图，可在此历练升级、掉落养成材料。</li>
-            <li><b>偷袭门派</b>　限时活动 16:00–18:00，门派之间相互偷袭，需及时回防门派肃清来敌。</li>
-          </ul>
-        </div>
-      </details>
-
-      <div class="man-img"><img width="1080" height="526" src="assets/tl-yh-full/yh_strategy_2.webp?v=v20261223000006" alt="永恒大陆 高昌迷宫野外战斗 偷袭门派16点到18点 实机氛围图" loading="lazy" data-lb decoding="async"></div>
-
-      <details class="fold">
-        <summary>商会交易<span class="ar">›</span></summary>
-        <div class="fold-body">
-          <ul>
-            <li><b>商会货品</b>　商会可购装备与养成材料，如天罡强化精华、通用鉴定符 12 级、金刚砂等。</li>
-            <li><b>交易规则</b>　交易权限按角色开通，详见首页「服务器与规则说明」。</li>
-          </ul>
-        </div>
-      </details>
-
-      <div class="man-img"><img width="1080" height="597" src="assets/tl-yh-full/yh_strategy_3.webp?v=v20261223000006" alt="永恒大陆 商会交易 天罡强化精华 通用鉴定符12级 金刚砂 实机氛围图" loading="lazy" data-lb decoding="async"></div>
-
-      <div class="note">十大门派具体名称、技能体系与新区开服节奏，以后续游戏内开放及官方公告为准；本页仅陈述后台与实机截图可见内容。福利档位、爆率与规则以游戏内及官方公告为准。</div>
+      <div class="note">十大门派具体名称、技能体系与新区开服节奏，以游戏内开放及官方公告为准；本页仅陈述公开可见信息。福利档位、爆率与规则以游戏内及官方公告为准。</div>
     </section>
   </div>
 </div>
@@ -382,14 +287,14 @@
 <!-- ===== 底部常驻操作栏 ===== -->
 <div class="cta-bar">
   <div class="cta-grid">
-    <a class="cta-btn cta-gold" href="https://sdk.yhdl168.top:19881/enroll/7hexd" target="_blank" rel="noopener noreferrer">注册账号</a>
-    <a class="cta-btn cta-cinnabar" href="https://s.wuhuandyiptv.asia/MMcX" target="_blank" rel="noopener noreferrer">立即下载</a>
-    <a class="cta-btn cta-ghost" href="https://sdk.yhdl168.top:19881/panda" target="_blank" rel="noopener noreferrer">充值后台</a>
+    <a class="cta-btn cta-gold" href="https://yhgl.jjxnl.com/register/?agent=HKA6" target="_blank" rel="noopener noreferrer">注册账号</a>
+    <a class="cta-btn cta-cinnabar" href="https://jdyh.yidi.im/JDYH.html" target="_blank" rel="noopener noreferrer">立即下载</a>
+    <a class="cta-btn cta-ghost" href="https://yhgl.jjxnl.com/" target="_blank" rel="noopener noreferrer">充值后台</a>
   </div>
 </div>
 
-<script defer src="assets/tl-yongheng.js?v=v20261223000006"></script>
+<script defer src="assets/tl-yongheng.js?v=v20261223000010"></script>
 <script defer src="assets/kefu.js?v=v20261219000001"></script>
-<script defer src="assets/rv-check.js?v=v20261223000006"></script>
+<script defer src="assets/rv-check.js?v=v20261223000010"></script>
 </body>
 </html>

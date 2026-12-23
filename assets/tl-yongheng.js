@@ -1,9 +1,9 @@
-/* 永恒大陆详情页：Hero 轮播 + 双视图导航 + 长图灯箱 + 版本秒更新
+/* 经典永恒详情页：Hero 轮播 + 双视图导航 + 长图灯箱 + 版本秒更新
    事件绑定全部走 addEventListener / 事件委托，无内联事件属性（配合 CSP script-src 'self'）。
    折叠分组使用原生 details/summary，本脚本不直接处理折叠开合。 */
 (function () {
-  var __ver = 'v20261223000006';
-  var TITLES = { gifts: '福利礼包', strategy: '游戏攻略' };
+  var __ver = 'v20261223000010';
+  var TITLES = { gifts: 'CDK 福利', strategy: '新手攻略' };
 
   /* ===== Hero 轮播 ===== */
   (function () {
@@ -34,10 +34,15 @@
     var N = slides.length;
     if (!N) return;
 
-    var fc = slides[0].cloneNode(true);
-    fc.classList.remove('on');
-    scroller.appendChild(fc);
-    var TOTAL = N + 1;
+    /* 单图场景：不克隆副本、不自动轮播，保留框架以便后续加图 */
+    var single = N === 1;
+    var TOTAL = N;
+    if (!single) {
+      var fc = slides[0].cloneNode(true);
+      fc.classList.remove('on');
+      scroller.appendChild(fc);
+      TOTAL = N + 1;
+    }
 
     var idx = 0, timer = null, idleTimer = null, interacting = false;
 
@@ -49,7 +54,7 @@
       activeDot = k;
     }
 
-    function startAuto() { stopAuto(); timer = setInterval(function () { go(idx + 1); }, 2200); }
+    function startAuto() { if (single) return; stopAuto(); timer = setInterval(function () { go(idx + 1); }, 2200); }
     function stopAuto() { clearInterval(timer); timer = null; }
 
     function go(n) {

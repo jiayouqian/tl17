@@ -114,7 +114,8 @@
   .fold > summary .ar { margin-left:auto; transition:transform .22s; color:var(--gold); font-size:14px; font-weight:300; }
   .fold[open] > summary { border-color:rgba(201,164,92,.45); border-radius:10px 10px 0 0; }
   .fold[open] > summary .ar { transform:rotate(90deg); }
-  .fold-body { padding:12px 16px 14px; background:rgba(18,22,28,.5); font-size:12.5px; line-height:1.95; color:#cfc5a8; border:1px solid var(--line); border-top:none; border-radius:0 0 10px 10px; margin-top:-1px; }
+  .fold-body { padding:12px 16px 14px; background:rgba(18,22,28,.5); font-size:12.5px; line-height:1.95; color:#cfc5a8; border:1px solid var(--line); border-top:none; border-radius:0 0 10px 10px; margin-top:-1px; display:none; }
+  .fold[open] .fold-body { display:block; }
   .fold-body ul { list-style:none; }
   .fold-body ul li { padding:3px 0 3px 12px; position:relative; }
   .fold-body ul li::before { content:"·"; position:absolute; left:0; color:var(--gold); font-weight:700; }
@@ -210,7 +211,7 @@
       <div class="lb-tip">💡 点击氛围图可<b>全屏放大查看</b>，返回键或右上角 × 关闭；档位与规则以游戏内为准。</div>
 
       <div class="gift-cap"><b>新人上线福利</b><span>上线即领</span></div>
-      <div class="fold" open>
+      <details class="fold" open>
         <summary>上线成长与免费材料<span class="ar">›</span></summary>
         <div class="fold-body">
           <ul>
@@ -219,10 +220,10 @@
             <li><b>商店全开放</b>　商店能看到的全部免费；商店没有的物品，需通过野外 Boss 获得。</li>
           </ul>
         </div>
-      </div>
+      </details>
 
       <div class="gift-cap"><b>推广 CDK 礼包</b><span>绑定物品</span></div>
-      <div class="fold" open>
+      <details class="fold" open>
         <summary>推广大礼包内容<span class="ar">›</span></summary>
         <div class="fold-body">
           <ul>
@@ -231,7 +232,7 @@
             <li><b>月卡每日领取</b>　钻石月卡在大理（奖字处，坐标 170,123）每日领取替身傀儡×20。</li>
           </ul>
         </div>
-      </div>
+      </details>
 
       <div class="gift-cap"><b>累充回馈档位</b><span>无隐藏消费</span></div>
       <div class="tier">

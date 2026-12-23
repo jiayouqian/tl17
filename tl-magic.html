@@ -330,12 +330,13 @@ details[open] summary::after{
   content:"⌄";
   transform:rotate(180deg);
 }
-.details-content{background:linear-gradient(145deg,rgba(20,38,30,.95),rgba(10,20,15,.98));
+.details-content{display:none;background:linear-gradient(145deg,rgba(20,38,30,.95),rgba(10,20,15,.98));
   border-left:3px solid #b89968;
   padding:4px 0;
   font-size:14px;
   line-height:2;
 }
+details[open]>.details-content{display:block}
 .details-content p{
   margin:10px 0;
   color:#d8c8a8;
