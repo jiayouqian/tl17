@@ -2,7 +2,7 @@
    事件绑定全部走 addEventListener / 事件委托，无内联事件属性（配合 CSP script-src 'self'）。
    折叠分组使用原生 details/summary，本脚本不直接处理折叠开合。 */
 (function () {
-  var __ver = 'v20261223000014';
+  var __ver = 'v20261223000015';
   var TITLES = { gifts: '福利礼包', strategy: '新手攻略' };
 
   /* ===== Hero 轮播 ===== */
@@ -101,6 +101,25 @@
     document.body.style.overflow = '';
   }
 
+  /* ===== 代理码复制 ===== */
+  function legacyCopy(txt, btn) {
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0;';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); flashCopy(btn); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  function copyText(txt, btn) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { flashCopy(btn); }).catch(function () { legacyCopy(txt, btn); });
+    } else { legacyCopy(txt, btn); }
+  }
+  function flashCopy(btn) {
+    if (!btn) return;
+    var old = btn.innerHTML; btn.innerHTML = '<i>已复制</i>';
+    setTimeout(function () { btn.innerHTML = old; }, 1400);
+  }
+
   function curPageName() {
     var cur = document.querySelector('.page.on');
     return cur ? cur.id.replace('page-', '') : 'ry';
@@ -158,6 +177,9 @@
       var t = e.target;
       if (!t || !t.closest) return;
 
+      var cp = t.closest('[data-copy]');
+      if (cp) { e.preventDefault(); copyText(cp.getAttribute('data-copy'), cp); return; }
+
       var lbc = t.closest('[data-lb-close]');
       if (lbc) { lbClose(); return; }
       var lbImg = t.closest('img[data-lb]');
@@ -181,6 +203,12 @@
     document.addEventListener('keydown', function (e) {
       var t = e.target;
       if (!t || !t.closest) return;
+
+      var cp = t.closest('[data-copy]');
+      if (cp && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault(); copyText(cp.getAttribute('data-copy'), cp); return;
+      }
+
       var goEl = t.closest('[data-go][role="button"]');
       if (!goEl) return;
       if (e.key === 'Enter' || e.key === ' ') {
