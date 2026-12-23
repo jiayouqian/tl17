@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; form-action 'self'; base-uri 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="assets/frame-guard.js?v=v20261220000001"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230a0d10'/%3E%3Crect x='8' y='8' width='48' height='48' rx='6' fill='none' stroke='%23c9a45c' stroke-width='2'/%3E%3Ctext x='32' y='42' font-size='26' text-anchor='middle' fill='%23e8cf9a' font-family='serif' font-weight='900'%3E荣%3C/text%3E%3C/svg%3E">
+<title>天龙荣耀竖版 17职业均衡版 无秒杀轻养成散人攻略福利</title>
+<meta name="description" content="天龙荣耀竖版｜17 职业均衡版：无秒杀、轻养成、散人友好；六神兽血脉满重楼开局，地宫圣兽山镜湖打宝，地宫与战盟BOSS团战；兑换码、累充礼包与新手攻略一站查看。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="天龙传奇专区">
+<meta property="og:title" content="天龙荣耀竖版 17职业均衡版 无秒杀轻养成散人攻略福利">
+<meta property="og:description" content="天龙荣耀竖版｜17 职业均衡版，无秒杀、轻养成、散人友好，兑换码、累充礼包与新手攻略一站查看。">
+<link rel="canonical" href="https://jiayouqian.github.io/tl17/tl-rytl.html">
+<link rel="preload" as="image" href="assets/tl-ry-full/ry_fury_1.webp?v=v20261223000014">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  :root {
+    --gold:#c9a45c; --gold-hi:#e8cf9a; --gold-dk:#8a6a35;
+    --bg:#0a0d10; --bg2:#131722; --surface:#161a26; --surface2:#1c2130;
+    --ink:#e9e2d0; --ink-dim:#8f8b7c; --ink-faint:#5c5a52;
+    --line:rgba(201,164,92,.16); --line-strong:rgba(201,164,92,.4);
+    --cta-h:110px;
+  }
+  body { background:var(--bg); color:var(--ink); font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; line-height:1.7; min-height:100vh; overscroll-behavior-y:none; }
+  .wrap { max-width:480px; margin:0 auto; padding-bottom:150px; position:relative; }
+
+  .page { display:none; }
+  .page.on { display:block; }
+
+  .topbar { position:absolute; top:0; left:12px; right:12px; z-index:100; background:linear-gradient(rgba(8,10,13,.55),rgba(8,10,13,.08) 58%,transparent); padding:18px 0 30px; text-align:center; border-radius:16px 16px 0 0; pointer-events:none; }
+  .topbar .brand { font-family:"Noto Serif SC",serif; font-size:13px; font-weight:900; color:var(--ink); letter-spacing:3px; text-shadow:0 1px 24px rgba(201,164,92,.22); }
+  .topbar .brand i { font-style:normal; background:linear-gradient(120deg,var(--gold-hi),var(--gold-dk)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .topbar .sub { display:block; margin-top:1px; font-size:7px; letter-spacing:2px; color:var(--ink-faint); font-weight:300; }
+
+  .hero { position:relative; overflow:hidden; background:linear-gradient(160deg,#1a1a1a 0%,#0d0d0d 100%); touch-action:pan-y; padding:0 18px; box-sizing:border-box; }
+  .hero-slides { position:relative; margin:0; display:flex; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; touch-action:pan-x pan-y; }
+  .hero-slides::-webkit-scrollbar { display:none; }
+  .hero-slide { flex:0 0 100%; scroll-snap-align:start; position:relative; background:linear-gradient(160deg,#1a1a1a 0%,#0d0d0d 100%); display:flex; align-items:flex-end; justify-content:center; }
+  .hero-slide img { width:auto; max-width:100%; height:auto; max-height:calc(100dvh - var(--cta-h)); object-fit:contain; object-position:bottom; margin:0 auto; display:block; background:linear-gradient(160deg,#1a1a1a 0%,#0d0d0d 100%); border-radius:12px; border:1px solid rgba(201,164,92,.22); box-shadow:0 18px 40px rgba(0,0,0,.5); }
+  .hero::before {
+    content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+    background:
+      linear-gradient(180deg, rgba(10,13,16,.18), transparent 22%, transparent 62%, rgba(10,13,16,.66)),
+      radial-gradient(120% 80% at 50% 0%, rgba(201,164,92,.07), transparent 55%);
+  }
+
+  .feat-tags { display:flex; flex-wrap:wrap; gap:8px; margin:16px 18px 0; }
+  .feat-tags .ft { padding:7px 12px; border:1px solid var(--line-strong); border-radius:999px; background:rgba(201,164,92,.08); color:var(--ink); font-size:11.5px; letter-spacing:.5px; }
+
+  .gift-spot { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:12px 18px 0; }
+  .gift-spot .gs { padding:12px 8px; text-align:center; background:linear-gradient(160deg,rgba(201,164,92,.14),rgba(201,164,92,.05)); border:1px solid rgba(201,164,92,.28); border-radius:12px; }
+  .gift-spot .gs b { display:block; font-family:"Noto Serif SC",serif; font-size:13.5px; color:var(--gold-hi); letter-spacing:1px; }
+  .gift-spot .gs span { display:block; margin-top:3px; font-size:10px; color:var(--ink-dim); line-height:1.5; }
+
+  .block-head { display:flex; align-items:center; gap:10px; margin:18px 18px 12px; }
+  .block-head h2 { font-family:"Noto Serif SC",serif; font-size:14px; font-weight:700; color:var(--ink); letter-spacing:2px; }
+  .block-head h2::after { content:""; display:block; width:26px; height:1px; background:linear-gradient(90deg,var(--gold),transparent); margin-top:4px; }
+  .block-head .more { margin-left:auto; font-size:10px; color:var(--ink-faint); letter-spacing:1px; font-weight:300; }
+
+  .entry-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 18px 22px; }
+  .entry-card { position:relative; overflow:hidden; background:linear-gradient(150deg,var(--surface2),var(--surface)); border:1px solid var(--line); border-radius:14px; padding:18px 12px 15px; text-align:center; cursor:pointer; box-shadow:0 10px 24px rgba(0,0,0,.35); transition:transform .14s ease,border-color .2s ease; }
+  .entry-card::before { content:""; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent 8%,var(--gold) 30%,var(--gold-hi) 55%,var(--gold-dk) 80%,transparent 95%); }
+  .entry-card:active { transform:scale(.96); border-color:rgba(201,164,92,.45); }
+  .entry-card:focus-visible { outline:2px solid var(--gold-hi); outline-offset:2px; }
+  .entry-ico { width:46px; height:46px; margin:0 auto 8px; display:flex; align-items:center; justify-content:center; font-size:23px; border-radius:50%; background:rgba(201,164,92,.12); border:1px solid rgba(201,164,92,.28); }
+  .entry-name { font-family:"Noto Serif SC",serif; font-size:14px; font-weight:700; color:var(--gold-hi); letter-spacing:1px; }
+  .entry-sub { font-size:10.5px; color:var(--ink-faint); margin-top:4px; line-height:1.6; }
+
+  .guide-nav { display:flex; gap:8px; padding:12px 18px 6px; }
+  .guide-nav button { flex:none; border:1px solid var(--line-strong); background:rgba(201,164,92,.06); color:var(--ink-dim); border-radius:999px; padding:8px 15px; font-size:12.5px; letter-spacing:1px; cursor:pointer; white-space:nowrap; transition:all .2s; }
+  .guide-nav button.on { background:linear-gradient(135deg,var(--gold),var(--gold-dk)); color:#14100a; border-color:var(--gold); font-weight:700; }
+  .guide-nav button:focus-visible { outline:2px solid var(--gold-hi); outline-offset:2px; }
+
+  .lb-tip { margin:0 18px 14px; padding:10px 13px; background:rgba(201,164,92,.06); border-left:2px solid var(--gold-dk); border-radius:0 8px 8px 0; font-size:11px; color:var(--ink-dim); line-height:1.7; }
+  .gift-cap { display:flex; align-items:baseline; gap:8px; margin:16px 0 7px; }
+  .gift-cap--mt { margin-top:18px; }
+  .gift-cap b { font-family:"Noto Serif SC",serif; font-size:12.5px; color:var(--gold-hi); letter-spacing:1px; }
+  .gift-cap span { font-size:10px; color:var(--ink-faint); letter-spacing:1px; }
+  .pay-poster { width:100%; border-radius:14px; border:1px solid var(--line); margin:10px 0 4px; display:block; cursor:zoom-in; box-shadow:0 8px 20px rgba(0,0,0,.3); }
+  .pay-note { font-size:10px; color:var(--ink-faint); margin:8px 2px 0; line-height:1.6; }
+
+  .manual-head { padding:14px 18px 0; }
+  .manual-head h2 { font-family:"Noto Serif SC",serif; font-size:16px; font-weight:700; color:var(--ink); letter-spacing:2px; }
+
+  .sec { padding:0 18px; margin-bottom:26px; }
+  .sec-head { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+  .sec-head h2 { font-family:"Noto Serif SC",serif; font-size:15px; font-weight:700; color:var(--ink); letter-spacing:2px; }
+  .sec-head h2::after { content:""; display:block; width:26px; height:1px; background:linear-gradient(90deg,var(--gold),transparent); margin-top:4px; }
+  .sec-head .more { margin-left:auto; font-size:10px; color:var(--ink-faint); letter-spacing:1px; font-weight:300; }
+
+  .fold { margin-bottom:8px; }
+  .fold > summary { list-style:none; display:flex; align-items:center; gap:10px; width:100%; padding:12px 14px; background:linear-gradient(180deg,rgba(201,164,92,.10),rgba(201,164,92,.03)); border:1px solid rgba(201,164,92,.22); border-radius:10px; color:#e9d9ac; font-size:13.5px; font-weight:700; cursor:pointer; letter-spacing:1px; }
+  .fold > summary::-webkit-details-marker { display:none; }
+  .fold > summary::before { content:""; width:4px; height:15px; border-radius:2px; flex:none; background:linear-gradient(180deg,#f0d9a0,var(--gold-dk)); }
+  .fold > summary .ar { margin-left:auto; transition:transform .22s; color:var(--gold); font-size:14px; font-weight:300; }
+  .fold[open] > summary { border-color:rgba(201,164,92,.45); border-radius:10px 10px 0 0; }
+  .fold[open] > summary .ar { transform:rotate(90deg); }
+  .fold-body { padding:12px 16px 14px; background:rgba(18,22,28,.5); font-size:12.5px; line-height:1.95; color:#cfc5a8; border:1px solid var(--line); border-top:none; border-radius:0 0 10px 10px; margin-top:-1px; display:none; }
+  .fold[open] .fold-body { display:block; }
+  .fold-body ul { list-style:none; }
+  .fold-body ul li { padding:3px 0 3px 12px; position:relative; }
+  .fold-body ul li::before { content:"·"; position:absolute; left:0; color:var(--gold); font-weight:700; }
+  .fold-body b { color:var(--gold-hi); font-weight:600; }
+  .sub-note { margin-top:9px; background:rgba(201,164,92,.05); border-left:2px solid var(--gold-dk); border-radius:0 8px 8px 0; padding:9px 12px; font-size:12px; color:var(--ink-dim); }
+
+  .tier { margin-bottom:10px; padding:11px 13px; background:rgba(201,164,92,.05); border:1px solid var(--line); border-radius:10px; }
+  .tier .t-hd { display:flex; align-items:baseline; gap:8px; margin-bottom:5px; }
+  .tier .t-hd b { font-family:"Noto Serif SC",serif; font-size:13px; color:var(--gold-hi); }
+  .tier .t-hd span { font-size:10px; color:var(--ink-faint); letter-spacing:1px; }
+  .tier .t-bd { font-size:12px; color:#cfc5a8; line-height:1.8; }
+
+  .man-img { margin-bottom:14px; }
+  .man-img img { width:100%; height:auto; display:block; border-radius:10px; border:1px solid var(--line); cursor:zoom-in; }
+  .lb { position:fixed; inset:0; z-index:999; background:rgba(3,5,9,.96); display:none; flex-direction:column; align-items:center; overflow:auto; -webkit-overflow-scrolling:touch; }
+  .lb img { width:auto; max-width:100%; margin:44px auto 60px; display:block; border-radius:6px; }
+  .lb-close { position:fixed; top:calc(10px + env(safe-area-inset-top,0px)); right:14px; z-index:1000; width:40px; height:40px; border-radius:50%; background:rgba(0,0,0,.55); border:1px solid rgba(232,182,76,.45); color:var(--gold-hi); font-size:22px; line-height:1; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+
+  .note { margin:2px 18px 26px; padding:12px 14px; background:rgba(201,164,92,.05); border-left:2px solid var(--gold-dk); border-radius:0 8px 8px 0; font-size:11px; color:var(--ink-dim); line-height:1.8; }
+
+  .cta-bar { position:fixed; bottom:0; left:0; right:0; z-index:100; max-width:480px; margin:0 auto; background:#0a0d10; border-top:1px solid var(--line); padding:9px 18px calc(6px + env(safe-area-inset-bottom,0px)); display:flex; flex-direction:column; }
+  .cta-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+  .cta-btn { display:block; text-align:center; text-decoration:none; border-radius:9px; padding:11px 4px; font-size:13.5px; font-weight:600; letter-spacing:2px; line-height:1.2; font-family:"PingFang SC",system-ui,sans-serif; touch-action:manipulation; transition:transform .14s ease; }
+  .cta-btn:active { transform:scale(.95); }
+  .cta-gold { background:linear-gradient(135deg,#c9a45c 0%,#b08d4e 50%,#8a6a35 100%); color:#14100a; box-shadow:0 4px 14px rgba(201,164,92,.18), inset 0 1px 0 rgba(255,255,255,.10); }
+  .cta-cinnabar { background:linear-gradient(135deg,#1e2d42 0%,#162030 55%,#0e1622 100%); color:#e8cf9a; box-shadow:0 6px 18px rgba(10,16,26,.4), inset 0 1px 0 rgba(255,255,255,.1), 0 0 0 1px rgba(201,164,92,.4); }
+  .cta-ghost { background:transparent; border:1px solid var(--line-strong); color:var(--gold-hi); }
+  @media (prefers-reduced-motion:reduce) { .hero-slide{transition:none;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ 首页 #page-ry ============ -->
+  <div class="page on" id="page-ry">
+    <div class="topbar">
+      <span class="brand"><i>天龙荣耀竖版</i></span>
+      <span class="sub">17 职业均衡版 · 火热公测 · 无秒杀轻养成</span>
+    </div>
+
+    <div class="hero" id="hero-ry">
+      <div class="hero-slides">
+        <div class="hero-slide"><img src="assets/tl-ry-full/ry_fury_1.webp?v=v20261223000014" width="1152" height="2048" alt="天龙荣耀竖版 17职业均衡版 兑换码 七日累充 永久幻化 武侠福利海报" fetchpriority="high" decoding="async"></div>
+      </div>
+    </div>
+
+    <div class="feat-tags">
+      <span class="ft">无秒杀</span>
+      <span class="ft">轻养成</span>
+      <span class="ft">散人友好</span>
+      <span class="ft">17 职业均衡</span>
+      <span class="ft">团战争霸</span>
+    </div>
+
+    <div class="gift-spot">
+      <div class="gs"><b>开局豪礼</b><span>六神兽血脉 · 满重楼×2</span></div>
+      <div class="gs"><b>散人打宝</b><span>地宫圣兽山镜湖爆装</span></div>
+      <div class="gs"><b>团战夺荣</b><span>地宫战盟 BOSS 争夺</span></div>
+    </div>
+
+    <div class="block-head"><h2>快速进入</h2><span class="more">福利礼包 · 新手攻略</span></div>
+    <div class="entry-grid">
+      <div class="entry-card" role="button" tabindex="0" aria-label="进入福利礼包" data-go="manual-ry" data-section="gifts">
+        <div class="entry-ico">🎁</div>
+        <div class="entry-name">福利礼包</div>
+        <div class="entry-sub">兑换码 · 累充 · 限购礼包 · 冠名年终</div>
+      </div>
+      <div class="entry-card" role="button" tabindex="0" aria-label="进入新手攻略" data-go="manual-ry" data-section="strategy">
+        <div class="entry-ico">📖</div>
+        <div class="entry-name">新手攻略</div>
+        <div class="entry-sub">门派定位 · 冲级路线 · 日常玩法</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 手册页 #page-manual-ry ============ -->
+  <div class="page" id="page-manual-ry">
+    <div class="manual-head"><h2 id="manual-title">福利礼包</h2></div>
+    <nav class="guide-nav">
+      <button type="button" data-section="gifts" class="on">福利礼包</button>
+      <button type="button" data-section="strategy">新手攻略</button>
+    </nav>
+
+    <!-- 福利礼包 -->
+    <section class="sec" data-section="gifts">
+      <div class="lb-tip">💡 兑换码、档位与规则以游戏内及官方公告为准；本站仅陈述公开可见信息。</div>
+
+      <div class="gift-cap"><b>开局豪礼</b><span>上线即领</span></div>
+      <details class="fold" open>
+        <summary>开局福利与起步资源<span class="ar">›</span></summary>
+        <div class="fold-body">
+          <ul>
+            <li><b>开局豪礼</b>　六神兽血脉、满重楼×2、乔峰拜帖，元宝与绑元海量放送，起步不费劲。</li>
+            <li><b>散人打宝</b>　地宫爆绑元，圣兽山爆重楼盔，镜湖爆重楼玉；日常与限时活动奖励翻倍，大额绑元稳定产出。</li>
+            <li><b>团战玩法</b>　地宫 BOSS 争夺战、天外战盟 BOSS 争夺战，赢取十万绑元与专属战力称号。</li>
+            <li><b>新区福利</b>　开服直送十万充值、十万档位价值福利；四大榜单全民可冲，奖励名额多。</li>
+          </ul>
+        </div>
+      </details>
+
+      <div class="gift-cap"><b>兑换码 CDK</b><span>三码兑换</span></div>
+      <details class="fold" open>
+        <summary>兑换码 111111 / 222222 / 333333 与奖励<span class="ar">›</span></summary>
+        <div class="fold-body">
+          <img class="pay-poster" data-lb src="assets/tl-ry-full/ry_fury_1.webp?v=v20261223000014" width="1152" height="2048" alt="天龙荣耀 兑换码三档奖励 永久幻化 七日累充 海报" decoding="async">
+          <ul>
+            <li><b>111111</b>　储备元宝×50000、帮贡×20000、绑元×500W、蓝田玉令×20、乔峰拜帖×1、7 级血精石×2、紫龙炎刃（永久）×1、时装珠联璧合（永久）×1、50 万银子。</li>
+            <li><b>222222</b>　龙魂、妖虎、玄凤、麒麟、鲲鹏、玄武元神各×550，灵兽精元×1000，50 万经验×200。</li>
+            <li><b>333333</b>　重楼之锋×2、重楼之印×2、重楼之鳞×2、重楼之纹×2、重楼之角×2，3 级棉布×200、4 级棉布×200。</li>
+            <li><b>到账方式</b>　兑换功能仍在配置中，开放后依次输入领取，成功后奖励发到所选角色的游戏邮件内查收。</li>
+          </ul>
+          <p class="pay-note">奖励名称与数量以游戏内及官方公告为准；材料名按海报原图保留。</p>
+        </div>
+      </details>
+
+      <div class="gift-cap"><b>七日累充</b><span>六款永久幻化</span></div>
+      <details class="fold">
+        <summary>七日累充规则与奖励<span class="ar">›</span></summary>
+        <div class="fold-body">
+          <ul>
+            <li><b>永久幻化</b>　七天可领六款永久幻化；第七天的「双生鲤」和「常胜将军」可一起领取，每天完整奖励见海报。</li>
+            <li><b>逐日档位</b>　每日充值 128 元，每天限购一次，分七天共 896 元。</li>
+            <li><b>一次买齐</b>　豪气充值 996 元一次买齐，比逐日购齐多 100 元，奖励相同。</li>
+            <li><b>已买首日</b>　已买第一天的少侠，再付 868 元即可领齐剩余六天。</li>
+            <li><b>参与入口</b>　进入玩家中心 → 充值 → 七日累充即可参与；奖励发到所选角色的游戏邮箱。</li>
+          </ul>
+          <p class="pay-note">具体档位与奖励以游戏内活动页面为准。</p>
+        </div>
+      </details>
+
+      <div class="gift-cap"><b>双十二限购</b><span>每日限购礼包</span></div>
+      <details class="fold">
+        <summary>298 / 888 / 88 三档每日礼包<span class="ar">›</span></summary>
+        <div class="fold-body">
+          <img class="pay-poster" data-lb src="assets/tl-ry-full/ry_poster_2.webp?v=v20261223000014" width="1024" height="1536" alt="天龙荣耀 双十二每日限购礼包 披风 炼魂 材料 冠名规则 海报" decoding="async">
+          <ul>
+            <li><b>298 二阶披风礼包</b>（每日限购 2 次）　披风古香罗缎·二阶×1（自选三个专精属性中一个）、凤灵引×999、引灵梭×888、雕龙玉令×10。</li>
+            <li><b>888 炼魂礼包</b>（每日限购 3 次）　龙魂、妖虎、玄凤、麒麟、鲲鹏、玄武元神各×1200。</li>
+            <li><b>88 材料礼包</b>（每日限购 3 次）　龙魂币×4000、灵魂碎片·橙×100、初阶助战令牌×20、紫髓玉令×10、宝珠×500、积分×2000、元神丹×100、要诀残页×2000、辰砂×100。</li>
+          </ul>
+        </div>
+      </details>
+
+      <div class="gift-cap"><b>开启冠名</b><span>累计充值定制称号</span></div>
+      <details class="fold">
+        <summary>冠名档位 · 称号属性 · 元神奖励<span class="ar">›</span></summary>
+        <div class="fold-body">
+          <ul>
+            <li><b>累计档位</b>　每个区单独评，按账号当天累计充值算档：3000 / 6000 / 9000 / 12000 / 15000，之后每 +5000 一档，封顶 3 万（最多 8 档）。</li>
+            <li><b>定制称号</b>　当日达到 3 万封顶冠名者可联系管理定制专属称号，称号名字自己定；称号属性：体力+288、会心攻击+666、会心防御+666、属性攻击+100（永久）。</li>
+            <li><b>冠名者本人</b>（邮件 30 天内领）　龙魂、妖虎、玄凤、麒麟、鲲鹏、玄武元神各×600。</li>
+            <li><b>全区每人</b>（邮件 3 天内领，一天最多 20 次）　六种元神各×20。</li>
+            <li><b>冠名判定</b>　谁先跨过下一档谁拿冠名，卫冕也算。</li>
+          </ul>
+        </div>
+      </details>
+
+      <div class="gift-cap"><b>年终回馈</b><span>2026-12-21 至 12-31</span></div>
+      <details class="fold">
+        <summary>累计充值档位与领取步骤<span class="ar">›</span></summary>
+        <div class="fold-body">
+          <img class="pay-poster" data-lb src="assets/tl-ry-full/ry_yearend_1.webp?v=v20261223000014" width="1280" height="834" alt="天龙荣耀 年终回馈 福利入口 累计充值档位 领取步骤截图" decoding="async">
+          <ul>
+            <li><b>活动时间</b>　2026 年 12 月 21 日 — 12 月 31 日。</li>
+            <li><b>累计档位</b>　300 / 600 / 1000 / 2000 / 4000 / 7000 / 10000 / 20000 / 40000 / 60000 元。</li>
+            <li><b>领取步骤</b>　主界面右上角点「福利」→ 选「年终回馈」→ 达标点「领取」，领完显示「已领取」。</li>
+            <li><b>领取规则</b>　每档限领一次，活动结束后未领的奖励不再补发。</li>
+          </ul>
+        </div>
+      </details>
+
+      <div class="gift-cap"><b>当前区服</b><span>以游戏内选择为准</span></div>
+      <details class="fold">
+        <summary>区服列表<span class="ar">›</span></summary>
+        <div class="fold-body">
+          <img class="pay-poster" data-lb src="assets/tl-ry-full/ry_zones_1.webp?v=v20261223000014" width="720" height="1280" alt="天龙荣耀 服务器选择 区服列表截图" decoding="async">
+          <ul>
+            <li>一区　北乔峰　二区　南慕容　三区　逍遥子　四区　天山童</li>
+            <li>五区　王语嫣　六区　无崖子　七区　聚贤庄　八区　飘渺峰</li>
+            <li>九区　燕子坞　十区　雁门关　十一区　无量山　十二区　蓬莱洲</li>
+            <li>十三区　星宿海　十四区　大理城（即将开启）</li>
+          </ul>
+          <p class="pay-note">区服名称与开放状态以游戏内服务器选择页为准。</p>
+        </div>
+      </details>
+
+      <div class="gift-cap"><b>下载说明</b><span>版本 1.0.1</span></div>
+      <details class="fold">
+        <summary>安装与 iOS 提示<span class="ar">›</span></summary>
+        <div class="fold-body">
+          <ul>
+            <li><b>版本大小</b>　版本 1.0.1，安装包约 424.00MB，安卓可高速下载或扫码下载。</li>
+            <li><b>安装提示</b>　点击安装后，下载过程中请勿操作桌面图标，下载完成后自动安装，请耐心等待。</li>
+            <li><b>安卓安装拦截</b>　部分手机安全设置可能拦截浏览器下载，若被拦截，按下载页教程在系统设置中允许本次安装。</li>
+            <li><b>iOS 掉签</b>　若出现掉签、闪退打不开，删除原 APP 重新下载安装即可；本站实行掉签预先补签，一般 30 分钟内补签完毕。</li>
+            <li><b>iOS 信任开发者</b>　若提示「未受信任的企业级开发者」，按下载页对应解决办法完成描述文件信任后再打开。</li>
+            <li><b>iPad 兼容</b>　iPad 用户建议使用第三方浏览器打开下载页，兼容性更好。</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- 新手攻略 -->
+    <section class="sec" data-section="strategy" hidden>
+      <div class="sec-head"><h2>门派定位 · 成长路线</h2><span class="more">点击展开 · 分组查阅</span></div>
+
+      <div class="man-img">
+        <img class="pay-poster" data-lb src="assets/tl-ry-full/ry_game_1.webp?v=v20261223000014" width="900" height="1600" alt="天龙荣耀 游戏主城实机截图 角色站在苏州桥头" decoding="async">
+      </div>
+
+      <details class="fold">
+        <summary>新手开区要点<span class="ar">›</span></summary>
+        <div class="fold-body">
+          <ul>
+            <li><b>云手机挂机 + 找结拜</b>　没有云手机先买一个（红手指、游游蜂等，安卓即可，三端互通），每月十多元 24 小时后台在线；34 级开结拜，抓紧找结拜带着一起打副本、刷怪，比单人练快得多。</li>
+            <li><b>门派优先远程</b>　推荐唐门、武当、逍遥、峨嵋，远程群攻抢怪快；地宫、古墓每天 3000 只怪是拉开等级差的关键。</li>
+            <li><b>选江湖老手</b>　进游戏弹「请选择适合您的游戏方式」时选江湖老手，可直接升到 17 级。</li>
+            <li><b>福利领一遍</b>　打开玩家中心，每日、每周免费福利全部领取；在福利里找到激活码，依次输入 111111、222222、333333。</li>
+            <li><b>每天必做</b>　江湖历练 3000 只怪刷满，再做主线、副本、答题；提前记住本服地宫黄金刷怪点，开区直接去。</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="fold">
+        <summary>17 门派定位<span class="ar">›</span></summary>
+        <div class="fold-body">
+          <ul>
+            <li><b>峨嵋</b>　玄 · 内功：治疗续航、控制，团战核心。</li>
+            <li><b>逍遥</b>　火 · 内功：远程输出、增伤拉扯。</li>
+            <li><b>天山</b>　冰 · 外功：隐身爆发、偷袭收割。</li>
+            <li><b>丐帮</b>　毒 · 外功：机动高、能抗能打。</li>
+            <li><b>明教</b>　火 · 外功：贴身爆发、叠伤输出。</li>
+            <li><b>星宿</b>　毒 · 内功：持续毒伤、消耗拉扯。</li>
+            <li><b>武当</b>　冰 · 内功：远程爆发、控制多。</li>
+            <li><b>少林</b>　玄 · 外功：近战前排、高血承伤。</li>
+            <li><b>天龙</b>　四属 · 内外功：远程输出，四属性均衡。</li>
+            <li><b>慕容</b>　玄 · 内功：近战、强控制、反手。</li>
+            <li><b>唐门</b>　毒 · 内功：远程暗器输出。</li>
+            <li><b>鬼谷</b>　四属 · 内外功：远程输出兼辅助，阵法。</li>
+            <li><b>桃花</b>　火 · 内功：远程全能，输出、控制、辅助、治疗。</li>
+            <li><b>昆仑</b>　冰 · 外功：近战刀客，爆发与生存兼顾。</li>
+            <li><b>华山</b>　四属 · 内外功：远程爆发、群体输出。</li>
+            <li><b>天武</b>　火 · 外功：近战强控，攻守兼备。</li>
+            <li><b>墨门</b>　四属 · 内外功：远程，阵法与增益支援。</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="fold">
+        <summary>冲级与养成路线<span class="ar">›</span></summary>
+        <div class="fold-body">
+          <ul>
+            <li><b>17 → 69 级</b>　吃经验书冲级，经验书总量控制在约 80 本，一次吃 20～30 本。</li>
+            <li><b>30 级</b>　做完主线聚贤庄任务拿重楼肩，任务期间可先用绑元把宝石升到 5 级。</li>
+            <li><b>69 级</b>　加入任意帮会，十项帮会修炼点到 60；后续按等级突破要求补齐修炼、周天。</li>
+            <li><b>养成系统</b>　手工装备 30 级、神器 32 级、宝石 17 级、经脉 68 级、暗器 64 级、护心镜/披风/星盘 69 级、绶印 73 级、武魂 79 级、龙纹 87 级。</li>
+          </ul>
+        </div>
+      </details>
+
+      <div class="note">17 门派具体技能、指点搭配与新区开服节奏，以游戏内开放及官方公告为准；本页仅陈述公开可见信息。福利档位、爆率与规则以游戏内及官方公告为准。</div>
+    </section>
+  </div>
+</div>
+
+<!-- ===== 手册长图全屏预览 ===== -->
+<div class="lb" id="imgLightbox">
+  <button class="lb-close" data-lb-close type="button" aria-label="关闭预览">×</button>
+  <img id="lbImg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==" alt="氛围图预览" decoding="async">
+</div>
+
+<!-- ===== 底部常驻操作栏 ===== -->
+<div class="cta-bar">
+  <div class="cta-grid">
+    <a class="cta-btn cta-gold" href="https://wanjia.kbai.net/register/?agent=3ATF" target="_blank" rel="noopener noreferrer">注册账号</a>
+    <a class="cta-btn cta-cinnabar" href="https://rytl.yijin.me/RYTL.html" target="_blank" rel="noopener noreferrer">立即下载</a>
+    <a class="cta-btn cta-ghost" href="https://wanjia.kbai.net/" target="_blank" rel="noopener noreferrer">玩家后台</a>
+  </div>
+</div>
+
+<script defer src="assets/tl-rytl.js?v=v20261223000014"></script>
+<script defer src="assets/kefu.js?v=v20261219000001"></script>
+<script defer src="assets/rv-check.js?v=v20261223000014"></script>
+</body>
+</html>
