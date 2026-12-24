@@ -52,11 +52,13 @@ header{display:flex;align-items:center;justify-content:space-between;padding:10p
 .foot{text-align:center;color:#8a7a5e;font-size:11px;margin-top:10px;flex:none}
 /* 矮屏(SE 等)允许轻微滚动，避免轮播被裁 */
 @media(max-height:740px) and (max-width:899px){html,body{overflow:auto;height:auto;min-height:100%}.wrap{height:auto;min-height:100vh}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
+    <h1 class="sr-only">游戏专区</h1>
     <div class="logo"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 5.2L19.5 9l-5.3 1.8L12 16l-2.2-5.2L4.5 9l5.3-1.8z" fill="#c9a45c"/></svg><div>游戏专区<small>传奇 · 天龙</small></div></div>
   </header>
 
