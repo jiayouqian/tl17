@@ -32,10 +32,8 @@
     '<span>客服</span></div>' +
     '<div class="fk-panel" id="fkPanel">' +
     '<button class="fk-x" data-fk="close" aria-label="关闭">×</button>' +
-    '<h4>联系客服 · 进群领福利</h4>' +
-    '<div class="fk-item"><span class="lb">玩家QQ群</span><span class="vl">680598747</span><button class="fk-cp" data-fk-copy="680598747">复制</button></div>' +
-    '<div class="fk-item"><span class="lb">代理QQ</span><span class="vl">354261705</span><button class="fk-cp" data-fk-copy="354261705">复制</button></div>' +
-    '<div class="fk-item"><span class="lb">微信</span><span class="vl">qun680598747</span><button class="fk-cp" data-fk-copy="qun680598747">复制</button></div>' +
+    '<h4>联系客服 · 加QQ咨询</h4>' +
+    '<div class="fk-item"><span class="lb">客服QQ</span><span class="vl">354261705</span><button class="fk-cp" data-fk-copy="354261705">复制</button></div>' +
     '</div>' +
     '<div class="fk-toast" id="fkToast"></div>';
   document.body.appendChild(w);
