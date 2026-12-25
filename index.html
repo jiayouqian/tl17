@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="assets/retry-hook.js?v=v20261219000001"></script>
 <script defer src="assets/frame-guard.js?v=v20261219000001"></script>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -18,41 +18,123 @@
 <meta property="og:title" content="游戏专区 · 传奇 & 天龙">
 <meta property="og:description" content="传奇与天龙手游专区：开心天龙、归墟天龙、天龙复古手游 永恒经典怀旧服、天龙荣耀竖版、国语版、快乐版、畅玩版、横版17职业，攻略福利礼包与下载注册通道。">
 <link rel="canonical" href="https://jiayouqian.github.io/tl17/index.html">
-<link rel="prefetch" href="tianlong.html?ver=v20261224000001" as="document">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%;overflow:hidden}
-body{background:#0d0a06;color:#f2e7cf;font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;height:100vh;overflow:hidden}
-.wrap{max-width:1600px;margin:0 auto;padding:0 10px 0;height:100vh;display:flex;flex-direction:column}
-header{display:flex;align-items:center;justify-content:space-between;padding:10px 0 8px;border-bottom:1px solid #33271a;margin-bottom:14px;flex:none}
-.logo{display:flex;align-items:center;gap:10px;font-family:"Noto Serif SC",serif;font-weight:900;font-size:20px;color:#c9a45c}
-.logo svg{width:26px;height:26px}
-.logo small{display:block;font-size:10px;font-weight:400;color:#8a7a5e;letter-spacing:3px}
-/* 双轮播：框体 3:2，图源为 16:9 原图，contain 完整显示不裁切，上下各约 5% 深色边 */
-.dual{flex:1;display:grid;grid-template-columns:1fr;gap:10px;min-height:0;align-content:space-evenly}
-@media(min-width:900px){.dual{grid-template-columns:1fr 1fr;align-content:center}}
-.zc{position:relative;background:#171209;border-radius:14px;overflow:hidden;min-width:0;display:flex;flex-direction:column;min-height:0}
-.zc-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px 0;flex:none}
-.zc-hd b{font-family:"Noto Serif SC",serif;font-size:16px;color:#e8cf9a;font-weight:900}
-.zc-hd em{font-style:normal;font-size:11px;color:#8a7a5e;white-space:nowrap}
-.enter{font-size:12px;color:#b6a584;text-decoration:none;border:1px solid #33271a;border-radius:999px;padding:3px 10px;flex:none;transition:.2s}
-.enter:hover{color:#c9a45c;border-color:#c9a45c}
-/* 轮播：框体 3:2；图源为 16:9 原图，contain 完整不裁，上下各约 5% 深色边 */
-.carousel{position:relative;width:100%;margin-top:6px;overflow:hidden;aspect-ratio:3/2;flex:none;background:#171209}
-.slide{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .7s ease;pointer-events:none;overflow:hidden}
-.slide.on{opacity:1;pointer-events:auto}
-.slide img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
-.slide-bg{position:absolute;inset:0;}
-/* 底部磨砂文字压层已移除：宣传图自带文案，遮罩反而挡画面 */
-/* 指示点：半透明小圆点 */
-.dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px;z-index:5}
-.dot{width:6px;height:6px;border-radius:50%;border:none;background:rgba(255,255,255,.45);padding:0;cursor:pointer;transition:.25s;box-shadow:0 0 4px rgba(0,0,0,.6)}
-.dot.on{background:rgba(255,255,255,.85);transform:scale(1.3)}
-.zc.tl .dot.on{background:rgba(255,255,255,.85)}
-.foot{text-align:center;color:#8a7a5e;font-size:11px;margin-top:10px;flex:none}
-/* 矮屏(SE 等)允许轻微滚动，避免轮播被裁 */
-@media(max-height:740px) and (max-width:899px){html,body{overflow:auto;height:auto;min-height:100%}.wrap{height:auto;min-height:100vh}}
+body{background:radial-gradient(120% 80% at 50% 0%,#1a130b 0%,#0d0a06 58%,#080603 100%) fixed;color:#f2e7cf;font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:0 12px 64px;min-height:100vh}
+
+/* 顶栏 */
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 6px 10px;border-bottom:1px solid rgba(201,164,92,.14);margin-bottom:4px}
+.logo{display:flex;align-items:center;gap:8px;font-family:"Noto Serif SC",serif;font-weight:900;font-size:18px;color:#c9a45c}
+.logo svg{width:22px;height:22px;flex:none}
+.logo small{display:block;font-size:9px;font-weight:400;color:#8a7a5e;letter-spacing:2px}
+
+/* 热门推荐板块（picks，多款自动轮播） */
+.picks{margin:12px 0 14px}
+.picks-box{position:relative;overflow:hidden;border-radius:16px}
+.picks-slide{display:flex;align-items:center;gap:12px;padding:15px;background:linear-gradient(160deg,#2a1e0f 0%,#171209 100%);border:1px solid #4a3a22;border-radius:16px;text-decoration:none;color:inherit;box-shadow:0 3px 14px rgba(0,0,0,.4),inset 0 1px 0 rgba(201,164,92,.12)}
+.picks-slide .thumb{width:54px;height:54px;flex:none;border-radius:12px;overflow:hidden;border:1px solid #3a2e1c;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+.picks-slide .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.picks-slide .tl-info{flex:1;min-width:0}
+.picks-slide .tl-info h3{font-family:"Noto Serif SC",serif;font-size:15px;font-weight:900;color:#e8cf9a}
+.picks-slide .tl-info p{font-size:12px;color:#9a8a6e;margin-top:4px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.picks-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.picks-tag{flex:none;font-size:10px;color:#1a120b;background:#c9a45c;border-radius:999px;padding:3px 10px;font-weight:700;white-space:nowrap}
+.picks-tag.t-new{background:#7fb06b}
+.picks-tag.t-hot{background:#e08a4c}
+.picks-dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px;z-index:5}
+.picks-dot{width:6px;height:6px;border-radius:50%;border:none;background:rgba(255,255,255,.4);padding:0;cursor:pointer}
+.picks-dot.on{background:#c9a45c;transform:scale(1.2)}
+.picks-box.multi .picks-slide:not(:first-of-type){position:absolute;inset:0;opacity:0;transition:opacity .5s;pointer-events:none}
+.picks-box.multi .picks-slide.on{opacity:1;pointer-events:auto}
+
+/* 搜索 */
+.search{position:relative;margin:4px 0 12px}
+.s-ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#7a6a4e;pointer-events:none;z-index:1}
+.search input{width:100%;background:#171209;border:1px solid #2a2013;border-radius:12px;padding:11px 14px 11px 38px;color:#f2e7cf;font-size:14px;outline:none;-webkit-appearance:none;appearance:none}
+.search input:focus{border-color:#c9a45c}
+.search input::placeholder{color:#7a6a4e}
+
+/* 分类标签横滑 */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;font-size:13px;color:#b6a584;border:1px solid #33271a;border-radius:999px;padding:6px 14px;background:#171209;cursor:pointer}
+.tab.on{color:#c9a45c;border-color:#c9a45c;background:#1d1509}
+.tab[data-disabled]{color:#5a4d36;border-style:dashed;cursor:default}
+
+/* 分组标题：左侧竖金条 */
+.sec-hd{display:flex;align-items:center;justify-content:space-between;margin:16px 2px 10px}
+.sec-hd .left{display:flex;align-items:center;gap:8px}
+.sec-hd .left::before{content:"";width:3px;height:15px;border-radius:2px;background:#c9a45c}
+.sec-hd b{font-family:"Noto Serif SC",serif;font-size:15px;color:#e8cf9a}
+.sec-hd em{font-style:normal;font-size:11px;color:#8a7a5e;margin-right:50px}
+
+/* 紧凑游戏行 */
+.list{display:grid;grid-template-columns:1fr;gap:10px}
+.card{display:flex;align-items:center;gap:12px;background:linear-gradient(160deg,#1d160d 0%,#171209 100%);border:1px solid #33271a;border-radius:14px;padding:14px;min-height:92px;text-decoration:none;color:inherit;box-shadow:0 2px 10px rgba(0,0,0,.35),inset 0 1px 0 rgba(201,164,92,.08)}
+.card:active{border-color:#c9a45c}
+.thumb{width:48px;height:48px;flex:none;border-radius:12px;overflow:hidden;border:1px solid #33271a;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.thumb-img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb-tx{font-family:"Noto Serif SC",serif;font-size:20px;font-weight:900;color:#6a5636}
+.tl-info{flex:1;min-width:0}
+.tl-info h3{font-family:"Noto Serif SC",serif;font-size:15px;font-weight:900;color:#e8cf9a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-info p{font-size:12px;color:#9a8a6e;margin-top:4px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.badge{display:inline-flex;align-items:center;flex:none;font-size:10px;color:#c9a45c;border:1px solid #3a2e1c;border-radius:999px;padding:2px 9px;white-space:nowrap;vertical-align:middle}
+.arrow{flex:none;color:#a89468;font-size:16px;line-height:1}
+
+/* 查看全部 */
+.more{display:block;text-align:center;margin:10px 0 0;font-size:12px;color:#b6a584;text-decoration:none;border:1px dashed #33271a;border-radius:12px;padding:10px}
+.empty{text-align:center;color:#9a8a6e;font-size:13px;padding:30px 0}
+
+.foot{text-align:center;color:#8a7a5e;font-size:11px;margin-top:20px;line-height:1.7}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+/* ===== 响应式：平板 / 桌面网页版（≥700px） ===== */
+@media (min-width:700px){
+  body{background:radial-gradient(120% 70% at 50% -10%,#241a0d 0%,#120d07 46%,#080603 100%) fixed}
+  .wrap{max-width:1180px;padding:0 28px 44px}
+
+  /* 顶栏：左右铺开 + 底部金线 */
+  header{padding:26px 6px 16px;border-bottom:1px solid rgba(201,164,92,.16);margin-bottom:6px}
+  .logo{font-size:25px;gap:11px}
+  .logo svg{width:30px;height:30px}
+  .logo small{font-size:11px;letter-spacing:3px;margin-top:2px}
+
+  /* 推荐位大卡舒展 */
+  .picks{margin:18px 0 20px}
+  .picks-slide{padding:22px 24px;border-radius:18px;gap:16px}
+  .picks-slide .thumb{width:66px;height:66px;border-radius:14px}
+  .picks-slide .tl-info h3{font-size:18px}
+  .picks-slide .tl-info p{font-size:13px;margin-top:6px}
+
+  /* 搜索：桌面内收对齐 */
+  .search{max-width:560px;margin:12px 0 18px}
+  .search input{padding:13px 16px;font-size:15px;border-radius:14px}
+  .tabs{margin-bottom:22px;gap:10px}
+  .tab{font-size:14px;padding:8px 18px}
+
+  /* 板块标题：字号放大 + 右侧渐隐金线 */
+  .sec-hd{margin:28px 2px 14px;position:relative}
+  .sec-hd b{font-size:19px;letter-spacing:1px}
+  .sec-hd em{font-size:12px;margin-right:0}
+  .sec-hd .left::after{content:"";flex:1;height:1px;margin-left:14px;background:linear-gradient(90deg,rgba(201,164,92,.4),transparent)}
+
+  /* 卡片网格双列 + 悬停上浮金边 */
+  .list{grid-template-columns:repeat(2,1fr);gap:14px}
+  .card{padding:16px 18px;min-height:92px;border-radius:16px;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+  .card:hover{transform:translateY(-3px);border-color:rgba(201,164,92,.55);box-shadow:0 12px 28px rgba(0,0,0,.5),inset 0 1px 0 rgba(201,164,92,.12)}
+  .thumb{width:54px;height:54px;border-radius:14px}
+  .tl-info h3{font-size:16px}
+  .tl-info p{font-size:13px;margin-top:5px}
+  .more{margin-top:16px;padding:13px;font-size:13px}
+  .foot{margin-top:32px;font-size:12px}
+}
+
+/* 宽桌面 ≥1100px：卡片三列 */
+@media (min-width:1100px){
+  .list{grid-template-columns:repeat(3,1fr);gap:16px}
+}
 </style>
 </head>
 <body>
@@ -62,28 +144,50 @@ header{display:flex;align-items:center;justify-content:space-between;padding:10p
     <div class="logo"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 5.2L19.5 9l-5.3 1.8L12 16l-2.2-5.2L4.5 9l5.3-1.8z" fill="#c9a45c"/></svg><div>游戏专区<small>传奇 · 天龙</small></div></div>
   </header>
 
-  <div class="dual">
-    <div class="zc">
-      <div class="zc-hd"><b>传奇手游专区</b><em>47 款 · 点图进入</em><a class="enter" href="cq.html">进入传奇 ›</a></div>
-      <div class="carousel" data-swipe data-href="cq.html">
-        <div class="slide on"><img src="assets/home-carousel/c_kuangbao_xiyou.webp?v=v20261219000001" width="1200" height="675" alt="狂暴西游" fetchpriority="high" decoding="async"></div><div class="slide"><img data-src="assets/home-carousel/c_feijian_jianghu.webp?v=v20261219000001" width="1280" height="720" alt="飞剑江湖" decoding="async"></div><div class="slide"><img data-src="assets/home-carousel/c_shensu_chuanqi.webp?v=v20261219000001" width="1200" height="675" alt="神速传奇" decoding="async"></div><div class="slide"><img data-src="assets/home-carousel/c_bingxue_guilai.webp?v=v20261219000001" width="1200" height="675" alt="冰雪归来" decoding="async"></div><div class="slide"><img data-src="assets/home-carousel/c_liehuo_zhange.webp?v=v20261219000001" width="1280" height="720" alt="烈火战歌" decoding="async"></div><div class="slide"><img data-src="assets/home-carousel/c_shacheng_fengyun.webp?v=v20261219000001" width="1200" height="675" alt="沙城风云" decoding="async"></div><div class="slide"><img data-src="assets/home-carousel/c_chuxin_chuanqi.webp?v=v20261219000001" width="1200" height="675" alt="初心传奇" decoding="async"></div><div class="slide"><img data-src="assets/home-carousel/c_kaitian_chenmo.webp?v=v20261219000001" width="1200" height="675" alt="开天沉默" decoding="async"></div><div class="slide"><img data-src="assets/home-carousel/c_qingyuan_180.webp?v=v20261219000001" width="1200" height="675" alt="情缘1.80传奇" decoding="async"></div><div class="slide"><img data-src="assets/home-carousel/c_luren_jianghu.webp?v=v20261219000001" width="1200" height="675" alt="自由侠客录-路人江湖" decoding="async"></div>
-        <div class="dots"><button class="dot on" data-i="0" type="button" aria-label="第1张"></button><button class="dot" data-i="1" type="button" aria-label="第2张"></button><button class="dot" data-i="2" type="button" aria-label="第3张"></button><button class="dot" data-i="3" type="button" aria-label="第4张"></button><button class="dot" data-i="4" type="button" aria-label="第5张"></button><button class="dot" data-i="5" type="button" aria-label="第6张"></button><button class="dot" data-i="6" type="button" aria-label="第7张"></button><button class="dot" data-i="7" type="button" aria-label="第8张"></button><button class="dot" data-i="8" type="button" aria-label="第9张"></button><button class="dot" data-i="9" type="button" aria-label="第10张"></button></div>
-      </div>
-    </div>
-    <div class="zc tl">
-      <div class="zc-hd"><b>天龙手游专区</b><em>8 个版本 · 点图进入</em><a class="enter" href="tianlong.html?ver=v20261224000001">进入天龙 ›</a></div>
-      <div class="carousel" data-swipe data-href="tianlong.html?ver=v20261224000001">
-        <div class="slide on"><img src="assets/home-carousel/tl_home_1.webp?v=v20261219000001" width="1200" height="736" alt="天龙八部手游 标题门头" fetchpriority="high" decoding="async"></div><div class="slide"><img data-src="assets/home-carousel/tl_home_2.webp?v=v20261219000001" width="1200" height="546" alt="时装外观展示" decoding="async"></div><div class="slide"><img data-src="assets/home-carousel/tl_home_3.webp?v=v20261219000001" width="1200" height="546" alt="珍兽天命玄凤" decoding="async"></div><div class="slide"><img data-src="assets/home-carousel/tl_home_4.webp?v=v20261219000001" width="1200" height="540" alt="桃花岛实机场景" decoding="async"></div><div class="slide"><img data-src="assets/home-carousel/tl_home_5.webp?v=v20261219000001" width="1200" height="540" alt="珍兽玄龟" decoding="async"></div><div class="slide"><img data-src="assets/home-carousel/tl_home_6.webp?v=v20261219000001" width="1200" height="546" alt="坐骑踏炎金狮" decoding="async"></div>
-        <div class="dots"><button class="dot on" data-i="0" type="button" aria-label="第1张"></button><button class="dot" data-i="1" type="button" aria-label="第2张"></button><button class="dot" data-i="2" type="button" aria-label="第3张"></button><button class="dot" data-i="3" type="button" aria-label="第4张"></button><button class="dot" data-i="4" type="button" aria-label="第5张"></button><button class="dot" data-i="5" type="button" aria-label="第6张"></button></div>
-      </div>
-    </div>
+  <!-- 热门推荐板块（picks，多款自动轮播） -->
+  <section class="picks">
+    <div class="sec-hd"><span class="left"><b>热门推荐</b></span></div>
+    <div class="picks-box" id="homePicks"></div>
+  </section>
+
+  <div class="search">
+    <svg class="s-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="homeSearch" type="search" autocomplete="off" placeholder="搜索游戏 / 门派 / 职业 / 版本…" aria-label="搜索游戏">
   </div>
 
-  <p class="foot">游戏专区门户 · 传奇专区 + 天龙十版本</p>
+  <nav class="tabs" id="homeTabs">
+    <span class="tab on" data-tab="all">全部</span>
+    <span class="tab" data-tab="tl">武侠天龙</span>
+    <span class="tab" data-tab="cq">传奇 · 武侠</span>
+    <span class="tab" data-disabled>仙侠竞技</span>
+    <span class="tab" data-disabled>射击枪战</span>
+    <span class="tab" data-disabled>休闲益智</span>
+  </nav>
+
+  <div id="homeBody">
+    <section class="group">
+      <div class="sec-hd"><span class="left"><b>武侠天龙</b></span><em>8 个版本</em></div>
+      <div class="list">
+        <a class="card" href="tianlong.html?ver=v20261225000001"><span class="thumb"><span class="thumb-tx">龙</span></span><span class="tl-info"><h3>进入天龙专区</h3><p>开心天龙、归墟天龙、荣耀竖版等 8 个版本</p></span><span class="badge">三端互通</span><span class="arrow">›</span></a>
+      </div>
+      <a class="more" href="tianlong.html?ver=v20261225000001">查看天龙全部 8 版本 ›</a>
+    </section>
+    <section class="group">
+      <div class="sec-hd"><span class="left"><b>传奇 · 武侠</b></span><em>47 款</em></div>
+      <div class="list">
+        <a class="card" href="cq.html"><span class="thumb"><span class="thumb-tx">传</span></span><span class="tl-info"><h3>进入传奇专区</h3><p>狂暴西游、飞剑江湖、神速传奇等 47 款</p></span><span class="badge">传奇类</span><span class="arrow">›</span></a>
+      </div>
+      <a class="more" href="cq.html">查看传奇全部 47 款 ›</a>
+    </section>
+  </div>
+
+  <p class="foot">游戏专区门户 · 传奇专区 + 天龙专区</p>
 </div>
-<script defer src="assets/carousel.js?v=v20261219000001"></script>
-<script defer src="assets/rv-check.js?v=v20261224000001"></script>
-<script defer src="assets/kefu.js?v=v20261224000001"></script>
+
+<script defer src="assets/home-search-index.js?v=v20261225000001"></script>
+<script defer src="assets/home-home.js?v=v20261225000001"></script>
+<script defer src="assets/rv-check.js?v=v20261225000001"></script>
+<script defer src="assets/kefu.js?v=v20261225000001"></script>
 
 </body>
 </html>
