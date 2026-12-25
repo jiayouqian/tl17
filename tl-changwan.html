@@ -17,6 +17,7 @@
 <meta property="og:title" content="快乐版 17职业">
 <meta property="og:description" content="快乐版17职业，全身九级宝石+重楼六件套开局，门派技能、战力成长、活动攻略与福利下载一站式查看。">
 <link rel="canonical" href="https://jiayouqian.github.io/tl17/tl-changwan.html">
+<link rel="stylesheet" href="assets/detail.css?v=v20261225000001">
 <style>
 .cw-01{margin-top:8px;}
 .cw-02{margin:3px 0 0 2px;}
@@ -55,7 +56,7 @@
     font-weight: 400;
     overscroll-behavior-y: none;  /* 禁下拉刷新/橡皮筋整页位移：从顶部下拉不再把页面拖出屏、常驻栏不再跟着消失弹跳 */
   }
-  .wrap { max-width: 480px; margin: 0 auto; padding-bottom: 150px; position: relative; }
+  .wrap { margin: 0 auto; padding-bottom: 150px; position: relative; }
 
   /* ===== 顶部品牌条 ===== */
   .topbar {
@@ -433,7 +434,7 @@
   /* ===== 底部常驻操作栏（注册/下载/后台） ===== */
   .cta-bar {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
-    max-width: 480px; margin: 0 auto;
+    margin: 0 auto;
     background: #0a0d10;   /* 全不透明：fixed+backdrop-filter 在滚动时渲染层闪烁/消失（浏览器bug），改用纯色底根治 */
     border-top: 1px solid var(--line);
     padding: 9px 12px calc(3px + env(safe-area-inset-bottom, 0px));
@@ -475,11 +476,6 @@
   .fold-body .pkg b{color:#f5d489;font-weight:600}
 
   /* 桌面端按视口高度反推列宽：首屏 hero(720x1328)完整落在常驻栏之上，不裁切、无黑边 */
-  @media (min-width: 901px) {
-    .wrap, .cta-bar {
-      max-width: min(480px, calc((100vh - var(--cta-h) - 10px) * 0.542));
-    }
-  }
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 </style>
 </head>
